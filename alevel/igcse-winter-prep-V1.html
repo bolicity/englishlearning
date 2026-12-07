@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IGCSE 寒假衔接预习清单（红标优先）与核心英文数理词汇 V1</title>
+<title>IGCSE 寒假衔接预习清单：全英文 PDF/PPT 中文对照导学与 72 核心词</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<meta name="description" content="CAIE IGCSE 寒假衔接预习优先级清单（红色优先必修 / 黄色备选 / 灰色暂缓）与数学0580、物理0625、化学0620高频英文术语交互记忆卡。">
+<meta name="description" content="CAIE IGCSE 寒假衔接预习红标视频课指引、全英文 PDF/PPT 逐章中英对照翻译地图、审题指令动词表与数学0580/物理0625/化学0620核心英文术语记忆卡。">
 <style>
 :root{
   --primary:#2563EB; --primary-light:#EFF6FF; --primary-dark:#1D4ED8;
@@ -39,16 +39,16 @@ body{
 .version-pill{font-size:.7rem;font-weight:700;color:var(--red);background:var(--red-bg);border:1px solid var(--red-border);padding:3px 10px;border-radius:100px}
 
 /* hero */
-header.hero{text-align:center;margin-bottom:20px}
-.hero h1{font-size:1.85rem;font-weight:800;letter-spacing:-.02em;color:var(--text-main);margin-bottom:8px}
+header.hero{text-align:center;margin-bottom:18px}
+.hero h1{font-size:1.8rem;font-weight:800;letter-spacing:-.02em;color:var(--text-main);margin-bottom:8px}
 .hero h1 span{color:var(--red)}
-.hero p{font-size:.89rem;color:var(--text-muted);max-width:760px;margin:0 auto}
+.hero p{font-size:.89rem;color:var(--text-muted);max-width:780px;margin:0 auto}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:16px 0 10px}
 .stat-card{background:#fff;border:1px solid var(--border-light);border-radius:var(--radius-md);padding:12px 14px;box-shadow:var(--shadow-sm)}
 .stat-card.red{background:var(--red-bg);border-color:var(--red-border)}
-.stat-num{font-size:1.45rem;font-weight:800;line-height:1.15}
+.stat-num{font-size:1.42rem;font-weight:800;line-height:1.15}
 .stat-label{font-size:.74rem;color:var(--text-muted);font-weight:600;margin-top:3px}
 
 /* anchors */
@@ -57,11 +57,24 @@ header.hero{text-align:center;margin-bottom:20px}
 .anchors a:hover{color:var(--primary);border-color:#BFDBFE;background:var(--primary-light)}
 
 /* section */
-section.block{margin-bottom:30px;scroll-margin-top:14px}
+section.block{margin-bottom:32px;scroll-margin-top:14px}
 .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--border-light)}
 .sec-icon{width:32px;height:32px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:.9rem}
 .sec-title{font-size:1.12rem;font-weight:800}
 .sec-sub{font-size:.76rem;color:var(--text-muted);margin-left:auto;font-weight:500}
+
+/* rescue steps */
+.rescue-banner{
+  background:linear-gradient(135deg,#EFF6FF 0%,#F0FDF4 100%);
+  border:1.5px solid #BFDBFE;
+  border-radius:var(--radius-md);
+  padding:15px 17px;
+  margin-bottom:14px;
+}
+.rescue-banner h3{font-size:.95rem;font-weight:800;color:#1E40AF;margin-bottom:8px}
+.rescue-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.r-step{background:#fff;border:1px solid #DBEAFE;border-radius:var(--radius-sm);padding:11px 13px;font-size:.79rem;color:var(--text-muted);line-height:1.6}
+.r-step b{color:var(--text-main);display:block;margin-bottom:4px;font-size:.83rem}
 
 /* priority cards */
 .prio-grid{display:grid;gap:12px}
@@ -81,7 +94,7 @@ section.block{margin-bottom:30px;scroll-margin-top:14px}
   background:#F8FAFC;
   border:1px solid var(--border-light);
   border-left:5px solid #94A3B8;
-  opacity:.92;
+  opacity:.94;
 }
 .prio-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .prio-title{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -93,24 +106,38 @@ section.block{margin-bottom:30px;scroll-margin-top:14px}
 .b-red{background:#DC2626;color:#fff}
 .b-amber{background:#FEF3C7;color:#B45309;border:1px solid #FDE68A}
 .b-gray{background:#E2E8F0;color:#475569}
+.b-blue{background:#DBEAFE;color:#1D4ED8}
 
 .prio-body{font-size:.82rem;color:var(--text-muted);line-height:1.65}
 .prio-body b{color:var(--text-main)}
 .red-card .prio-body strong{color:#991B1B}
 .lesson-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
 .l-chip{font-size:.71rem;font-weight:600;padding:3px 8px;border-radius:5px;background:#FEE2E2;color:#991B1B;border:1px solid #FECACA}
-.l-chip.sub{background:#F1F5F9;color:#475569;border-color:#E2E8F0}
 
-/* table */
+/* tabs & tables */
+.tab-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tab-btn{font-family:inherit;font-size:.79rem;font-weight:700;padding:7px 14px;border-radius:100px;border:1px solid var(--border-light);background:#fff;color:var(--text-muted);cursor:pointer;transition:var(--transition)}
+.tab-btn:hover{border-color:var(--primary);color:var(--primary)}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.tab-search{font-family:inherit;font-size:.79rem;padding:7px 12px;border:1px solid var(--border-light);border-radius:100px;background:#fff;color:var(--text-main);outline:none;margin-left:auto;min-width:220px}
+
 .table-wrap{background:#fff;border:1px solid var(--border-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:14px}
 .tbl-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:660px}
+table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:680px}
 thead th{background:#F1F5F9;color:#334155;font-weight:700;text-align:left;padding:9px 12px;border-bottom:1px solid var(--border-light);white-space:nowrap}
 tbody td{padding:9px 12px;border-bottom:1px solid #F1F5F9;vertical-align:top;color:var(--text-muted)}
 tbody tr:last-child td{border-bottom:none}
 tr.row-red{background:#FEF2F2}
 tr.row-red td.fname{color:#B91C1C;font-weight:800}
 td.fname{font-weight:700;color:var(--text-main)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;background:#F1F5F9;padding:1px 5px;border-radius:4px;color:#0F172A}
+
+/* command words grid */
+.cmd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
+.cmd-card{background:#fff;border:1px solid var(--border-light);border-radius:var(--radius-md);padding:11px 13px;box-shadow:var(--shadow-sm)}
+.cmd-en{font-size:.93rem;font-weight:800;color:#1D4ED8}
+.cmd-zh{font-size:.82rem;font-weight:700;color:var(--text-main);margin-top:2px}
+.cmd-tip{font-size:.73rem;color:var(--text-muted);margin-top:3px;line-height:1.5}
 
 /* vocab flashcards */
 .vocab-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid var(--border-light);border-radius:var(--radius-md);padding:10px 12px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
@@ -145,8 +172,9 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--border-light)
 footer a{color:var(--text-muted);text-decoration:none}
 .hidden{display:none !important}
 @media(max-width:640px){
-  .hero h1{font-size:1.38rem}
+  .hero h1{font-size:1.36rem}
   .sec-sub{display:none}
+  .tab-search{margin-left:0;width:100%}
 }
 </style>
 </head>
@@ -158,128 +186,141 @@ footer a{color:var(--text-muted);text-decoration:none}
       <a href="../index.html" class="back-link">← 返回学习中心</a>
       <a href="alevel-guide-V2.html" class="back-link">← A-Level 资源库</a>
     </div>
-    <span class="version-pill">寒假衔接 · 红标优先 V1</span>
+    <span class="version-pill">全英文 PDF/PPT 中文导学版</span>
   </div>
 
   <header class="hero">
-    <h1>IGCSE 寒假衔接预习清单：<span>红色优先必修</span>与核心英文词汇</h1>
-    <p>对照 CAIE IGCSE 课程目录整理。寒假时间有限，切忌贪多全看——先集中攻克<strong>红色标记的三门核心衔接课</strong>，把英语语法地基与数理英文题干打通，开学就能稳住第一波优势。</p>
+    <h1>IGCSE 寒假预习：<span>中文网课优先</span> + 全英文 PDF/PPT 中文对照</h1>
+    <p>刚从国内初中转看全英文 PDF/PPT 看不懂完全正常——不是数理化不会，而是没把英文标题对上国内学过的知识点。先看<strong>Finder 红标的中文系统课</strong>，再用下方<strong>74 项英文讲义/PPT 中文翻译地图</strong>与<strong>18 个审题动词</strong>直接破译英文题。</p>
   </header>
 
   <div class="stats">
-    <div class="stat-card red"><div class="stat-num" style="color:#DC2626">3 门<small>红色优先</small></div><div class="stat-label">ESL(0510) · 数学(0580) · 物理(0625)</div></div>
-    <div class="stat-card"><div class="stat-num" style="color:#D97706">2 门<small>黄色备选</small></div><div class="stat-label">化学(0620前5节) · 经济(0455导论)</div></div>
-    <div class="stat-card"><div class="stat-num" style="color:#64748B">10+ 项<small>灰色暂缓</small></div><div class="stat-label">附加数学0606 · 培优班 · 本土9-1重复课</div></div>
-    <div class="stat-card"><div class="stat-num" style="color:#2563EB" id="statVocab">72<small>词</small></div><div class="stat-label">开学前高频数理化英文术语卡</div></div>
+    <div class="stat-card red"><div class="stat-num" style="color:#DC2626">5 个<small>Finder 红标</small></div><div class="stat-label">只标视频课（含王瑞雪/沈俊崇中文目录）</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#2563EB">74 项<small>英文讲义对照</small></div><div class="stat-label">数学24 PDF · 物理45 PPT · ESL 6 PPT</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#059669">18 个<small>审题指令词</small></div><div class="stat-label">看懂题目动词就能直接列公式算</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#7C3AED" id="statVocab">72<small>词</small></div><div class="stat-label">数理化高频英文术语交互记忆卡</div></div>
   </div>
 
   <nav class="anchors">
-    <a href="#priority" style="background:#FEF2F2;color:#DC2626;border-color:#FCA5A5">🔴 红标优先课程</a>
-    <a href="#inventory">目录全盘点（红/黄/灰）</a>
-    <a href="#vocab">数理化高频英文词汇卡</a>
-    <a href="#daily">寒假每日 50 分钟节奏</a>
+    <a href="#rescue" style="background:#EFF6FF;color:#1D4ED8;border-color:#93C5FD">💡 英文 PDF/PPT 怎么看</a>
+    <a href="#priority" style="background:#FEF2F2;color:#DC2626;border-color:#FCA5A5">🔴 红标中文课顺序</a>
+    <a href="#translator" style="background:#ECFDF5;color:#047857;border-color:#6EE7B7">📖 英文讲义/PPT 逐章中文翻译</a>
+    <a href="#commands">⚡ 18 个审题指令动词</a>
+    <a href="#inventory">目录全盘点</a>
+    <a href="#vocab">72 核心词汇卡</a>
+    <a href="#daily">每日 50 分钟节奏</a>
   </nav>
 
-  <!-- 一、红色优先核心课 -->
-  <section class="block" id="priority">
+  <!-- 零、全英文 PDF/PPT 破局 3 步法 -->
+  <section class="block" id="rescue">
     <div class="sec-head">
-      <div class="sec-icon" style="background:#FEF2F2;color:#DC2626">红</div>
-      <div class="sec-title" style="color:#B91C1C">一、寒假必须优先预习的课程（红色重点标记）</div>
-      <div class="sec-sub">只抓这 3 套系统录播课 + 配套讲义</div>
+      <div class="sec-icon" style="background:#EFF6FF;color:#1D4ED8">解</div>
+      <div class="sec-title" style="color:#1E40AF">零、全英文 PDF / PPT 完全看不懂？用这 3 步立刻看懂</div>
+      <div class="sec-sub">先中文听懂原理，再看英文图和公式</div>
     </div>
 
-    <div class="prio-grid">
-      <div class="prio-card red-card">
-        <div class="prio-head">
-          <div class="prio-title">1. 🔴 IGCSE ESL（0510）系统课 + 《ESL Writing guide.pdf》</div>
-          <span class="badge b-red">红色第 1 顺位 · 每天必看</span>
+    <div class="rescue-banner">
+      <h3>核心原则：绝对不要从头逐字翻译全英文原版教材！</h3>
+      <div class="rescue-steps">
+        <div class="r-step">
+          <b>第 1 步：只看 Finder 里“红标中文老师课”</b>
+          不要先点 <code>数学/</code>、<code>物理/</code>、<code>英语第二/</code> 里的英文 PDF 和 PPT。先打开标红的 <code>CAIE IG数学 01（王瑞雪）</code> 和 <code>【2号课程】IGCSE物理培优进阶班（沈俊崇）</code>，这两套从目录到真题解析都是中国讲师系统讲解。
         </div>
-        <div class="prio-body">
-          <strong>对应目录：</strong><code>IGCSE ESL（0510）/</code>（共 26 讲）＋ <code>英语第二/IGCSE 英语第二 教材教辅/ESL Writing guide.pdf</code> ＋ <code>IGCSE ESL Unit 01–04 PPT</code><br>
-          <strong>为什么必须红标最优先：</strong>相比直接硬啃雅思，0510 ESL 按 <b>Social life / Fitness / Study &amp; life / Environment</b> 四大贴近中学生生活的主题分听、说、读、写教学，是初中英语衔接国际高中的最平滑台阶。寒假务必先把写作里的基本句子结构、时态和主谓一致硬伤彻底修干净。
-          <div class="lesson-chips">
-            <span class="l-chip">L1 ESL介绍</span>
-            <span class="l-chip">L2–L5 Social life（读/听/说/写）</span>
-            <span class="l-chip">L8–L11 Fitness（读/听/说/写）</span>
-            <span class="l-chip">L14–L17 Study &amp; life</span>
-            <span class="l-chip">配套：ESL Writing guide.pdf</span>
-          </div>
+        <div class="r-step">
+          <b>第 2 步：用下面“逐章中文翻译表”秒认初中老知识</b>
+          数学 0580 和物理 0625 前半部分有 80% 是国内初一至初三学过的内容（如 <code>Pythagoras’ theorem</code> 就是勾股定理，<code>Simultaneous equations</code> 就是二元一次方程组）。先对表知道讲啥，英文 PPT 只看公式和图就能懂。
         </div>
-      </div>
-
-      <div class="prio-card red-card">
-        <div class="prio-head">
-          <div class="prio-title">2. 🔴 IG数学（0580）系统录播课 + 讲义 PDF（前 15 讲）</div>
-          <span class="badge b-red">红色第 2 顺位 · 稳拿自信优势</span>
-        </div>
-        <div class="prio-body">
-          <strong>对应目录：</strong><code>IG数学（0580）系统录播课/</code>（24 讲视频 + <code>讲义/1–24.pdf</code>）＋ <code>数学/CIE IGCSE数学 笔记/Math 0580 Notes.pdf</code><br>
-          <strong>为什么红标优先：</strong>0580 大量代数、方程、几何、概率内容与国内初中重合，寒假<strong>不是学新难题，而是做“中文数学 → 英文题干”的语言切换</strong>。把前 15 讲配合 PDF 讲义过一遍，一开学数学就能稳拿高分。
-          <div class="lesson-chips">
-            <span class="l-chip">01 Reviewing number concepts</span>
-            <span class="l-chip">02 Making sense of algebra</span>
-            <span class="l-chip">03 Lines, angles &amp; shapes</span>
-            <span class="l-chip">05 Fractions &amp; standard form</span>
-            <span class="l-chip">06 方程式与公式重排</span>
-            <span class="l-chip">07 Perimeter, area &amp; volume</span>
-            <span class="l-chip">10 直线和二次方程</span>
-            <span class="l-chip">11 Pythagoras &amp; 相似形状</span>
-            <span class="l-chip">14–15 不等式与三角学</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="prio-card red-card">
-        <div class="prio-head">
-          <div class="prio-title">3. 🔴 IGCSE物理（0625）系统录播课（1.1–2.3 前 20 讲）+ 公式表</div>
-          <span class="badge b-red">红色第 3 顺位 · 巩固理科强项</span>
-        </div>
-        <div class="prio-body">
-          <strong>对应目录：</strong><code>IGCSE物理（0625）系统录播课/</code>（前 20 讲）＋ <code>物理/CIE IGCSE物理0625 笔记/igcse物理 笔记/Physics Complete Formula.pdf</code><br>
-          <strong>为什么红标优先：</strong>物理力、热、电基础框架与国内八九年级最接近。寒假先吃透 <b>1.1–1.8（测量、运动、质量与重量、密度、力、动量、功与能、压强）+ 2.1–2.3（热学三讲）</b>，并背熟 <code>Physics Complete Formula.pdf</code> 里的英文符号和单位，开学物理课几乎可以无障碍听懂。
-          <div class="lesson-chips">
-            <span class="l-chip">01–04 测量与运动 Motion</span>
-            <span class="l-chip">05–08 质量/重量/密度 Density</span>
-            <span class="l-chip">09–12 力 Force 与动量 Momentum</span>
-            <span class="l-chip">13–15 功/能/压强 Pressure</span>
-            <span class="l-chip">16–20 热学三讲（2.1–2.3）</span>
-            <span class="l-chip">必备：Physics Complete Formula.pdf</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="prio-card amber-card">
-        <div class="prio-head">
-          <div class="prio-title">4. 🟡 IG化学（0620）系统录播课（只看前 5 讲） &amp; 经济（0455）导论</div>
-          <span class="badge b-amber">黄色备选 · 寒假后期扫盲</span>
-        </div>
-        <div class="prio-body">
-          <strong>对应目录：</strong><code>IG化学（0620）系统录播课/</code>（仅看 <b>01 State of matter ～ 05 Chemical calculations</b>）＋ <code>经济/CIE IGCSE经济 复习笔记/CIE IGCSE经济0455-笔记.pdf</code><br>
-          若春季确定修化学，花 3–4 天看前 5 讲把原子结构、化学键和化学式配平的英文概念理顺即可，后面的有机化学（18–20 讲）不必提前看；经济仅作阅读了解，确定选课后再深入。
-        </div>
-      </div>
-
-      <div class="prio-card gray-card">
-        <div class="prio-head">
-          <div class="prio-title">5. ⚪ 以下目录寒假一律暂缓（切勿贪多分散精力）</div>
-          <span class="badge b-gray">灰色暂缓 · 避免超纲与重复</span>
-        </div>
-        <div class="prio-body">
-          • <strong>附加数学 0606（含培优进阶班）</strong>：含微积分、矩阵、排列组合，属后续进阶内容，未通 0580 前不要碰；<br>
-          • <strong>所有「GCSE 9-1 ...」英国本土版（OCR/AQA）</strong>：与 CAIE 0580/0625/0620 高度重复，看一套 CAIE 系统录播课即可，切忌两套混看；<br>
-          • <strong>所有「【2号课程】培优进阶班」与「历年真题（2002–2025）/ 分章节套卷」</strong>：未过英文词汇与基础概念前，直接听培优和刷真题容易产生畏难情绪；<br>
-          • <strong>英语第一 / 文学 / 世界文学 / 戏剧 / 全球视角 / 会计 / 生物 / 地理 / 计算机</strong>：现阶段无需提前预习。
+        <div class="r-step">
+          <b>第 3 步：Mac 预览 2 秒整段划词翻译</b>
+          打开英文 PDF 时用 Mac 自带「预览 Preview」打开，鼠标拖选整段英文题干 → 右键点击 <strong>「翻译 "…"」</strong>，无需装任何插件就能弹出中文释义；PPT 用 WPS / Keynote 打开同样支持右键翻译。
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 二、完整文件夹红黄灰对照表 -->
-  <section class="block" id="inventory">
+  <!-- 一、红色优先核心课（与重新标红的 Finder 一致） -->
+  <section class="block" id="priority">
     <div class="sec-head">
-      <div class="sec-icon" style="background:#EFF6FF;color:#2563EB">目</div>
-      <div class="sec-title">二、已下载 GCSE 文件夹全盘点（红 / 黄 / 灰分级）</div>
-      <div class="sec-sub">一目了然决定点开哪个文件夹</div>
+      <div class="sec-icon" style="background:#FEF2F2;color:#DC2626">红</div>
+      <div class="sec-title" style="color:#B91C1C">一、寒假优先看这 5 个红标视频课目录（已剔除纯英文书库）</div>
+      <div class="sec-sub">优先选带中文讲师名字与中文目录的系统课</div>
+    </div>
+
+    <div class="prio-grid">
+      <div class="prio-card red-card">
+        <div class="prio-head">
+          <div class="prio-title">1. 🔴 数学首选：CAIE IG数学 01（王瑞雪中文目录）＋ IG数学（0580）系统录播课</div>
+          <span class="badge b-red">数学红标 · 中文讲师起步</span>
+        </div>
+        <div class="prio-body">
+          <strong>Finder 红标目录：</strong><code>CAIE IG数学 01/【1号课程】IGCSE数学培优进阶班（CAIE）王瑞雪 031623/</code>（从 <code>00 导学课</code> 到 <code>08.3 概率</code> 全中文标题）＋ <code>IG数学（0580）系统录播课/</code><br>
+          <strong>寒假学法：</strong>先看王瑞雪老师的第 1–4 章（整数/小数分数/科学计数法/代数/一次二次函数/线性不等式/几何与相似），每听懂 1 节再去对下面翻译表看对应的英文讲义题型。
+          <div class="lesson-chips">
+            <span class="l-chip">00 导学课</span>
+            <span class="l-chip">01.1–01.6 整数/分数/比/集合</span>
+            <span class="l-chip">02.1–02.5 代数/指数/方程</span>
+            <span class="l-chip">03.1–03.4 一次与二次函数/不等式</span>
+            <span class="l-chip">04.1–04.3 几何/相似/对称</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prio-card red-card">
+        <div class="prio-head">
+          <div class="prio-title">2. 🔴 物理首选：【2号课程】IGCSE物理培优进阶班（讲师：沈俊崇）＋ IGCSE物理（0625）系统录播课</div>
+          <span class="badge b-red">物理红标 · 中文讲师起步</span>
+        </div>
+        <div class="prio-body">
+          <strong>Finder 红标目录：</strong><code>【2号课程】IGCSE物理培优进阶班  讲师：沈俊崇/</code>（从 <code>1.01 第一单元第一节 测量</code> 到热、光、电全中文单元）＋ <code>IGCSE物理（0625）系统录播课/</code><br>
+          <strong>寒假学法：</strong>先攻克第 1 章力学（<code>1.01 测量</code> ~ <code>1.11 功和功率</code>）和第 2 章热学（<code>2.1–2.4</code>），每章都配有「综合题讲解」和「中国区真题讲解」，对初三力学/热学基础极其友好。
+          <div class="lesson-chips">
+            <span class="l-chip">1.01–1.03 测量/速率/加速度</span>
+            <span class="l-chip">1.04–1.06 力/动量/转动效果</span>
+            <span class="l-chip">1.07–1.08 弹簧/压强</span>
+            <span class="l-chip">1.09–1.11 能量/功/功率</span>
+            <span class="l-chip">2.1–2.4 分子动理论/热能传递</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prio-card red-card">
+        <div class="prio-head">
+          <div class="prio-title">3. 🔴 英语衔接：IGCSE ESL（0510）系统课</div>
+          <span class="badge b-red">英语红标 · 每天 25 分钟</span>
+        </div>
+        <div class="prio-body">
+          <strong>Finder 红标目录：</strong><code>IGCSE ESL（0510）/</code>（从 <code>01 L1 ESL介绍</code> 起共 26 讲，含 <b>Social life / Fitness / Study &amp; life / Environment</b> 四大模块听说读写）<br>
+          <strong>寒假学法：</strong>从 <code>01 L1 ESL介绍</code> 开始按 <code>L2–L5</code>（Social life）与 <code>L8–L11</code>（Fitness）听写跟学；配套的 <code>英语第二/</code> 文件夹因里面是全英文原版书和 PPT，已取消红标，只当查资料用。
+        </div>
+      </div>
+
+      <div class="prio-card gray-card">
+        <div class="prio-head">
+          <div class="prio-title">4. ⚪ 以下纯英文教材/重复网课目录已取消红标（寒假先不硬啃）</div>
+          <span class="badge b-gray">灰色暂缓 · 避免被全英文劝退</span>
+        </div>
+        <div class="prio-body">
+          • <strong>数学/ · 物理/ · 英语第二/</strong>：里面是剑桥原版英文 PDF 教材、复旦英文 PPT 和历年真题库，<strong>没有中文讲课</strong>，只配合下方“中英对照翻译表”按章节查找公式与例题；<br>
+          • <strong>所有「GCSE 9-1 ...」英文长标题文件夹</strong>：英国本土英文视频课，与上面 CAIE 中文课重复；<br>
+          • <strong>附加数学 0606（含培优班）及化学/生物/经济/人文冷门课</strong>：寒假不分散精力。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 二、全英文 PDF / PPT 逐章中文翻译对照地图 -->
+  <section class="block" id="translator">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:#ECFDF5;color:#059669">译</div>
+      <div class="sec-title" style="color:#065F46">二、全英文 PDF / PPT 逐章中文翻译对照表（直接对号入座）</div>
+      <div class="sec-sub">覆盖本地 24 份数学讲义 PDF · 45 份物理复旦 PPT · 6 份 ESL PPT</div>
+    </div>
+
+    <div class="tab-bar">
+      <button type="button" class="tab-btn active" data-tab="math">数学 0580 讲义（24 份 PDF）</button>
+      <button type="button" class="tab-btn" data-tab="phys">物理 0625 复旦课件（45 份 PPT）</button>
+      <button type="button" class="tab-btn" data-tab="esl">英语 ESL PPT 与教辅（6 份 + 教材）</button>
+      <input id="mapSearch" class="tab-search" type="text" placeholder="搜英文文件名或中文知识点…（如 algebra / 压强）">
     </div>
 
     <div class="table-wrap">
@@ -287,66 +328,95 @@ footer a{color:var(--text-muted);text-decoration:none}
         <table>
           <thead>
             <tr>
-              <th>优先级</th>
+              <th>英文文件名（本地原文件）</th>
+              <th>中文直译（讲的是什么）</th>
+              <th>对应国内初中知识点</th>
+              <th>寒假优先级</th>
+            </tr>
+          </thead>
+          <tbody id="mapBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三、18个审题指令词 -->
+  <section class="block" id="commands">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:#EFF6FF;color:#2563EB">令</div>
+      <div class="sec-title">三、做全英文题必背：18 个审题指令动词（看懂它就懂题目要干嘛）</div>
+      <div class="sec-sub">很多题目不是不会算，是没看懂开头动词要求怎么写</div>
+    </div>
+    <div class="cmd-grid" id="cmdGrid"></div>
+  </section>
+
+  <!-- 四、完整文件夹对照表 -->
+  <section class="block" id="inventory">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:#F1F5F9;color:#334155">目</div>
+      <div class="sec-title">四、本地 GCSE 文件夹重整后的红标状态总览</div>
+      <div class="sec-sub">与 Mac Finder 最新标红完全同步</div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Finder 状态</th>
               <th>本地文件夹名称</th>
-              <th>寒假处理方式</th>
-              <th>推荐切入文件</th>
+              <th>里面是什么</th>
+              <th>寒假怎么用</th>
             </tr>
           </thead>
           <tbody>
             <tr class="row-red">
-              <td><span class="badge b-red">🔴 优先必修</span></td>
-              <td class="fname">IGCSE ESL（0510） / 英语第二</td>
-              <td><strong>每天必学</strong>：先看 L1–L17（读/听/说/写）</td>
-              <td><code>ESL Writing guide.pdf</code> ＋ 0510 讲义</td>
+              <td><span class="badge b-red">🔴 已标红</span></td>
+              <td class="fname">CAIE IG数学 01</td>
+              <td>王瑞雪老师中文目录系统课（含中国区真题讲解）</td>
+              <td><strong>数学第一首选</strong>：从 <code>00 导学课</code> 开始看</td>
             </tr>
             <tr class="row-red">
-              <td><span class="badge b-red">🔴 优先必修</span></td>
-              <td class="fname">IG数学（0580）系统录播课 / 数学笔记</td>
-              <td><strong>优先刷完前 15 讲</strong>：完成中文数学→英文题干切换</td>
-              <td><code>讲义/1–15.pdf</code> ＋ <code>Math 0580 Notes.pdf</code></td>
+              <td><span class="badge b-red">🔴 已标红</span></td>
+              <td class="fname">IG数学（0580）系统录播课</td>
+              <td>24 讲录播课 + 24 份全英文讲义 PDF</td>
+              <td>配合上方“24 份数学 PDF 中文翻译表”查漏补缺</td>
             </tr>
             <tr class="row-red">
-              <td><span class="badge b-red">🔴 优先必修</span></td>
-              <td class="fname">IGCSE物理（0625）系统录播课 / 物理笔记</td>
-              <td><strong>优先刷完 1.1–2.3（前 20 讲）</strong>：巩固优势学科</td>
-              <td><code>Physics Complete Formula.pdf</code> ＋ 讲义</td>
+              <td><span class="badge b-red">🔴 已标红</span></td>
+              <td class="fname">【2号课程】IGCSE物理培优进阶班 讲师：沈俊崇</td>
+              <td>沈俊崇老师全中文单元课 + 中国区真题讲解</td>
+              <td><strong>物理第一首选</strong>：从 <code>1.01 测量</code> 开始看</td>
+            </tr>
+            <tr class="row-red">
+              <td><span class="badge b-red">🔴 已标红</span></td>
+              <td class="fname">IGCSE物理（0625）系统录播课</td>
+              <td>55 讲分节录播课（涵盖力热光电原子）</td>
+              <td>与沈俊崇课程对照，按薄弱章节补看</td>
+            </tr>
+            <tr class="row-red">
+              <td><span class="badge b-red">🔴 已标红</span></td>
+              <td class="fname">IGCSE ESL（0510）</td>
+              <td>26 讲 ESL 听说读写系统课</td>
+              <td>每天 25 分钟，从 <code>01 L1 ESL介绍</code> 开始</td>
             </tr>
             <tr>
-              <td><span class="badge b-amber">🟡 备选扫盲</span></td>
-              <td class="fname">IG化学（0620）系统录播课 / 化学笔记</td>
-              <td>看春季课表决定；若选化学，仅看 <strong>01–05 讲</strong></td>
-              <td><code>Chemistry Notes.pdf</code> 前半部分</td>
+              <td><span class="badge b-gray">⚪ 已去红标</span></td>
+              <td class="fname">数学 / 物理 / 英语第二</td>
+              <td>全英文原版教材 PDF、复旦英文 PPT、历年英文真题</td>
+              <td><strong>别直接硬啃</strong>！听完中文视频再查题</td>
             </tr>
             <tr>
-              <td><span class="badge b-amber">🟡 备选了解</span></td>
-              <td class="fname">经济 / 商业 / 全球视角</td>
-              <td>确定高一选修后再看第 1–2 章中文笔记扫盲</td>
-              <td><code>CIE IGCSE经济0455-笔记.pdf</code></td>
-            </tr>
-            <tr>
-              <td><span class="badge b-gray">⚪ 寒假不碰</span></td>
-              <td class="fname">01 附加数学培优 / IG附加数学 0606</td>
-              <td>超前高年级内容（微积分/矩阵），0580 稳了再说</td>
-              <td>—</td>
-            </tr>
-            <tr>
-              <td><span class="badge b-gray">⚪ 寒假不碰</span></td>
-              <td class="fname">GCSE 9-1 数学/物理/化学/生物视频</td>
-              <td>英国本土考试局重复内容，与 CAIE 0580/0625 重复</td>
-              <td>—</td>
-            </tr>
-            <tr>
-              <td><span class="badge b-gray">⚪ 寒假不碰</span></td>
-              <td class="fname">【2号课程】培优进阶班 / 历年真题大套卷</td>
-              <td>属考前冲刺刷题阶段，开学后配合校内进度使用</td>
-              <td>—</td>
+              <td><span class="badge b-amber">🟡 暂未标红</span></td>
+              <td class="fname">IG化学（0620）/ 【2号】化学·经济培优</td>
+              <td>化学/经济系统课</td>
+              <td>确认春季课表有对应学科后再看前几讲扫盲</td>
             </tr>
             <tr>
               <td><span class="badge b-gray">⚪ 寒假不碰</span></td>
-              <td class="fname">英语第一 / 文学 / 世界文学 / 戏剧 / 会计 / 生物 / 地理 / 计算机</td>
-              <td>非过渡期刚需科目，不分散精力</td>
-              <td>—</td>
+              <td class="fname">01 附加数学0606 / GCSE 9-1 英文视频 / 生物地理戏剧</td>
+              <td>超纲进阶课、英国本土重复课或暂不选修科目</td>
+              <td>寒假一律忽略，不分散注意力</td>
             </tr>
           </tbody>
         </table>
@@ -354,11 +424,11 @@ footer a{color:var(--text-muted);text-decoration:none}
     </div>
   </section>
 
-  <!-- 三、数理化英文高频词汇卡 -->
+  <!-- 五、数理化英文高频词汇卡 -->
   <section class="block" id="vocab">
     <div class="sec-head">
       <div class="sec-icon" style="background:#ECFDF5;color:#059669">词</div>
-      <div class="sec-title">三、IGCSE 数学(0580) · 物理(0625) · 化学(0620) 开学前核心英文词汇卡</div>
+      <div class="sec-title">五、IGCSE 数学(0580) · 物理(0625) · 化学(0620) 开学前 72 个核心英文词</div>
       <div class="sec-sub">点击卡片可单独揭晓中文，支持一键隐藏中文自测</div>
     </div>
 
@@ -377,39 +447,144 @@ footer a{color:var(--text-muted);text-decoration:none}
     <div class="vocab-grid" id="vocabGrid"></div>
   </section>
 
-  <!-- 四、寒假每日节奏 -->
+  <!-- 六、寒假每日节奏 -->
   <section class="block" id="daily">
     <div class="sec-head">
       <div class="sec-icon" style="background:#FFFBEB;color:#B45309">练</div>
-      <div class="sec-title">四、寒假每日 50 分钟轻量衔接节奏（不搞疲劳战）</div>
+      <div class="sec-title">六、寒假每日 50 分钟轻量衔接节奏（先中文课、后英文术语）</div>
       <div class="sec-sub">把“基础英语＋数理英文切换”拆成每天可完成的小块</div>
     </div>
 
     <div class="plan-grid">
       <div class="plan-box" style="border-top:3px solid #DC2626">
-        <h4>前 25 分钟：🔴 英语地基 + ESL 0510</h4>
-        <p>背 20 个初中核心高频词 + 精读/跟读 10 分钟基本句型；每两天看 1 节 <code>IGCSE ESL（0510）</code> 录播课，配合 <code>ESL Writing guide.pdf</code> 练习写出<strong>无双动词、时态主谓一致</strong>的完整句子。</p>
+        <h4>前 25 分钟：🔴 ESL 0510 + 基础句子修错</h4>
+        <p>背 20 个初中核心高频词；每两天看 1 节 <code>IGCSE ESL（0510）</code> 红标视频课，练习写出<strong>无双动词、时态与主谓一致</strong>的完整英文短句，不直接硬啃全英文书。</p>
       </div>
       <div class="plan-box" style="border-top:3px solid #2563EB">
-        <h4>中 15 分钟：🔴 数学 0580 / 物理 0625 切课</h4>
-        <p>数学和物理<strong>隔天交替</strong>看 1 节系统录播课（15–20 分钟讲义为主），对照中文初中知识点，确保每节课的英文题目能独立读懂意思，不留白、写清公式步骤。</p>
+        <h4>中 15 分钟：🔴 王瑞雪数学 / 沈俊崇物理</h4>
+        <p>数学和物理<strong>隔天交替</strong>看 1 节红标中文系统课，看懂后再对照本页“翻译对照表”翻看 2–3 道英文例题，把题目中的英文词对上公式。</p>
       </div>
       <div class="plan-box" style="border-top:3px solid #059669">
-        <h4>后 10 分钟：🔴 本页数理英文词汇抽测</h4>
-        <p>打开上方“隐藏中文自测”，每天抽测 15 个数学 0580 + 物理 0625 术语，做到<strong>看到英文秒反应出中文含义和对应公式</strong>，开学即可稳住理科课堂表现。</p>
+        <h4>后 10 分钟：🔴 本页指令词 + 72 词汇抽测</h4>
+        <p>打开上方“隐藏中文自测”，每天抽测 15 个数学/物理术语和 3 个审题动词，做到<strong>看到英文就能立刻知道用哪条初中公式</strong>。</p>
       </div>
     </div>
   </section>
 
   <footer>
     整理依据：CAIE IGCSE 0510（ESL）、0580（Mathematics）、0625（Physics）、0620（Chemistry）课程讲义与大纲结构。<br>
-    <a href="../index.html">← 返回学习中心</a> · <a href="alevel-guide-V2.html">A-Level 资源库 →</a> · <a href="../guoji/shanghai-international-highschools-V1.html">上海国际高中全景 →</a> · V1 · 2026-12
+    <a href="../index.html">← 返回学习中心</a> · <a href="alevel-guide-V2.html">A-Level 资源库 →</a> · <a href="../guoji/shanghai-international-highschools-V1.html">上海国际高中全景 →</a> · V1.1 中文导学增强版 · 2026-12
   </footer>
 
 </div>
 
 <script>
 (function(){
+  /* 1. 全英文 PDF/PPT 中文对照数据 */
+  var MAPS = {
+    math: [
+      {f:'1.reviewing nubmer concepts.pdf', zh:'复习数的概念（整数、质因数、HCF/LCM、平方立方根）', cn:'六年级/初一：有理数、分解质因数、公因数公倍数', p:'red'},
+      {f:'2.Making sense of algebra.pdf', zh:'理解代数（字母代数、化简、展开、幂运算）', cn:'初一上：整式加减与幂的运算', p:'red'},
+      {f:'3.Lines, angles and shapes.pdf', zh:'线、角与基本平面图形（平行线性质、多边形内角和）', cn:'初一/初二：相交线平行线、三角形与多边形角', p:'red'},
+      {f:'4.Collecting, organising and displaying data.pdf', zh:'数据收集、整理与展示（频数表、条形图、饼图）', cn:'初一/初二：统计图表基础', p:'amber'},
+      {f:'5.Fractions and standard form.pdf', zh:'分数四则运算与科学记数法（a×10ⁿ）', cn:'初一：分数计算与科学记数法', p:'red'},
+      {f:'6.Equations and rearranging formulae.pdf', zh:'解一元方程与公式变形（用其他字母表示未知数）', cn:'初一：一元一次方程与公式恒等变形', p:'red'},
+      {f:'7.Perimeter, area and volume.pdf', zh:'周长、面积与立体体积（扇形弧长、柱体/锥体/球）', cn:'小学六/初三：圆与扇形、常见立体图形面积体积', p:'red'},
+      {f:'8.Introduction to probability.pdf', zh:'概率入门（基本概率 P(A)=n(A)/n(S)）', cn:'初三：简单随机事件概率', p:'amber'},
+      {f:'9.Sequences and sets.pdf', zh:'数列通项公式与集合（维恩图、交集∩、并集∪、补集）', cn:'初一规律探究 + 高一集合基础（新概念重点）', p:'red'},
+      {f:'10.Straight lines and quadratic equations.pdf', zh:'直线方程（y=mx+c 斜率截距）与一元二次方程', cn:'初二一次函数 + 初三一元二次方程', p:'red'},
+      {f:'11.Pythagoras’ theorem and similar shapes.pdf', zh:'勾股定理与相似图形（长度比、面积比 k²、体积比 k³）', cn:'初二勾股定理 + 初三相似三角形（注意体积比）', p:'red'},
+      {f:'12.Averages and measures of spread.pdf', zh:'平均数、中位数、众数与极差/四分位距 IQR', cn:'初二：数据的集中趋势与离散程度', p:'amber'},
+      {f:'13.Understanding measurement.pdf', zh:'单位换算、汇率、时间与误差上下限（Upper/Lower bounds）', cn:'初一近似数 + 误差区间计算（国内较少考，易丢分）', p:'red'},
+      {f:'14.Further solving of equations and inequalities.pdf', zh:'方程组、二次方程求根公式与一元一次不等式', cn:'初二二元一次方程组/不等式 + 初三求根公式', p:'red'},
+      {f:'15.Scale drawings, bearings and trigonometry.pdf', zh:'比例尺作图、方位角（三位度数）与三角比（sin/cos/tan）', cn:'初三解直角三角形（方位角需特别注意正北顺时针）', p:'red'},
+      {f:'16.Scatter diagrams and correlation.pdf', zh:'散点图与相关性（正相关/负相关、回归趋势线）', cn:'初二统计散点图延伸', p:'gray'},
+      {f:'17.Managing money.pdf', zh:'实用理财计算（单利、复利、折扣、税率、分期）', cn:'初一应用题（复利公式 A=P(1+r/100)ⁿ 常考）', p:'amber'},
+      {f:'18.Curved graphs.pdf', zh:'曲线图像（抛物线、反比例、三次曲线与切线斜率）', cn:'初二反比例 + 初三二次函数图像', p:'amber'},
+      {f:'19.Symmetry.pdf', zh:'轴对称与旋转对称（含立体图形对称面）', cn:'初二轴对称与中心对称', p:'gray'},
+      {f:'20.Histograms and frequency distribution diagrams.pdf', zh:'频率分布直方图（注意纵轴是 Frequency density=频数/组距）', cn:'初二频数分布直方图进阶（IGCSE纵轴定义不同）', p:'gray'},
+      {f:'21.Ratio, rate and proportion.pdf', zh:'比、速率与正反比例（含平方/立方比例关系 y=kx²）', cn:'初一比例 + 初二正反比例函数', p:'amber'},
+      {f:'22.More equations, formulae and functions.pdf', zh:'函数符号 f(x)、复合函数 fg(x) 与反函数 f⁻¹(x)', cn:'高一函数入门（体制内初中未学，开学重点）', p:'amber'},
+      {f:'23.Vectors and transformations.pdf', zh:'平面向量（列向量加减）与四大变换（平移/反射/旋转/位似）', cn:'初三向量初步 + 几何变换', p:'gray'},
+      {f:'24.Probability using tree diagrams and Venn diagrams.pdf', zh:'用树状图与维恩图求条件/复合概率', cn:'初三列表/树状图求概率延伸', p:'gray'}
+    ],
+    phys: [
+      {f:'1.physical quantities and unit.pptx', zh:'物理量与国际单位制（标量与矢量区分）', cn:'初二测量基础 + 标量矢量概念', p:'red'},
+      {f:'2.measurement.pptx', zh:'长度、体积与时间测量（游标卡尺/螺旋测微器/单摆周期）', cn:'初二长度体积测量（多游标卡尺与千分尺）', p:'red'},
+      {f:'3.Displacement and velocity.pptx', zh:'位移与速度（区分路程 distance 与位移 displacement）', cn:'初二机械运动（细化方向性）', p:'red'},
+      {f:'4.acceleration & motion graph.pptx', zh:'加速度 a=(v-u)/t 与运动图像（s-t 图、v-t 图斜率与面积）', cn:'高一匀变速入门（图像题必考，寒假重点）', p:'red'},
+      {f:'5.types of force and gravity.pptx', zh:'力的种类、重力 W=mg 与质量/重量区分', cn:'初二力学（严格区分质量 mass 与重量 weight）', p:'red'},
+      {f:'6.motion due to gravity.pptx', zh:'自由落体运动与终端速度（重力与空气阻力平衡）', cn:'初二力与运动平衡 + 自由落体', p:'red'},
+      {f:'7.Friction & analysis of force.pptx', zh:'摩擦力与受力分析（合力计算）', cn:'初二摩擦力与二力平衡', p:'red'},
+      {f:'8.Newton\'s law.pptx', zh:'牛顿三大定律（重点 F=ma 定量计算）', cn:'初二牛顿第一定律 + 高一 F=ma', p:'red'},
+      {f:'9.Hooke’s law.pptx', zh:'胡克定律（弹簧伸长量与拉力关系 F=kx）', cn:'初二弹力与弹簧测力计定量拓展', p:'red'},
+      {f:'10.forces in two dimensions.pptx', zh:'二维平面力的合成与分解（平行四边形作图）', cn:'高一力的合成（几何作图求合力）', p:'amber'},
+      {f:'11.circular motion.pptx', zh:'圆周运动与向心力定性理解', cn:'高中圆周运动定性概念', p:'gray'},
+      {f:'12.turning effect.pptx', zh:'力的转动效果（力矩 Moment = F × d 与杠杆平衡）', cn:'初三简单机械杠杆平衡条件', p:'red'},
+      {f:'13.Centre of mass & Stability.pptx', zh:'重心位置与物体稳定性', cn:'初二重心概念拓展', p:'amber'},
+      {f:'14.pressure.pptx', zh:'固体压强 p=F/A、液体压强 p=ρgh 与气压计/水银柱', cn:'初三压强（完全对接）', p:'red'},
+      {f:'15.momentum.pptx', zh:'动量 p=mv、冲量 Ft 与动量守恒碰撞', cn:'高中动量定理入门（注意方向正负号）', p:'amber'},
+      {f:'16.energy.pptx', zh:'能量形式、动能 ½mv² 与重力势能 mgh', cn:'初三机械能（定量公式计算）', p:'red'},
+      {f:'17.work & efficiency & power.pptx', zh:'功 W=Fd、机械效率 η 与功率 P=W/t', cn:'初三功、功率与机械效率（完全对接）', p:'red'},
+      {f:'18.energy conversion.pptx', zh:'能量转化与不可再生/可再生能源发电', cn:'初三能量守恒与能源', p:'amber'},
+      {f:'18.general wave properties.pptx', zh:'机械波基本性质（波长、频率、振幅、横波与纵波、波速 v=fλ）', cn:'高中机械波入门（文件编号与能源重号为18）', p:'amber'},
+      {f:'19.sound wave.pptx', zh:'声波产生、传播、音调/响度与回声测距', cn:'初二声现象（纵波疏密图解释）', p:'amber'},
+      {f:'20.light.pptx', zh:'光的反射定律与平面镜成像', cn:'初二光现象（反射与平面镜）', p:'amber'},
+      {f:'21.refraction of light.pptx', zh:'光的折射、折射率 n=sin i/sin r、全反射与凸透镜成像', cn:'初二光的折射与透镜（新增折射率定量公式）', p:'amber'},
+      {f:'22.1 Kinetic molecular model new.pptx', zh:'分子动理论与物态微观排列、布朗运动', cn:'初三分子动理论（英文描述题高频考点）', p:'red'},
+      {f:'22.2 temperature(DALE-PC...).pptx', zh:'温度计原理、温标（摄氏/开尔文）与热膨胀', cn:'初二物态变化与温度', p:'red'},
+      {f:'22.3 gas pressure.pptx', zh:'气体压强微观解释与玻意耳定律（p₁V₁=p₂V₂）', cn:'高中气体定律初步（分子碰撞解释）', p:'amber'},
+      {f:'22.4 Transfer of thermal energy new.pptx', zh:'热传递三种方式：热传导、热对流、热辐射', cn:'初三内能与热传递（英文简答题核心）', p:'red'},
+      {f:'22.5 specific heat capacity.pptx', zh:'比热容 Q=mcΔT 与物态变化潜热计算', cn:'初三比热容计算（完全对接）', p:'red'},
+      {f:'23.static charge.pptx', zh:'静电现象、摩擦起电与正负电荷相互作用', cn:'初三电荷入门', p:'gray'},
+      {f:'24.electric field.pptx', zh:'电场与电场线画法', cn:'高中电场定性概念', p:'gray'},
+      {f:'25.simple circuit NEW.pptx / simple circuit.pptx', zh:'简单电路：电流 I=Q/t、电压 V=E/Q、电动势与欧姆定律', cn:'初三电路电流电压电阻（建议直接看 NEW 版）', p:'amber'},
+      {f:'26.mains electricity.pptx', zh:'家庭电路、火线零线地线与保险丝/断路器安全', cn:'初三安全用电', p:'gray'},
+      {f:'27.electronics.pptx', zh:'基础电子元件（热敏电阻、光敏电阻、二极管、继电器）', cn:'传感器与分压器应用（国外特色考点）', p:'gray'},
+      {f:'28.transistor.pptx', zh:'晶体管开关原理（扩展内容）', cn:'电子电路拓展', p:'gray'},
+      {f:'29.logic gate.pptx', zh:'逻辑门电路（AND / OR / NOT / NAND / NOR 真值表）', cn:'数字电路逻辑门（部分新大纲已删，暂缓）', p:'gray'},
+      {f:'30.electron beams.pptx', zh:'阴极射线（电子束）偏转', cn:'带电粒子偏转初步', p:'gray'},
+      {f:'31.magnets.pptx', zh:'磁体性质、磁化与磁场线', cn:'初三磁现象', p:'gray'},
+      {f:'32 magnetic effect on current.pptx', zh:'电流的磁效应（通电直导线与螺线管磁场）', cn:'初三电生磁（安培定则）', p:'gray'},
+      {f:'33.magnetic force on a current.pptx', zh:'磁场对电流的作用力（左手定则与直流电动机）', cn:'初三电动机原理', p:'gray'},
+      {f:'34.electromagnetic induction.pptx', zh:'电磁感应现象（法拉第实验与右手定则）', cn:'初三磁生电（电磁感应）', p:'gray'},
+      {f:'35.generator.pptx', zh:'交流发电机工作原理与电流图像', cn:'初三发电机原理', p:'gray'},
+      {f:'36.transformer.pptx', zh:'变压器原理（Vp/Vs = Np/Ns 与高压输电降损）', cn:'高中变压器入门', p:'gray'},
+      {f:'37.inside atoms&atoms and particles.pptx', zh:'原子结构（质子中子电子）、同位素与α散射实验', cn:'初三化学原子结构 + 核物理基础', p:'gray'},
+      {f:'38.nuclear radiation.pptx', zh:'α / β / γ 三种核辐射性质与穿透力', cn:'核物理基础', p:'gray'},
+      {f:'39.radioactive decay.pptx', zh:'放射性衰变方程与半衰期（Half-life）图像计算', cn:'核衰变与半衰期', p:'gray'}
+    ],
+    esl: [
+      {f:'IGCSE ESL Unit 01--Reading-Preparation（115 pages）.pptx', zh:'阅读应试技巧总讲（扫读 skimming、定位扫读 scanning、同义替换）', cn:'对照国内阅读细节查找与同义词替换', p:'red'},
+      {f:'IGCSE ESL Unit 02---Writing-Preparation（97pages）.pptx', zh:'写作基础准备（邮件 email、非正式/正式语气、句子连接词）', cn:'对照初中书面表达：审题、格式与基础语法', p:'red'},
+      {f:'IGCSE ESL Unit 03---Listening-Preparation（110pages）.pptx', zh:'听力基础准备（数字拼写、抓关键词、转折词后听答案）', cn:'对照中考听力：预判词性与捕捉细节', p:'red'},
+      {f:'IGCSE ESL Unit 04---Speaking-Preparation（39pages）.pptx', zh:'口语考试准备（热身问答 + 2–3 分钟主题卡片对话展开）', cn:'口语话题扩展（用简单准确句表达观点）', p:'amber'},
+      {f:'IGCSE ESL Unit 06---Writing-Practice（91pages）.pptx', zh:'写作实战演练（报告 report、评论 review、议论文 article 范文）', cn:'进阶写作模板练习（高一开学后重点）', p:'amber'},
+      {f:'IGCSE ESL Unit 07---Listening-Practice（110pages）.pptx', zh:'听力套题实战演练', cn:'寒假后期用来检验听力适应度', p:'gray'}
+    ]
+  };
+
+  var COMMANDS = [
+    {en:'Calculate / Find', zh:'计算 / 求出', tip:'必须写出公式或算式步骤，最后带上正确单位。'},
+    {en:'State / Give / Name', zh:'直接写出', tip:'通常 1 分，不用写长篇解释，直接给名称、数值或短语。'},
+    {en:'Define', zh:'给出定义', tip:'用文字或公式精准定义物理量（如“单位时间通过的电荷量”）。'},
+    {en:'Describe', zh:'描述现象或趋势', tip:'只说“看到了什么变化 / 随着 X 增大 Y 如何变”，不要解释原因。'},
+    {en:'Explain', zh:'解释原因', tip:'必须用 because / so / therefore 讲清背后的原理，1 个分值对应 1 个得分点。'},
+    {en:'Show that ...', zh:'证明结果为某已知数', tip:'题目已给出答案，必须完整代值算出来，不能把答案代回去倒推。'},
+    {en:'Deduce / Hence', zh:'由此推导出', tip:'暗示你一定要用到上一问算出的结论，不可另起炉灶。'},
+    {en:'Suggest', zh:'合理推断 / 提出建议', tip:'结合学过的原理推测未知情境，通常答案不唯一，合情合理即得分。'},
+    {en:'Compare', zh:'对比异同', tip:'必须同时提到 A 和 B（用 higher than / while），只写一边不给分。'},
+    {en:'Sketch', zh:'画草图', tip:'无需描点，但形状趋势、起点、顶点、交点特征必须画对。'},
+    {en:'Plot', zh:'精准描点画图', tip:'必须读数据点在坐标纸上打 × 描点，并按要求连平滑曲线或直线。'},
+    {en:'Estimate', zh:'估算', tip:'先将数字保留 1 位有效数字再粗算，考查心算近似能力。'},
+    {en:'Expand / Simplify', zh:'展开 / 化简', tip:'代数去括号并合并同类项。'},
+    {en:'Factorise (completely)', zh:'（彻底）因式分解', tip:'先提公因式，再看平方差或十字相乘。'},
+    {en:'Make x the subject', zh:'公式变形（用其他字母表示 x）', tip:'移项、合并或开方，使等号左边只剩单独的 x。'},
+    {en:'Solve', zh:'解方程 / 不等式', tip:'求出未知数的值或取值范围（不等式乘除负数记得变号）。'},
+    {en:'Correct to 3 s.f.', zh:'保留 3 位有效数字', tip:'IGCSE 数学/物理默认精度，过程多留 1–2 位，最终四舍五入至 3 个有效数字。'},
+    {en:'Write down', zh:'直接写下（无需计算）', tip:'送分提示！说明这问一眼就能从图或上一问读出来，不需要复杂算式。'}
+  ];
+
   var VOCAB = [
     // Math 0580 (30)
     {s:'math', en:'integer / rational number', zh:'整数 / 有理数', note:'0580 L1 Reviewing number concepts'},
@@ -490,6 +665,57 @@ footer a{color:var(--text-muted);text-decoration:none}
     {s:'chem', en:'precipitate / titration / indicator', zh:'沉淀 / 滴定 / 指示剂', note:'实验题描述现象高频词'}
   ];
 
+  /* Render translation map */
+  var currentTab = 'math';
+  var mapBody = document.getElementById('mapBody');
+  var mapSearch = document.getElementById('mapSearch');
+  var tabBtns = document.querySelectorAll('.tab-btn');
+
+  function renderMap(){
+    var kw = mapSearch.value.trim().toLowerCase();
+    var list = MAPS[currentTab] || [];
+    mapBody.innerHTML = '';
+    list.forEach(function(item){
+      var hay = (item.f + ' ' + item.zh + ' ' + item.cn).toLowerCase();
+      if (kw && hay.indexOf(kw) === -1) return;
+      var tr = document.createElement('tr');
+      if (item.p === 'red') tr.className = 'row-red';
+      var badge = item.p === 'red'
+        ? '<span class="badge b-red">🔴 寒假必看</span>'
+        : (item.p === 'amber' ? '<span class="badge b-amber">🟡 开学补</span>' : '<span class="badge b-gray">⚪ 暂缓</span>');
+      tr.innerHTML =
+        '<td class="fname"><code>' + item.f + '</code></td>' +
+        '<td><strong>' + item.zh + '</strong></td>' +
+        '<td>' + item.cn + '</td>' +
+        '<td>' + badge + '</td>';
+      mapBody.appendChild(tr);
+    });
+  }
+
+  Array.prototype.forEach.call(tabBtns, function(btn){
+    btn.addEventListener('click', function(){
+      Array.prototype.forEach.call(tabBtns, function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentTab = btn.getAttribute('data-tab');
+      renderMap();
+    });
+  });
+  mapSearch.addEventListener('input', renderMap);
+  renderMap();
+
+  /* Render command words */
+  var cmdGrid = document.getElementById('cmdGrid');
+  COMMANDS.forEach(function(c){
+    var div = document.createElement('div');
+    div.className = 'cmd-card';
+    div.innerHTML =
+      '<div class="cmd-en">' + c.en + '</div>' +
+      '<div class="cmd-zh">' + c.zh + '</div>' +
+      '<div class="cmd-tip">' + c.tip + '</div>';
+    cmdGrid.appendChild(div);
+  });
+
+  /* Render vocab flashcards */
   var vq = document.getElementById('vq');
   var vSub = document.getElementById('vSub');
   var toggleBlur = document.getElementById('toggleBlur');
@@ -497,7 +723,7 @@ footer a{color:var(--text-muted);text-decoration:none}
   var grid = document.getElementById('vocabGrid');
   var hiddenMode = false;
 
-  function render(){
+  function renderVocab(){
     var kw = vq.value.trim().toLowerCase();
     var sub = vSub.value;
     grid.innerHTML = '';
@@ -537,9 +763,9 @@ footer a{color:var(--text-muted);text-decoration:none}
     }
   });
 
-  vq.addEventListener('input', render);
-  vSub.addEventListener('change', render);
-  render();
+  vq.addEventListener('input', renderVocab);
+  vSub.addEventListener('change', renderVocab);
+  renderVocab();
 })();
 </script>
 </body>
