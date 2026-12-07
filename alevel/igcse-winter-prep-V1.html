@@ -158,6 +158,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;ba
 .vs-chem{background:#F3E8FF;color:#7C3AED}
 .speak-btn{font-family:inherit;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:100px;border:1px solid var(--border-light);background:#F8FAFC;color:#334155;cursor:pointer;transition:var(--transition)}
 .speak-btn:hover{background:#EFF6FF;border-color:#93C5FD;color:#1D4ED8}
+.v-pic{margin:6px 0 8px;border-radius:8px;background:#F8FAFC;border:1px solid #E2E8F0;padding:4px 6px;display:flex;align-items:center;justify-content:center;height:72px;overflow:hidden}
+.v-pic svg{width:100%;height:100%;max-width:210px;display:block}
+.quiz-pic{margin:0 auto 12px;max-width:240px;height:78px}
 .v-en{font-size:.98rem;font-weight:800;color:var(--text-main);letter-spacing:-.01em}
 .v-zh{font-size:.82rem;font-weight:700;color:var(--primary-dark);margin-top:3px}
 .v-memo{font-size:.73rem;color:#92400E;background:#FFFBEB;border:1px solid #FDE68A;border-radius:6px;padding:5px 7px;margin-top:6px;line-height:1.45}
@@ -446,12 +449,12 @@ footer a{color:var(--text-muted);text-decoration:none}
     </div>
   </section>
 
-  <!-- 五、数理化英文高频词汇卡 + 拆词记忆 + 闯关游戏 -->
+  <!-- 五、数理化英文高频词汇卡 + 图解 + 拆词记忆 + 闯关游戏 -->
   <section class="block" id="vocab">
     <div class="sec-head">
       <div class="sec-icon" style="background:#ECFDF5;color:#059669">词</div>
-      <div class="sec-title">五、72 个数理化核心词：🔊听发音 + 拆词记忆妙招 + 🎮 4选1闯关</div>
-      <div class="sec-sub">先看 10 个词根规律，再按视频章节每次只背 6–10 个</div>
+      <div class="sec-title">五、72 个带图解核心词：🖼 图案记忆 + 🔊 听发音 + 💡 拆词妙招 + 🎮 4选1闯关</div>
+      <div class="sec-sub">每张卡片配专属手绘示意图，看图秒懂含义</div>
     </div>
 
     <div class="roots-grid" id="rootsGrid"></div>
@@ -483,7 +486,9 @@ footer a{color:var(--text-muted);text-decoration:none}
       <div class="quiz-word-row">
         <div class="quiz-word" id="qWord"></div>
         <button type="button" class="speak-btn" id="qSpeak">🔊 听发音</button>
+        <button type="button" class="speak-btn" id="qHintPic">🖼 看图提示</button>
       </div>
+      <div class="v-pic quiz-pic hidden" id="qPic"></div>
       <div class="quiz-opts" id="qOpts"></div>
       <div class="quiz-fb" id="qFb"></div>
       <div style="text-align:right;margin-top:10px">
@@ -725,6 +730,87 @@ footer a{color:var(--text-muted);text-decoration:none}
     {s:'chem', m:'chem', en:'precipitate / titration / indicator', zh:'沉淀 / 滴定 / 指示剂', memo:'indicate=指示告诉你酸还是碱；precipitate=反应掉到底部的沉淀物', note:'实验题描述现象高频词'}
   ];
 
+  var DIAGRAMS = {
+    'integer / rational number': '<svg viewBox="0 0 200 66"><line x1="16" y1="36" x2="184" y2="36" stroke="#64748B" stroke-width="2"/><polygon points="184,36 177,32 177,40" fill="#64748B"/><circle cx="38" cy="36" r="4" fill="#2563EB"/><text x="32" y="54" font-size="11" font-weight="700" fill="#1E293B">-2</text><circle cx="72" cy="36" r="4" fill="#2563EB"/><text x="68" y="54" font-size="11" font-weight="700" fill="#1E293B">0</text><circle cx="106" cy="36" r="4" fill="#DC2626"/><text x="98" y="24" font-size="11" font-weight="800" fill="#DC2626">1/2</text><circle cx="140" cy="36" r="4" fill="#2563EB"/><text x="136" y="54" font-size="11" font-weight="700" fill="#1E293B">1</text><circle cx="168" cy="36" r="4" fill="#2563EB"/><text x="164" y="54" font-size="11" font-weight="700" fill="#1E293B">2</text></svg>',
+    'prime factor / HCF / LCM': '<svg viewBox="0 0 200 66"><circle cx="100" cy="14" r="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/><text x="93" y="18" font-size="10" font-weight="800" fill="#1D4ED8">12</text><line x1="92" y1="22" x2="66" y2="36" stroke="#64748B" stroke-width="1.5"/><line x1="108" y1="22" x2="134" y2="36" stroke="#64748B" stroke-width="1.5"/><circle cx="62" cy="44" r="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/><text x="58" y="48" font-size="10" font-weight="800" fill="#DC2626">2</text><circle cx="138" cy="44" r="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/><text x="134" y="48" font-size="10" font-weight="800" fill="#1D4ED8">6</text><text x="154" y="48" font-size="10" font-weight="700" fill="#475569">→ 2×3</text></svg>',
+    'significant figures (s.f.)': '<svg viewBox="0 0 200 66"><rect x="20" y="16" width="160" height="34" rx="8" fill="#EFF6FF" stroke="#93C5FD"/><text x="32" y="39" font-size="18" font-weight="800" fill="#94A3B8">0.0</text><rect x="64" y="20" width="46" height="25" rx="5" fill="#FEF3C7" stroke="#F59E0B"/><text x="68" y="39" font-size="18" font-weight="800" fill="#DC2626">345</text><text x="114" y="39" font-size="18" font-weight="800" fill="#94A3B8">6</text><text x="130" y="38" font-size="10" font-weight="700" fill="#1D4ED8">3 s.f.</text></svg>',
+    'decimal places (d.p.)': '<svg viewBox="0 0 200 66"><text x="34" y="40" font-size="22" font-weight="800" fill="#334155">3.</text><rect x="57" y="18" width="38" height="28" rx="6" fill="#DBEAFE" stroke="#2563EB"/><text x="61" y="40" font-size="22" font-weight="800" fill="#1D4ED8">14</text><text x="98" y="40" font-size="22" font-weight="800" fill="#CBD5E1">159</text><text x="142" y="37" font-size="10" font-weight="700" fill="#059669">2 d.p.</text></svg>',
+    'standard form': '<svg viewBox="0 0 200 66"><text x="20" y="42" font-size="15" font-weight="800" fill="#64748B">35000</text><path d="M74 34 Q88 20 100 34" fill="none" stroke="#2563EB" stroke-width="2"/><polygon points="102,36 95,33 100,28" fill="#2563EB"/><text x="108" y="42" font-size="16" font-weight="800" fill="#DC2626">3.5×10⁴</text></svg>',
+    'fraction / reciprocal': '<svg viewBox="0 0 200 66"><text x="48" y="25" font-size="16" font-weight="800" fill="#2563EB">a</text><line x1="42" y1="31" x2="64" y2="31" stroke="#334155" stroke-width="2"/><text x="48" y="48" font-size="16" font-weight="800" fill="#DC2626">b</text><path d="M74 22 C92 14, 108 14, 124 22" fill="none" stroke="#059669" stroke-width="2"/><polygon points="126,23 118,24 121,17" fill="#059669"/><path d="M124 44 C108 52, 92 52, 74 44" fill="none" stroke="#059669" stroke-width="2"/><polygon points="72,43 80,42 77,49" fill="#059669"/><text x="138" y="25" font-size="16" font-weight="800" fill="#DC2626">b</text><line x1="132" y1="31" x2="154" y2="31" stroke="#334155" stroke-width="2"/><text x="138" y="48" font-size="16" font-weight="800" fill="#2563EB">a</text></svg>',
+    'ratio / proportion': '<svg viewBox="0 0 200 66"><rect x="24" y="18" width="20" height="20" rx="4" fill="#2563EB"/><rect x="48" y="18" width="20" height="20" rx="4" fill="#2563EB"/><text x="74" y="34" font-size="16" font-weight="800" fill="#334155">:</text><rect x="86" y="18" width="20" height="20" rx="4" fill="#F59E0B"/><rect x="110" y="18" width="20" height="20" rx="4" fill="#F59E0B"/><rect x="134" y="18" width="20" height="20" rx="4" fill="#F59E0B"/><text x="72" y="56" font-size="11" font-weight="800" fill="#1E293B">2 : 3</text></svg>',
+    'percentage increase / compound interest': '<svg viewBox="0 0 200 66"><rect x="34" y="42" width="22" height="14" rx="2" fill="#93C5FD"/><rect x="66" y="32" width="22" height="24" rx="2" fill="#60A5FA"/><rect x="98" y="20" width="22" height="36" rx="2" fill="#2563EB"/><rect x="130" y="8" width="22" height="48" rx="2" fill="#DC2626"/><path d="M36 38 Q95 26 146 6" fill="none" stroke="#059669" stroke-width="2"/><text x="156" y="22" font-size="12" font-weight="800" fill="#DC2626">+%</text></svg>',
+    'algebraic expression / term / coefficient': '<svg viewBox="0 0 200 66"><circle cx="46" cy="34" r="15" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/><text x="39" y="40" font-size="20" font-weight="800" fill="#DC2626">3</text><text x="64" y="40" font-size="20" font-weight="800" fill="#1D4ED8">x²</text><text x="92" y="40" font-size="20" font-weight="800" fill="#475569">+ 5y</text><text x="24" y="59" font-size="9" font-weight="700" fill="#B45309">系数 coeff.</text></svg>',
+    'expand / factorise': '<svg viewBox="0 0 200 66"><rect x="16" y="18" width="66" height="30" rx="6" fill="#EFF6FF" stroke="#2563EB"/><text x="24" y="38" font-size="14" font-weight="800" fill="#1D4ED8">2(x+3)</text><path d="M88 26 L112 26" stroke="#DC2626" stroke-width="2"/><polygon points="114,26 108,22 108,30" fill="#DC2626"/><path d="M114 40 L90 40" stroke="#059669" stroke-width="2"/><polygon points="88,40 94,36 94,44" fill="#059669"/><rect x="118" y="18" width="66" height="30" rx="6" fill="#ECFDF5" stroke="#059669"/><text x="126" y="38" font-size="14" font-weight="800" fill="#047857">2x + 6</text></svg>',
+    'simplify / substitute': '<svg viewBox="0 0 200 66"><rect x="18" y="18" width="44" height="28" rx="6" fill="#FEF3C7" stroke="#F59E0B"/><text x="26" y="36" font-size="13" font-weight="800" fill="#B45309">x=5</text><path d="M68 32 L92 32" stroke="#2563EB" stroke-width="2"/><polygon points="94,32 87,28 87,36" fill="#2563EB"/><text x="100" y="37" font-size="14" font-weight="800" fill="#1E293B">2(5)+1 = 11</text></svg>',
+    'rearrange the formula / make x the subject': '<svg viewBox="0 0 200 66"><text x="20" y="38" font-size="14" font-weight="700" fill="#64748B">y = 2x+1</text><path d="M88 34 L108 34" stroke="#2563EB" stroke-width="2"/><polygon points="110,34 104,30 104,38" fill="#2563EB"/><rect x="114" y="18" width="18" height="28" rx="4" fill="#FEE2E2" stroke="#DC2626"/><text x="118" y="37" font-size="15" font-weight="800" fill="#DC2626">x</text><text x="136" y="37" font-size="13" font-weight="800" fill="#1D4ED8">= (y-1)/2</text></svg>',
+    'linear equation / simultaneous equations': '<svg viewBox="0 0 200 66"><line x1="30" y1="54" x2="170" y2="54" stroke="#CBD5E1" stroke-width="1.5"/><line x1="50" y1="10" x2="50" y2="58" stroke="#CBD5E1" stroke-width="1.5"/><line x1="40" y1="50" x2="155" y2="14" stroke="#2563EB" stroke-width="2.5"/><line x1="45" y1="14" x2="155" y2="48" stroke="#059669" stroke-width="2.5"/><circle cx="102" cy="31" r="5" fill="#DC2626"/><text x="110" y="28" font-size="10" font-weight="800" fill="#DC2626">(x, y)</text></svg>',
+    'quadratic equation': '<svg viewBox="0 0 200 66"><line x1="26" y1="44" x2="174" y2="44" stroke="#94A3B8" stroke-width="1.5"/><line x1="100" y1="8" x2="100" y2="60" stroke="#94A3B8" stroke-width="1.5"/><path d="M48 12 Q100 72 152 12" fill="none" stroke="#2563EB" stroke-width="2.5"/><circle cx="67" cy="44" r="3.5" fill="#DC2626"/><circle cx="133" cy="44" r="3.5" fill="#DC2626"/><text x="148" y="28" font-size="11" font-weight="800" fill="#2563EB">x²</text></svg>',
+    'inequality': '<svg viewBox="0 0 200 66"><line x1="20" y1="40" x2="180" y2="40" stroke="#64748B" stroke-width="2"/><line x1="80" y1="40" x2="165" y2="40" stroke="#DC2626" stroke-width="4"/><polygon points="170,40 160,34 160,46" fill="#DC2626"/><circle cx="80" cy="40" r="6" fill="#fff" stroke="#DC2626" stroke-width="2.5"/><text x="72" y="24" font-size="13" font-weight="800" fill="#DC2626">x &gt; 2</text></svg>',
+    'gradient (slope) / y-intercept': '<svg viewBox="0 0 200 66"><line x1="46" y1="8" x2="46" y2="58" stroke="#94A3B8" stroke-width="1.5"/><line x1="26" y1="54" x2="176" y2="54" stroke="#94A3B8" stroke-width="1.5"/><line x1="30" y1="50" x2="166" y2="12" stroke="#2563EB" stroke-width="2.5"/><polyline points="88,34 134,34 134,21" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="3,2"/><circle cx="46" cy="45" r="4" fill="#DC2626"/><text x="53" y="48" font-size="10" font-weight="800" fill="#DC2626">c</text><text x="139" y="30" font-size="10" font-weight="800" fill="#059669">Δy/Δx</text></svg>',
+    'perpendicular / parallel lines': '<svg viewBox="0 0 200 66"><line x1="26" y1="22" x2="88" y2="22" stroke="#2563EB" stroke-width="2.5"/><line x1="26" y1="42" x2="88" y2="42" stroke="#2563EB" stroke-width="2.5"/><text x="48" y="58" font-size="10" font-weight="700" fill="#1D4ED8">∥ 平行</text><line x1="118" y1="48" x2="178" y2="48" stroke="#DC2626" stroke-width="2.5"/><line x1="148" y1="12" x2="148" y2="48" stroke="#DC2626" stroke-width="2.5"/><polyline points="148,38 158,38 158,48" fill="none" stroke="#DC2626" stroke-width="1.5"/><text x="132" y="61" font-size="10" font-weight="700" fill="#DC2626">⊥ 垂直</text></svg>',
+    'sequence / nth term': '<svg viewBox="0 0 200 66"><rect x="14" y="24" width="28" height="24" rx="5" fill="#EFF6FF" stroke="#2563EB"/><text x="24" y="40" font-size="12" font-weight="800" fill="#1D4ED8">2</text><rect x="54" y="24" width="28" height="24" rx="5" fill="#EFF6FF" stroke="#2563EB"/><text x="64" y="40" font-size="12" font-weight="800" fill="#1D4ED8">5</text><rect x="94" y="24" width="28" height="24" rx="5" fill="#EFF6FF" stroke="#2563EB"/><text x="104" y="40" font-size="12" font-weight="800" fill="#1D4ED8">8</text><rect x="134" y="24" width="32" height="24" rx="5" fill="#FEE2E2" stroke="#DC2626"/><text x="140" y="40" font-size="11" font-weight="800" fill="#DC2626">3n-1</text><path d="M36 22 Q48 10 60 22" fill="none" stroke="#059669" stroke-width="1.5"/><text x="41" y="13" font-size="9" font-weight="800" fill="#059669">+3</text></svg>',
+    'Venn diagram / union / intersection': '<svg viewBox="0 0 200 66"><rect x="30" y="8" width="140" height="50" rx="6" fill="#F8FAFC" stroke="#94A3B8"/><circle cx="82" cy="33" r="20" fill="rgba(37,99,235,0.22)" stroke="#2563EB" stroke-width="2"/><circle cx="118" cy="33" r="20" fill="rgba(220,38,38,0.22)" stroke="#DC2626" stroke-width="2"/><text x="93" y="37" font-size="12" font-weight="800" fill="#7C3AED">A∩B</text></svg>',
+    'function / inverse function': '<svg viewBox="0 0 200 66"><circle cx="34" cy="33" r="13" fill="#DBEAFE" stroke="#2563EB"/><text x="30" y="37" font-size="13" font-weight="800" fill="#1D4ED8">x</text><rect x="76" y="14" width="48" height="20" rx="5" fill="#2563EB"/><text x="90" y="28" font-size="11" font-weight="800" fill="#fff">f(x)</text><path d="M48 24 L74 24" stroke="#2563EB" stroke-width="2"/><path d="M126 24 L150 24" stroke="#2563EB" stroke-width="2"/><circle cx="166" cy="33" r="13" fill="#FEE2E2" stroke="#DC2626"/><text x="162" y="37" font-size="13" font-weight="800" fill="#DC2626">y</text><path d="M150 45 L50 45" stroke="#059669" stroke-width="2" stroke-dasharray="3,2"/><polygon points="48,45 55,41 55,49" fill="#059669"/><text x="86" y="58" font-size="10" font-weight="800" fill="#059669">f⁻¹(y)</text></svg>',
+    'perimeter / area / volume': '<svg viewBox="0 0 200 66"><rect x="20" y="16" width="38" height="32" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="4,2"/><text x="27" y="60" font-size="9" font-weight="700" fill="#DC2626">周长</text><rect x="78" y="16" width="38" height="32" fill="#93C5FD" stroke="#2563EB" stroke-width="2"/><text x="86" y="60" font-size="9" font-weight="700" fill="#2563EB">面积</text><polygon points="140,24 166,24 176,14 150,14" fill="#A7F3D0" stroke="#059669" stroke-width="1.5"/><rect x="140" y="24" width="26" height="24" fill="#6EE7B7" stroke="#059669" stroke-width="1.5"/><polygon points="166,24 176,14 176,38 166,48" fill="#34D399" stroke="#059669" stroke-width="1.5"/><text x="146" y="60" font-size="9" font-weight="700" fill="#059669">体积</text></svg>',
+    'surface area / cross-section': '<svg viewBox="0 0 200 66"><ellipse cx="52" cy="34" rx="12" ry="18" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><path d="M52 16 L146 16 L146 52 L52 52" fill="none" stroke="#2563EB" stroke-width="2"/><ellipse cx="146" cy="34" rx="12" ry="18" fill="#FCA5A5" stroke="#DC2626" stroke-width="2"/><ellipse cx="99" cy="34" rx="11" ry="18" fill="rgba(245,158,11,0.35)" stroke="#D97706" stroke-width="2" stroke-dasharray="3,2"/><text x="82" y="62" font-size="9" font-weight="800" fill="#B45309">横截面</text></svg>',
+    'parallel / acute / obtuse / reflex angle': '<svg viewBox="0 0 200 66"><polyline points="56,18 22,48 64,48" fill="none" stroke="#2563EB" stroke-width="2.5"/><path d="M36 48 A14 14 0 0 0 32 38" fill="none" stroke="#DC2626" stroke-width="2"/><text x="26" y="61" font-size="9" font-weight="700" fill="#2563EB">锐角</text><polyline points="84,18 106,48 142,48" fill="none" stroke="#059669" stroke-width="2.5"/><path d="M120 48 A14 14 0 0 0 98 37" fill="none" stroke="#DC2626" stroke-width="2"/><text x="96" y="61" font-size="9" font-weight="700" fill="#059669">钝角</text><circle cx="168" cy="34" r="14" fill="none" stroke="#7C3AED" stroke-width="2" stroke-dasharray="55 18"/><text x="155" y="61" font-size="9" font-weight="700" fill="#7C3AED">&gt;180°优角</text></svg>',
+    'congruent / similar shapes': '<svg viewBox="0 0 200 66"><polygon points="20,50 48,50 34,18" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="53" y="39" font-size="14" font-weight="800" fill="#1D4ED8">≅</text><polygon points="68,50 96,50 82,18" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><polygon points="118,50 136,50 127,28" fill="#ECFDF5" stroke="#059669" stroke-width="2"/><text x="140" y="42" font-size="14" font-weight="800" fill="#059669">∼</text><polygon points="154,52 184,52 169,14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/></svg>',
+    'Pythagoras’ theorem': '<svg viewBox="0 0 200 66"><polygon points="62,48 118,48 62,14" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.5"/><polyline points="62,40 70,40 70,48" fill="none" stroke="#DC2626" stroke-width="1.5"/><text x="48" y="34" font-size="12" font-weight="800" fill="#1D4ED8">a</text><text x="86" y="60" font-size="12" font-weight="800" fill="#1D4ED8">b</text><text x="93" y="29" font-size="12" font-weight="800" fill="#DC2626">c</text><text x="128" y="38" font-size="13" font-weight="800" fill="#DC2626">a²+b²=c²</text></svg>',
+    'trigonometry (sine / cosine / tangent)': '<svg viewBox="0 0 200 66"><polygon points="44,50 130,50 130,14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/><polyline points="122,50 122,42 130,42" fill="none" stroke="#2563EB" stroke-width="1.5"/><text x="64" y="46" font-size="11" font-weight="800" fill="#DC2626">θ</text><text x="82" y="61" font-size="10" font-weight="800" fill="#334155">A(邻边)</text><text x="134" y="36" font-size="10" font-weight="800" fill="#059669">O(对)</text><text x="72" y="26" font-size="10" font-weight="800" fill="#2563EB">H(斜)</text></svg>',
+    'bearing': '<svg viewBox="0 0 200 66"><circle cx="80" cy="36" r="24" fill="#F8FAFC" stroke="#94A3B8"/><line x1="80" y1="36" x2="80" y2="8" stroke="#334155" stroke-width="2"/><polygon points="80,6 76,13 84,13" fill="#334155"/><text x="84" y="14" font-size="10" font-weight="800" fill="#334155">N</text><line x1="80" y1="36" x2="104" y2="20" stroke="#DC2626" stroke-width="2.5"/><path d="M80 20 A16 16 0 0 1 93 26" fill="none" stroke="#DC2626" stroke-width="2"/><text x="114" y="38" font-size="13" font-weight="800" fill="#DC2626">045°</text></svg>',
+    'vector / translation / reflection / rotation': '<svg viewBox="0 0 200 66"><rect x="20" y="24" width="22" height="22" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/><path d="M46 35 L78 21" stroke="#DC2626" stroke-width="2.5"/><polygon points="80,20 72,20 75,27" fill="#DC2626"/><rect x="84" y="12" width="22" height="22" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/><line x1="138" y1="10" x2="138" y2="56" stroke="#059669" stroke-width="2" stroke-dasharray="3,2"/><polygon points="122,46 132,46 132,22" fill="#A7F3D0"/><polygon points="154,46 144,46 144,22" fill="#34D399"/></svg>',
+    'probability / mutually exclusive / independent': '<svg viewBox="0 0 200 66"><circle cx="34" cy="33" r="6" fill="#2563EB"/><line x1="40" y1="33" x2="88" y2="16" stroke="#64748B" stroke-width="2"/><line x1="40" y1="33" x2="88" y2="50" stroke="#64748B" stroke-width="2"/><text x="58" y="19" font-size="10" font-weight="800" fill="#059669">½</text><text x="58" y="54" font-size="10" font-weight="800" fill="#DC2626">½</text><line x1="94" y1="16" x2="144" y2="10" stroke="#64748B" stroke-width="1.5"/><line x1="94" y1="16" x2="144" y2="24" stroke="#64748B" stroke-width="1.5"/><circle cx="90" cy="16" r="4" fill="#059669"/><circle cx="90" cy="50" r="4" fill="#DC2626"/><text x="150" y="14" font-size="10" font-weight="800" fill="#1D4ED8">¼</text></svg>',
+    'mean / median / mode / range': '<svg viewBox="0 0 200 66"><rect x="30" y="34" width="18" height="20" fill="#93C5FD"/><rect x="56" y="20" width="18" height="34" fill="#2563EB"/><rect x="82" y="10" width="18" height="44" fill="#DC2626"/><rect x="108" y="28" width="18" height="26" fill="#93C5FD"/><rect x="134" y="38" width="18" height="16" fill="#93C5FD"/><line x1="22" y1="26" x2="162" y2="26" stroke="#059669" stroke-width="2" stroke-dasharray="4,2"/><text x="164" y="29" font-size="10" font-weight="800" fill="#059669">均值</text></svg>',
+
+    'scalar / vector quantity': '<svg viewBox="0 0 200 66"><rect x="20" y="18" width="66" height="28" rx="6" fill="#F1F5F9" stroke="#94A3B8"/><text x="30" y="37" font-size="13" font-weight="800" fill="#334155">5 kg</text><text x="36" y="58" font-size="9" font-weight="700" fill="#64748B">无方向标量</text><line x1="106" y1="32" x2="174" y2="32" stroke="#DC2626" stroke-width="3.5"/><polygon points="180,32 169,25 169,39" fill="#DC2626"/><text x="115" y="22" font-size="11" font-weight="800" fill="#DC2626">10 N →</text><text x="115" y="58" font-size="9" font-weight="700" fill="#DC2626">有方向矢量</text></svg>',
+    'displacement / velocity / acceleration': '<svg viewBox="0 0 200 66"><circle cx="28" cy="44" r="5" fill="#2563EB"/><circle cx="170" cy="24" r="5" fill="#DC2626"/><path d="M32 42 Q70 8 100 38 T165 25" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4,3"/><line x1="33" y1="43" x2="162" y2="25" stroke="#059669" stroke-width="2.5"/><polygon points="165,24 156,22 158,30" fill="#059669"/><text x="82" y="54" font-size="10" font-weight="800" fill="#059669">直线位移</text></svg>',
+    'gradient of distance-time / speed-time graph': '<svg viewBox="0 0 200 66"><line x1="36" y1="8" x2="36" y2="54" stroke="#475569" stroke-width="1.5"/><line x1="36" y1="54" x2="174" y2="54" stroke="#475569" stroke-width="1.5"/><polygon points="36,54 96,20 148,20 148,54" fill="rgba(5,150,105,0.18)"/><polyline points="36,54 96,20 148,20" fill="none" stroke="#059669" stroke-width="2.5"/><text x="20" y="18" font-size="10" font-weight="800" fill="#334155">v</text><text x="166" y="51" font-size="10" font-weight="800" fill="#334155">t</text><text x="88" y="42" font-size="10" font-weight="800" fill="#047857">面积=路程</text></svg>',
+    'deceleration / terminal velocity': '<svg viewBox="0 0 200 66"><path d="M80 26 A20 16 0 0 1 120 26 Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><line x1="84" y1="26" x2="98" y2="42" stroke="#64748B"/><line x1="116" y1="26" x2="102" y2="42" stroke="#64748B"/><circle cx="100" cy="45" r="4" fill="#334155"/><line x1="56" y1="40" x2="56" y2="16" stroke="#059669" stroke-width="2.5"/><polygon points="56,12 52,19 60,19" fill="#059669"/><line x1="144" y1="16" x2="144" y2="40" stroke="#DC2626" stroke-width="2.5"/><polygon points="144,44 140,37 148,37" fill="#DC2626"/><text x="150" y="34" font-size="9" font-weight="800" fill="#DC2626">F=W 匀速</text></svg>',
+    'mass / weight / gravitational field strength (g)': '<svg viewBox="0 0 200 66"><rect x="24" y="20" width="44" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><text x="32" y="38" font-size="12" font-weight="800" fill="#1D4ED8">5 kg</text><rect x="116" y="12" width="32" height="22" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/><line x1="132" y1="34" x2="132" y2="54" stroke="#DC2626" stroke-width="3"/><polygon points="132,58 127,50 137,50" fill="#DC2626"/><text x="142" y="52" font-size="11" font-weight="800" fill="#DC2626">W=mg</text></svg>',
+    'density': '<svg viewBox="0 0 200 66"><rect x="26" y="14" width="44" height="38" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><circle cx="38" cy="24" r="3" fill="#2563EB"/><circle cx="48" cy="24" r="3" fill="#2563EB"/><circle cx="58" cy="24" r="3" fill="#2563EB"/><circle cx="38" cy="34" r="3" fill="#2563EB"/><circle cx="48" cy="34" r="3" fill="#2563EB"/><circle cx="58" cy="34" r="3" fill="#2563EB"/><circle cx="43" cy="44" r="3" fill="#2563EB"/><circle cx="53" cy="44" r="3" fill="#2563EB"/><rect x="122" y="14" width="44" height="38" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/><circle cx="136" cy="28" r="3" fill="#94A3B8"/><circle cx="152" cy="40" r="3" fill="#94A3B8"/><text x="80" y="38" font-size="12" font-weight="800" fill="#DC2626">ρ=m/V</text></svg>',
+    'resultant force / friction / air resistance': '<svg viewBox="0 0 200 66"><rect x="76" y="20" width="48" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><line x1="124" y1="34" x2="176" y2="34" stroke="#059669" stroke-width="3"/><polygon points="182,34 172,29 172,39" fill="#059669"/><text x="134" y="25" font-size="10" font-weight="800" fill="#059669">10N</text><line x1="76" y1="34" x2="40" y2="34" stroke="#DC2626" stroke-width="2.5"/><polygon points="34,34 44,29 44,39" fill="#DC2626"/><text x="36" y="25" font-size="10" font-weight="800" fill="#DC2626">3N摩擦</text></svg>',
+    'moment of a force / pivot / equilibrium': '<svg viewBox="0 0 200 66"><polygon points="92,54 108,54 100,38" fill="#475569"/><line x1="30" y1="36" x2="170" y2="36" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/><line x1="42" y1="14" x2="42" y2="33" stroke="#DC2626" stroke-width="2.5"/><polygon points="42,36 38,29 46,29" fill="#DC2626"/><line x1="158" y1="14" x2="158" y2="33" stroke="#059669" stroke-width="2.5"/><polygon points="158,36 154,29 162,29" fill="#059669"/><text x="86" y="24" font-size="10" font-weight="800" fill="#334155">F₁d₁=F₂d₂</text></svg>',
+    'extension / Hooke’s law / spring constant': '<svg viewBox="0 0 200 66"><polyline points="40,10 52,15 40,20 52,25 40,30 46,34" fill="none" stroke="#64748B" stroke-width="2"/><polyline points="116,10 128,17 116,24 128,31 116,38 128,45 122,49" fill="none" stroke="#2563EB" stroke-width="2"/><rect x="114" y="49" width="16" height="10" rx="2" fill="#DC2626"/><line x1="146" y1="34" x2="146" y2="49" stroke="#DC2626" stroke-width="2"/><text x="152" y="45" font-size="10" font-weight="800" fill="#DC2626">伸长量 x</text></svg>',
+    'momentum / impulse': '<svg viewBox="0 0 200 66"><circle cx="48" cy="34" r="14" fill="#2563EB"/><text x="42" y="38" font-size="10" font-weight="800" fill="#fff">m₁</text><line x1="65" y1="34" x2="88" y2="34" stroke="#2563EB" stroke-width="2.5"/><polygon points="92,34 85,30 85,38" fill="#2563EB"/><circle cx="152" cy="34" r="14" fill="#DC2626"/><text x="146" y="38" font-size="10" font-weight="800" fill="#fff">m₂</text><line x1="135" y1="34" x2="112" y2="34" stroke="#DC2626" stroke-width="2.5"/><polygon points="108,34 115,30 115,38" fill="#DC2626"/><text x="86" y="58" font-size="10" font-weight="800" fill="#334155">p = mv</text></svg>',
+    'kinetic energy / gravitational potential energy': '<svg viewBox="0 0 200 66"><path d="M24 16 Q60 56 176 54" fill="none" stroke="#94A3B8" stroke-width="2.5"/><circle cx="34" cy="16" r="7" fill="#DC2626"/><text x="46" y="20" font-size="10" font-weight="800" fill="#DC2626">GPE=mgh</text><circle cx="122" cy="47" r="7" fill="#059669"/><line x1="132" y1="47" x2="162" y2="47" stroke="#059669" stroke-width="2.5"/><polygon points="166,47 159,43 159,51" fill="#059669"/><text x="120" y="36" font-size="10" font-weight="800" fill="#059669">KE=½mv²</text></svg>',
+    'work done / power / efficiency': '<svg viewBox="0 0 200 66"><rect x="34" y="22" width="32" height="26" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><line x1="68" y1="35" x2="128" y2="35" stroke="#DC2626" stroke-width="2.5"/><polygon points="134,35 126,30 126,40" fill="#DC2626"/><text x="86" y="28" font-size="11" font-weight="800" fill="#DC2626">F × d</text><text x="74" y="54" font-size="10" font-weight="700" fill="#059669">W = Fd · P = W/t</text></svg>',
+    'pressure': '<svg viewBox="0 0 200 66"><polygon points="44,14 64,14 54,48" fill="#DC2626"/><line x1="26" y1="48" x2="84" y2="48" stroke="#475569" stroke-width="2"/><text x="26" y="61" font-size="9" font-weight="800" fill="#DC2626">面积小=压强大</text><rect x="128" y="14" width="38" height="36" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="124" y="61" font-size="9" font-weight="800" fill="#2563EB">p=F/A, ρgh</text></svg>',
+    'kinetic particle model / Brownian motion': '<svg viewBox="0 0 200 66"><rect x="18" y="14" width="44" height="38" rx="4" fill="#EFF6FF" stroke="#2563EB"/><circle cx="31" cy="25" r="4" fill="#2563EB"/><circle cx="41" cy="25" r="4" fill="#2563EB"/><circle cx="51" cy="25" r="4" fill="#2563EB"/><circle cx="31" cy="36" r="4" fill="#2563EB"/><circle cx="41" cy="36" r="4" fill="#2563EB"/><circle cx="51" cy="36" r="4" fill="#2563EB"/><rect x="78" y="14" width="44" height="38" rx="4" fill="#ECFDF5" stroke="#059669"/><circle cx="91" cy="28" r="4" fill="#059669"/><circle cx="104" cy="32" r="4" fill="#059669"/><circle cx="96" cy="42" r="4" fill="#059669"/><circle cx="110" cy="43" r="4" fill="#059669"/><rect x="138" y="14" width="44" height="38" rx="4" fill="#FEF2F2" stroke="#DC2626"/><circle cx="148" cy="24" r="3.5" fill="#DC2626"/><circle cx="170" cy="38" r="3.5" fill="#DC2626"/><circle cx="155" cy="44" r="3.5" fill="#DC2626"/><text x="30" y="62" font-size="9" font-weight="700" fill="#334155">固</text><text x="95" y="62" font-size="9" font-weight="700" fill="#334155">液</text><text x="155" y="62" font-size="9" font-weight="700" fill="#334155">气</text></svg>',
+    'evaporation / boiling / melting': '<svg viewBox="0 0 200 66"><rect x="54" y="24" width="92" height="32" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><path d="M78 24 Q74 14 82 8" fill="none" stroke="#059669" stroke-width="2"/><path d="M100 24 Q96 14 104 8" fill="none" stroke="#059669" stroke-width="2"/><path d="M122 24 Q118 14 126 8" fill="none" stroke="#059669" stroke-width="2"/><circle cx="92" cy="44" r="4" fill="#fff" stroke="#2563EB"/><circle cx="112" cy="38" r="3" fill="#fff" stroke="#2563EB"/><text x="150" y="22" font-size="9" font-weight="800" fill="#059669">蒸发/沸腾</text></svg>',
+    'specific heat capacity': '<svg viewBox="0 0 200 66"><rect x="44" y="20" width="46" height="34" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><path d="M56 58 Q60 52 64 58 Q68 52 72 58" fill="none" stroke="#DC2626" stroke-width="2.5"/><rect x="74" y="10" width="6" height="34" rx="3" fill="#fff" stroke="#475569"/><rect x="75.5" y="24" width="3" height="18" fill="#DC2626"/><text x="106" y="38" font-size="13" font-weight="800" fill="#DC2626">Q=mcΔT</text></svg>',
+    'conduction / convection / radiation': '<svg viewBox="0 0 200 66"><rect x="14" y="28" width="44" height="10" fill="#94A3B8"/><circle cx="20" cy="33" r="4" fill="#DC2626"/><circle cx="34" cy="33" r="4" fill="#F59E0B"/><circle cx="48" cy="33" r="4" fill="#FDE047"/><text x="20" y="56" font-size="9" font-weight="700" fill="#334155">传导</text><path d="M90 44 C82 22, 114 22, 106 44" fill="none" stroke="#DC2626" stroke-width="2"/><polygon points="106,46 102,39 110,40" fill="#DC2626"/><text x="88" y="56" font-size="9" font-weight="700" fill="#334155">对流</text><circle cx="154" cy="24" r="9" fill="#F59E0B"/><path d="M164 32 Q170 36 176 32" fill="none" stroke="#DC2626" stroke-width="2"/><text x="150" y="56" font-size="9" font-weight="700" fill="#334155">辐射</text></svg>',
+    'wavelength / frequency / amplitude': '<svg viewBox="0 0 200 66"><line x1="16" y1="36" x2="184" y2="36" stroke="#94A3B8" stroke-width="1.5"/><path d="M24 36 Q42 8 60 36 T96 36 T132 36 T168 36" fill="none" stroke="#2563EB" stroke-width="2.5"/><line x1="42" y1="14" x2="114" y2="14" stroke="#DC2626" stroke-width="2"/><text x="72" y="11" font-size="10" font-weight="800" fill="#DC2626">λ 波长</text><line x1="150" y1="36" x2="150" y2="21" stroke="#059669" stroke-width="2"/><text x="155" y="29" font-size="9" font-weight="800" fill="#059669">A 振幅</text></svg>',
+    'transverse / longitudinal wave': '<svg viewBox="0 0 200 66"><path d="M16 24 Q28 8 40 24 T64 24 T88 24" fill="none" stroke="#2563EB" stroke-width="2.5"/><text x="32" y="52" font-size="9" font-weight="700" fill="#2563EB">横波 ↕</text><line x1="112" y1="18" x2="112" y2="34" stroke="#DC2626" stroke-width="2"/><line x1="117" y1="18" x2="117" y2="34" stroke="#DC2626" stroke-width="2"/><line x1="122" y1="18" x2="122" y2="34" stroke="#DC2626" stroke-width="2"/><line x1="136" y1="18" x2="136" y2="34" stroke="#DC2626" stroke-width="2"/><line x1="150" y1="18" x2="150" y2="34" stroke="#DC2626" stroke-width="2"/><line x1="155" y1="18" x2="155" y2="34" stroke="#DC2626" stroke-width="2"/><text x="122" y="52" font-size="9" font-weight="700" fill="#DC2626">纵波 ↔</text></svg>',
+    'reflection / refraction / total internal reflection': '<svg viewBox="0 0 200 66"><line x1="18" y1="48" x2="88" y2="48" stroke="#334155" stroke-width="3"/><polyline points="26,14 53,48 80,14" fill="none" stroke="#2563EB" stroke-width="2"/><text x="42" y="61" font-size="9" font-weight="700" fill="#2563EB">反射</text><rect x="114" y="34" width="70" height="24" fill="#DBEAFE"/><polyline points="122,12 146,34 162,56" fill="none" stroke="#DC2626" stroke-width="2"/><text x="136" y="63" font-size="9" font-weight="700" fill="#DC2626">折射折弯</text></svg>',
+    'electric charge / current (I) / potential difference (V)': '<svg viewBox="0 0 200 66"><rect x="38" y="16" width="124" height="36" rx="4" fill="none" stroke="#2563EB" stroke-width="2"/><rect x="86" y="10" width="28" height="12" fill="#FEF3C7" stroke="#F59E0B"/><text x="92" y="19" font-size="9" font-weight="800" fill="#B45309">电池</text><polygon points="154,28 162,36 168,28" fill="#DC2626"/><text x="66" y="42" font-size="11" font-weight="800" fill="#DC2626">I = Q/t · V</text></svg>',
+    'electromotive force (e.m.f.) / resistance (R)': '<svg viewBox="0 0 200 66"><line x1="20" y1="34" x2="56" y2="34" stroke="#334155" stroke-width="2"/><polyline points="56,34 64,22 74,46 84,22 94,46 104,22 112,34" fill="none" stroke="#DC2626" stroke-width="2.5"/><line x1="112" y1="34" x2="146" y2="34" stroke="#334155" stroke-width="2"/><text x="66" y="16" font-size="10" font-weight="800" fill="#DC2626">R = V/I</text><text x="150" y="38" font-size="10" font-weight="800" fill="#2563EB">Ω 欧姆</text></svg>',
+    'series / parallel circuit': '<svg viewBox="0 0 200 66"><rect x="20" y="14" width="60" height="36" fill="none" stroke="#2563EB" stroke-width="2"/><circle cx="38" cy="14" r="5" fill="#FDE047" stroke="#D97706"/><circle cx="62" cy="14" r="5" fill="#FDE047" stroke="#D97706"/><text x="36" y="61" font-size="9" font-weight="700" fill="#2563EB">串联</text><rect x="114" y="14" width="64" height="36" fill="none" stroke="#059669" stroke-width="2"/><line x1="114" y1="32" x2="178" y2="32" stroke="#059669" stroke-width="2"/><circle cx="146" cy="14" r="5" fill="#FDE047" stroke="#D97706"/><circle cx="146" cy="32" r="5" fill="#FDE047" stroke="#D97706"/><text x="134" y="61" font-size="9" font-weight="700" fill="#059669">并联</text></svg>',
+    'magnetic field / electromagnetic induction': '<svg viewBox="0 0 200 66"><rect x="40" y="24" width="44" height="18" fill="#EF4444"/><text x="56" y="37" font-size="11" font-weight="800" fill="#fff">N</text><rect x="84" y="24" width="44" height="18" fill="#3B82F6"/><text x="99" y="37" font-size="11" font-weight="800" fill="#fff">S</text><path d="M54 24 C54 6, 114 6, 114 24" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3,2"/><path d="M54 42 C54 60, 114 60, 114 42" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3,2"/><text x="138" y="37" font-size="10" font-weight="800" fill="#059669">切割→生电</text></svg>',
+    'transformer (step-up / step-down)': '<svg viewBox="0 0 200 66"><rect x="56" y="12" width="68" height="42" fill="none" stroke="#64748B" stroke-width="6"/><path d="M44 20 L66 20 M44 27 L66 27 M44 34 L66 34 M44 41 L66 41 M44 48 L66 48" stroke="#DC2626" stroke-width="2.5"/><path d="M114 26 L136 26 M114 36 L136 36" stroke="#2563EB" stroke-width="2.5"/><text x="142" y="36" font-size="10" font-weight="800" fill="#1D4ED8">Vp/Vs=Np/Ns</text></svg>',
+    'radioactive decay / half-life': '<svg viewBox="0 0 200 66"><line x1="36" y1="10" x2="36" y2="54" stroke="#475569" stroke-width="1.5"/><line x1="36" y1="54" x2="174" y2="54" stroke="#475569" stroke-width="1.5"/><path d="M36 14 Q74 44 168 52" fill="none" stroke="#DC2626" stroke-width="2.5"/><circle cx="70" cy="34" r="3.5" fill="#2563EB"/><circle cx="104" cy="44" r="3.5" fill="#2563EB"/><text x="76" y="32" font-size="9" font-weight="800" fill="#2563EB">½</text><text x="110" y="42" font-size="9" font-weight="800" fill="#2563EB">¼</text></svg>',
+
+    'solid / liquid / gas / diffusion': '<svg viewBox="0 0 200 66"><circle cx="34" cy="34" r="6" fill="#7C3AED"/><circle cx="48" cy="28" r="5" fill="#7C3AED"/><path d="M58 30 L108 18" stroke="#7C3AED" stroke-width="2" stroke-dasharray="3,2"/><polygon points="112,17 104,16 106,22" fill="#7C3AED"/><path d="M58 36 L124 44" stroke="#7C3AED" stroke-width="2" stroke-dasharray="3,2"/><circle cx="126" cy="20" r="4" fill="#A78BFA"/><circle cx="144" cy="42" r="4" fill="#A78BFA"/><text x="138" y="28" font-size="10" font-weight="800" fill="#6D28D9">扩散飘散</text></svg>',
+    'proton / neutron / electron / isotope': '<svg viewBox="0 0 200 66"><ellipse cx="80" cy="33" rx="34" ry="18" fill="none" stroke="#7C3AED" stroke-width="1.5"/><ellipse cx="80" cy="33" rx="18" ry="26" fill="none" stroke="#7C3AED" stroke-width="1.5"/><circle cx="76" cy="31" r="5" fill="#DC2626"/><circle cx="85" cy="36" r="5" fill="#94A3B8"/><circle cx="114" cy="33" r="3.5" fill="#2563EB"/><text x="128" y="30" font-size="10" font-weight="800" fill="#DC2626">+质子 ○中子</text><text x="128" y="44" font-size="10" font-weight="800" fill="#2563EB">e⁻电子</text></svg>',
+    'ionic / covalent / metallic bonding': '<svg viewBox="0 0 200 66"><circle cx="38" cy="33" r="14" fill="#FEE2E2" stroke="#DC2626"/><text x="31" y="37" font-size="11" font-weight="800" fill="#DC2626">Na⁺</text><circle cx="72" cy="33" r="14" fill="#DBEAFE" stroke="#2563EB"/><text x="65" y="37" font-size="11" font-weight="800" fill="#2563EB">Cl⁻</text><circle cx="136" cy="33" r="16" fill="none" stroke="#7C3AED" stroke-width="2"/><circle cx="156" cy="33" r="16" fill="none" stroke="#7C3AED" stroke-width="2"/><circle cx="146" cy="30" r="2.5" fill="#7C3AED"/><circle cx="146" cy="36" r="2.5" fill="#7C3AED"/><text x="132" y="59" font-size="9" font-weight="700" fill="#7C3AED">共用电子</text></svg>',
+    'chemical formula / balanced equation': '<svg viewBox="0 0 200 66"><circle cx="34" cy="32" r="7" fill="#94A3B8"/><circle cx="46" cy="32" r="7" fill="#94A3B8"/><text x="60" y="36" font-size="12" font-weight="800" fill="#334155">+</text><circle cx="82" cy="32" r="9" fill="#DC2626"/><text x="98" y="36" font-size="14" font-weight="800" fill="#2563EB">→</text><circle cx="136" cy="32" r="9" fill="#DC2626"/><circle cx="124" cy="24" r="6" fill="#94A3B8"/><circle cx="148" cy="24" r="6" fill="#94A3B8"/><text x="158" y="36" font-size="11" font-weight="800" fill="#059669">H₂O</text></svg>',
+    'state symbol: (s), (l), (g), (aq)': '<svg viewBox="0 0 200 66"><rect x="18" y="20" width="26" height="22" rx="3" fill="#CBD5E1"/><text x="23" y="35" font-size="10" font-weight="800" fill="#334155">(s)</text><path d="M74 18 Q84 36 74 44 Q64 36 74 18" fill="#60A5FA"/><text x="67" y="58" font-size="10" font-weight="800" fill="#2563EB">(l)</text><circle cx="118" cy="28" r="10" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="3,2"/><text x="110" y="32" font-size="10" font-weight="800" fill="#059669">(g)</text><rect x="148" y="20" width="32" height="24" rx="3" fill="#DBEAFE" stroke="#2563EB"/><text x="152" y="36" font-size="10" font-weight="800" fill="#1D4ED8">(aq)</text></svg>',
+    'relative atomic / molecular mass (Ar / Mr)': '<svg viewBox="0 0 200 66"><polygon points="94,54 106,54 100,40" fill="#64748B"/><line x1="40" y1="38" x2="160" y2="38" stroke="#334155" stroke-width="2.5"/><circle cx="52" cy="26" r="10" fill="#DBEAFE" stroke="#2563EB"/><text x="43" y="30" font-size="9" font-weight="800" fill="#1D4ED8">H₂O</text><rect x="134" y="18" width="28" height="18" rx="3" fill="#FEE2E2" stroke="#DC2626"/><text x="140" y="31" font-size="10" font-weight="800" fill="#DC2626">18</text></svg>',
+    'mole / molar mass / concentration': '<svg viewBox="0 0 200 66"><rect x="34" y="16" width="36" height="40" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><circle cx="46" cy="38" r="2.5" fill="#2563EB"/><circle cx="58" cy="44" r="2.5" fill="#2563EB"/><text x="42" y="12" font-size="9" font-weight="700" fill="#64748B">稀</text><rect x="120" y="16" width="36" height="40" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/><circle cx="129" cy="30" r="2.5" fill="#1D4ED8"/><circle cx="140" cy="34" r="2.5" fill="#1D4ED8"/><circle cx="148" cy="28" r="2.5" fill="#1D4ED8"/><circle cx="132" cy="42" r="2.5" fill="#1D4ED8"/><circle cx="144" cy="46" r="2.5" fill="#1D4ED8"/><circle cx="138" cy="49" r="2.5" fill="#1D4ED8"/><text x="120" y="12" font-size="9" font-weight="800" fill="#1D4ED8">浓 mol/dm³</text></svg>',
+    'solute / solvent / solution / saturated': '<svg viewBox="0 0 200 66"><rect x="24" y="28" width="14" height="14" rx="2" fill="#F59E0B"/><text x="18" y="56" font-size="9" font-weight="700" fill="#B45309">溶质</text><text x="48" y="39" font-size="13" font-weight="800" fill="#475569">+</text><rect x="66" y="20" width="28" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB"/><text x="68" y="56" font-size="9" font-weight="700" fill="#2563EB">溶剂</text><text x="104" y="39" font-size="13" font-weight="800" fill="#475569">=</text><rect x="122" y="20" width="34" height="28" rx="4" fill="#FEF3C7" stroke="#D97706"/><text x="126" y="56" font-size="9" font-weight="800" fill="#7C3AED">溶液</text></svg>',
+    'electrolysis / anode / cathode': '<svg viewBox="0 0 200 66"><rect x="44" y="18" width="112" height="38" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><rect x="66" y="10" width="10" height="34" fill="#DC2626"/><text x="64" y="53" font-size="9" font-weight="800" fill="#DC2626">+阳极</text><rect x="124" y="10" width="10" height="34" fill="#1E293B"/><text x="118" y="53" font-size="9" font-weight="800" fill="#1E293B">-阴极</text><circle cx="81" cy="28" r="2.5" fill="#fff" stroke="#DC2626"/><circle cx="119" cy="30" r="2.5" fill="#fff" stroke="#1E293B"/></svg>',
+    'exothermic / endothermic reaction': '<svg viewBox="0 0 200 66"><circle cx="48" cy="34" r="14" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/><path d="M32 34 L16 34 M64 34 L80 34" stroke="#DC2626" stroke-width="2"/><text x="26" y="59" font-size="9" font-weight="800" fill="#DC2626">外放热 exo</text><circle cx="146" cy="34" r="14" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><path d="M114 34 L130 34 M178 34 L162 34" stroke="#2563EB" stroke-width="2"/><text x="124" y="59" font-size="9" font-weight="800" fill="#2563EB">内吸热 endo</text></svg>',
+    'rate of reaction / catalyst / activation energy': '<svg viewBox="0 0 200 66"><path d="M24 50 Q80 6 168 48" fill="none" stroke="#94A3B8" stroke-width="2"/><path d="M24 50 Q80 24 168 48" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="4,2"/><text x="98" y="20" font-size="9" font-weight="800" fill="#059669">催化剂降能垒</text></svg>',
+    'reversible reaction / equilibrium': '<svg viewBox="0 0 200 66"><circle cx="44" cy="33" r="14" fill="#EFF6FF" stroke="#2563EB"/><text x="38" y="38" font-size="13" font-weight="800" fill="#1D4ED8">A</text><path d="M68 27 L128 27" stroke="#059669" stroke-width="2.5"/><polygon points="132,27 124,23 124,31" fill="#059669"/><path d="M132 39 L72 39" stroke="#DC2626" stroke-width="2.5"/><polygon points="68,39 76,35 76,43" fill="#DC2626"/><circle cx="156" cy="33" r="14" fill="#FEE2E2" stroke="#DC2626"/><text x="150" y="38" font-size="13" font-weight="800" fill="#DC2626">B</text></svg>',
+    'oxidation / reduction (redox)': '<svg viewBox="0 0 200 66"><rect x="20" y="14" width="72" height="38" rx="6" fill="#FEF2F2" stroke="#FCA5A5"/><text x="27" y="32" font-size="11" font-weight="800" fill="#DC2626">Oxidation</text><text x="27" y="45" font-size="9" font-weight="700" fill="#991B1B">失 e⁻ (OIL)</text><rect x="108" y="14" width="72" height="38" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/><text x="115" y="32" font-size="11" font-weight="800" fill="#059669">Reduction</text><text x="115" y="45" font-size="9" font-weight="700" fill="#065F46">得 e⁻ (RIG)</text></svg>',
+    'acid / alkali / base / neutralisation / pH': '<svg viewBox="0 0 200 66"><rect x="20" y="20" width="46" height="20" fill="#EF4444"/><rect x="66" y="20" width="26" height="20" fill="#F59E0B"/><rect x="92" y="20" width="18" height="20" fill="#22C55E"/><rect x="110" y="20" width="26" height="20" fill="#3B82F6"/><rect x="136" y="20" width="44" height="20" fill="#7C3AED"/><text x="28" y="54" font-size="9" font-weight="800" fill="#DC2626">酸 pH1</text><text x="89" y="54" font-size="9" font-weight="800" fill="#059669">中7</text><text x="142" y="54" font-size="9" font-weight="800" fill="#7C3AED">碱 pH14</text></svg>',
+    'filtration / crystallisation / distillation': '<svg viewBox="0 0 200 66"><polygon points="62,14 108,14 89,36 81,36" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><rect x="82" y="36" width="6" height="12" fill="#D97706"/><circle cx="85" cy="54" r="3" fill="#2563EB"/><rect x="66" y="42" width="38" height="18" fill="none" stroke="#2563EB" stroke-width="1.5"/><text x="118" y="36" font-size="10" font-weight="800" fill="#B45309">漏斗过滤</text></svg>',
+    'precipitate / titration / indicator': '<svg viewBox="0 0 200 66"><rect x="96" y="6" width="8" height="24" fill="#E2E8F0" stroke="#64748B"/><circle cx="100" cy="34" r="2.5" fill="#7C3AED"/><polygon points="82,42 118,42 126,58 74,58" fill="#F3E8FF" stroke="#7C3AED" stroke-width="2"/><circle cx="92" cy="54" r="2.5" fill="#7C3AED"/><circle cx="100" cy="54" r="2.5" fill="#7C3AED"/><circle cx="108" cy="54" r="2.5" fill="#7C3AED"/><text x="128" y="48" font-size="9" font-weight="800" fill="#6D28D9">滴定/沉淀</text></svg>'
+  };
+
+  function getDiagramSvg(en){
+    return DIAGRAMS[en] || '';
+  }
+
   /* Render root cards */
   var rootsGrid = document.getElementById('rootsGrid');
   ROOTS.forEach(function(r){
@@ -734,16 +820,129 @@ footer a{color:var(--text-muted);text-decoration:none}
     rootsGrid.appendChild(div);
   });
 
-  function speakWord(text){
-    if (!('speechSynthesis' in window)) return;
+  var SPEAK_OVERRIDES = {
+    'significant figures (s.f.)': ['significant figures'],
+    'decimal places (d.p.)': ['decimal places'],
+    'percentage increase / compound interest': ['percentage increase', 'compound interest'],
+    'rearrange the formula / make x the subject': ['rearrange the formula', 'make x the subject'],
+    'gradient (slope) / y-intercept': ['gradient', 'slope', 'y intercept'],
+    'perpendicular / parallel lines': ['perpendicular lines', 'parallel lines'],
+    'congruent / similar shapes': ['congruent shapes', 'similar shapes'],
+    'trigonometry (sine / cosine / tangent)': ['trigonometry', 'sine', 'cosine', 'tangent'],
+    'gradient of distance-time / speed-time graph': ['gradient', 'distance time graph', 'speed time graph'],
+    'mass / weight / gravitational field strength (g)': ['mass', 'weight', 'gravitational field strength'],
+    'moment of a force / pivot / equilibrium': ['moment of a force', 'pivot', 'equilibrium'],
+    'electric charge / current (I) / potential difference (V)': ['electric charge', 'current', 'potential difference'],
+    'electromotive force (e.m.f.) / resistance (R)': ['electromotive force', 'resistance'],
+    'series / parallel circuit': ['series circuit', 'parallel circuit'],
+    'transformer (step-up / step-down)': ['transformer', 'step up', 'step down'],
+    'parallel / acute / obtuse / reflex angle': ['parallel', 'acute angle', 'obtuse angle', 'reflex angle'],
+    'transverse / longitudinal wave': ['transverse wave', 'longitudinal wave'],
+    'exothermic / endothermic reaction': ['exothermic reaction', 'endothermic reaction'],
+    'reversible reaction / equilibrium': ['reversible reaction', 'equilibrium'],
+    'oxidation / reduction (redox)': ['oxidation', 'reduction', 'redox'],
+    'state symbol: (s), (l), (g), (aq)': ['state symbol', 'solid', 'liquid', 'gas', 'aqueous'],
+    'relative atomic / molecular mass (Ar / Mr)': ['relative atomic mass', 'relative molecular mass'],
+    'acid / alkali / base / neutralisation / pH': ['acid', 'alkali', 'base', 'neutralisation']
+  };
+
+  function getSpeakTerms(en){
+    if (SPEAK_OVERRIDES[en]) return SPEAK_OVERRIDES[en];
+    return en.split('/').map(function(part){
+      return part.replace(/\(.*?\)/g, '').replace(/[’']/g, ' ').replace(/[:]/g, ' ').trim();
+    }).filter(Boolean);
+  }
+
+  var audioPlayer = new Audio();
+  var playToken = 0;
+  var activeSpeakBtn = null;
+
+  function pickCleanEnglishVoice(){
+    if (!('speechSynthesis' in window)) return null;
+    var voices = window.speechSynthesis.getVoices() || [];
+    var preferred = ['Samantha', 'Google US English', 'Google UK English Female', 'Google UK English Male', 'Karen', 'Moira', 'Daniel'];
+    for (var i = 0; i < preferred.length; i++) {
+      for (var j = 0; j < voices.length; j++) {
+        if (voices[j].name.indexOf(preferred[i]) !== -1) return voices[j];
+      }
+    }
+    var bad = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Eddy|Flo|Fred|Good News|Grandma|Grandpa|Jester|Junior|Organ|Ralph|Reed|Rocko|Sandy|Shelley|Superstar|Trinoids|Whisper|Wobble|Zarvox/i;
+    for (var k = 0; k < voices.length; k++) {
+      if (voices[k].lang && voices[k].lang.indexOf('en') === 0 && !bad.test(voices[k].name)) return voices[k];
+    }
+    return null;
+  }
+
+  function speakViaTts(term, token, onDone){
+    if (!('speechSynthesis' in window)) { onDone(); return; }
     try {
-      window.speechSynthesis.cancel();
-      var clean = text.split('/')[0].replace(/\(.*?\)/g, '').trim();
-      var u = new SpeechSynthesisUtterance(clean);
-      u.lang = 'en-GB';
-      u.rate = 0.9;
+      var u = new SpeechSynthesisUtterance(term);
+      var v = pickCleanEnglishVoice();
+      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
+      u.rate = 0.92;
+      u.onend = function(){ if (token === playToken) onDone(); };
+      u.onerror = function(){ if (token === playToken) onDone(); };
       window.speechSynthesis.speak(u);
-    } catch (e) {}
+    } catch (e) {
+      onDone();
+    }
+  }
+
+  function resetSpeakBtn(){
+    if (activeSpeakBtn) {
+      activeSpeakBtn.textContent = '🔊 读音';
+      activeSpeakBtn = null;
+    }
+  }
+
+  function speakWord(text, btn){
+    playToken++;
+    var myToken = playToken;
+    resetSpeakBtn();
+    if (btn) { activeSpeakBtn = btn; }
+    try { audioPlayer.pause(); } catch (e) {}
+    if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+
+    var terms = getSpeakTerms(text);
+    var idx = 0;
+
+    function playNext(){
+      if (myToken !== playToken) return;
+      if (idx >= terms.length) {
+        resetSpeakBtn();
+        return;
+      }
+      var term = terms[idx];
+      if (activeSpeakBtn) {
+        activeSpeakBtn.textContent = terms.length > 1 ? ('🔊 ' + (idx + 1) + '/' + terms.length) : '🔊 播放中';
+      }
+      idx++;
+      var cleanQuery = term.replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+      var url = 'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(cleanQuery) + '&type=1';
+      var finished = false;
+      var advance = function(){
+        if (finished || myToken !== playToken) return;
+        finished = true;
+        setTimeout(playNext, 260);
+      };
+      audioPlayer.onended = advance;
+      audioPlayer.onerror = function(){
+        if (finished || myToken !== playToken) return;
+        finished = true;
+        speakViaTts(cleanQuery, myToken, function(){ setTimeout(playNext, 220); });
+      };
+      audioPlayer.src = url;
+      var p = audioPlayer.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function(){
+          if (finished || myToken !== playToken) return;
+          finished = true;
+          speakViaTts(cleanQuery, myToken, function(){ setTimeout(playNext, 220); });
+        });
+      }
+    }
+
+    playNext();
   }
 
   /* Render translation map */
@@ -809,6 +1008,8 @@ footer a{color:var(--text-muted);text-decoration:none}
   var qStreak = document.getElementById('qStreak');
   var qWord = document.getElementById('qWord');
   var qSpeak = document.getElementById('qSpeak');
+  var qHintPic = document.getElementById('qHintPic');
+  var qPic = document.getElementById('qPic');
   var qOpts = document.getElementById('qOpts');
   var qFb = document.getElementById('qFb');
   var qNext = document.getElementById('qNext');
@@ -846,13 +1047,14 @@ footer a{color:var(--text-muted);text-decoration:none}
       var badgeTxt = item.s === 'math' ? '数学 0580' : (item.s === 'phys' ? '物理 0625' : '化学 0620');
       div.innerHTML =
         '<div class="v-top"><span class="v-sub ' + badgeCls + '">' + badgeTxt + '</span><button type="button" class="speak-btn">🔊 读音</button></div>' +
+        '<div class="v-pic">' + getDiagramSvg(item.en) + '</div>' +
         '<div class="v-en">' + item.en + '</div>' +
         '<div class="v-zh">' + item.zh + '</div>' +
         '<div class="v-memo">💡 ' + item.memo + '</div>' +
         '<div class="v-note">' + item.note + '</div>';
       div.querySelector('.speak-btn').addEventListener('click', function(ev){
         ev.stopPropagation();
-        speakWord(item.en);
+        speakWord(item.en, ev.currentTarget);
       });
       div.addEventListener('click', function(){
         div.classList.toggle('revealed');
@@ -893,6 +1095,8 @@ footer a{color:var(--text-muted);text-decoration:none}
     qProgress.textContent = '第 ' + qIndex + ' 题 · 当前题库 ' + pool.length + ' 词';
     qStreak.textContent = '🔥 连对 ' + streak + ' 题 · 错题待重练 ' + retryPool.length + ' 题';
     qWord.textContent = currentItem.en;
+    qPic.innerHTML = getDiagramSvg(currentItem.en);
+    qPic.classList.add('hidden');
     qOpts.innerHTML = '';
 
     options.forEach(function(opt){
@@ -903,6 +1107,7 @@ footer a{color:var(--text-muted);text-decoration:none}
       btn.addEventListener('click', function(){
         var allBtns = qOpts.querySelectorAll('.q-opt');
         Array.prototype.forEach.call(allBtns, function(b){ b.disabled = true; });
+        qPic.classList.remove('hidden');
         if (opt.en === currentItem.en) {
           btn.classList.add('correct');
           streak++;
@@ -944,7 +1149,8 @@ footer a{color:var(--text-muted);text-decoration:none}
     nextQuizQuestion();
   });
 
-  qSpeak.addEventListener('click', function(){ if (currentItem) speakWord(currentItem.en); });
+  qSpeak.addEventListener('click', function(){ if (currentItem) speakWord(currentItem.en, qSpeak); });
+  qHintPic.addEventListener('click', function(){ qPic.classList.toggle('hidden'); });
   qNext.addEventListener('click', nextQuizQuestion);
 
   toggleBlur.addEventListener('click', function(){
