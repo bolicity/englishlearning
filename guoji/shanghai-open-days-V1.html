@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>上海国际高中 2026 年 12 月开放日与春招日程 | 实时排期 · 预约入口 · 避坑清单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="2026年12月上海国际高中校园开放日与2027春招考试排期汇总：按日期排序、支持区域/课程/适配梯队筛选，含预约渠道、考纲规则与择校核对要点。">
+<style>
+:root{
+  --primary:#2563EB; --primary-light:#EFF6FF; --primary-dark:#1D4ED8;
+  --bg:#F8FAFC; --bg-card:#FFFFFF;
+  --text-main:#0F172A; --text-muted:#475569; --text-light:#94A3B8;
+  --border-light:#E2E8F0; --border-hover:#CBD5E1;
+  --red:#DC2626; --green:#059669; --amber:#D97706; --purple:#7C3AED;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04);
+  --shadow-md:0 3px 8px -2px rgba(15,23,42,.06);
+  --shadow-hover:0 6px 14px -3px rgba(15,23,42,.09);
+  --radius-lg:10px; --radius-md:8px; --radius-sm:5px;
+  --transition:all .18s cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  background:var(--bg); color:var(--text-main); line-height:1.55; overflow-x:hidden;
+}
+.bg-decoration{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg-blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.20}
+.bg-blob:nth-child(1){width:420px;height:420px;background:#DBEAFE;top:-140px;right:-80px}
+.bg-blob:nth-child(2){width:360px;height:360px;background:#FEF3C7;bottom:-60px;left:-100px}
+.container{max-width:1180px;width:96%;margin:0 auto;padding:16px 8px 48px;position:relative;z-index:1}
+
+/* topbar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.topbar-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--text-muted);text-decoration:none;padding:6px 12px;border-radius:100px;background:#fff;border:1px solid var(--border-light);transition:var(--transition)}
+.back-link:hover{color:var(--primary);border-color:#BFDBFE}
+.version-pill{font-size:.7rem;font-weight:700;color:#B45309;background:#FEF3C7;border:1px solid #FDE68A;padding:3px 10px;border-radius:100px}
+
+/* hero */
+header.hero{text-align:center;margin-bottom:20px}
+.hero h1{font-size:1.85rem;font-weight:800;letter-spacing:-.02em;background:linear-gradient(135deg,#0F172A 0%,#2563EB 60%,#D97706 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.hero p{font-size:.88rem;color:var(--text-muted);max-width:760px;margin:0 auto}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0 8px}
+.stat-card{background:#fff;border:1px solid var(--border-light);border-radius:var(--radius-md);padding:12px 14px;box-shadow:var(--shadow-sm)}
+.stat-num{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.stat-num small{font-size:.72rem;font-weight:600;color:var(--text-light);margin-left:2px}
+.stat-label{font-size:.73rem;color:var(--text-muted);font-weight:600;margin-top:3px}
+
+/* anchors */
+.anchors{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0 22px}
+.anchors a{font-size:.75rem;font-weight:600;color:var(--text-muted);text-decoration:none;padding:5px 12px;border-radius:100px;background:#fff;border:1px solid var(--border-light);transition:var(--transition)}
+.anchors a:hover{color:var(--primary);border-color:#BFDBFE;background:var(--primary-light)}
+
+/* section */
+section.block{margin-bottom:28px;scroll-margin-top:14px}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--border-light)}
+.sec-icon{width:32px;height:32px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-icon svg{width:17px;height:17px}
+.sec-title{font-size:1.1rem;font-weight:800;letter-spacing:-.01em}
+.sec-sub{font-size:.76rem;color:var(--text-muted);margin-left:auto;text-align:right;font-weight:500}
+
+/* notes */
+.note{background:#FFFBEB;border:1px solid #FDE68A;border-left:4px solid #F59E0B;border-radius:var(--radius-sm);padding:10px 14px;font-size:.79rem;color:#78350F;margin-bottom:14px}
+.note.blue{background:var(--primary-light);border-color:#BFDBFE;border-left-color:var(--primary);color:#1E40AF}
+.note.red{background:#FEF2F2;border-color:#FECACA;border-left-color:#DC2626;color:#991B1B}
+.note strong{font-weight:700}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center;background:#fff;padding:10px 12px;border:1px solid var(--border-light);border-radius:var(--radius-md);box-shadow:var(--shadow-sm)}
+.filter-bar input,.filter-bar select{font-family:inherit;font-size:.79rem;padding:7px 10px;border:1px solid var(--border-light);border-radius:var(--radius-sm);background:#F8FAFC;color:var(--text-main);outline:none;transition:var(--transition)}
+.filter-bar input{flex:1;min-width:190px}
+.filter-bar input:focus,.filter-bar select:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.filter-reset{font-family:inherit;font-size:.74rem;font-weight:700;padding:6px 10px;border:1px solid var(--border-light);border-radius:var(--radius-sm);background:#fff;color:var(--text-muted);cursor:pointer;transition:var(--transition)}
+.filter-reset:hover{color:var(--primary);border-color:#BFDBFE}
+.filter-count{font-size:.74rem;color:var(--text-muted);font-weight:700;margin-left:auto;white-space:nowrap}
+
+/* tables */
+.table-wrap{background:#fff;border:1px solid var(--border-light);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:14px}
+.tbl-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.78rem;min-width:860px}
+thead th{background:#F1F5F9;color:#334155;font-weight:700;text-align:left;padding:9px 11px;white-space:nowrap;font-size:.74rem;letter-spacing:.01em;border-bottom:1px solid var(--border-light)}
+tbody td{padding:9px 11px;border-bottom:1px solid #F1F5F9;vertical-align:top;color:var(--text-muted)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#F8FAFC}
+td.name{font-weight:700;color:var(--text-main);min-width:155px}
+td.date{font-weight:800;color:#1D4ED8;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;color:var(--text-main)}
+
+a.sch{color:inherit;text-decoration:none;border-bottom:1.5px dashed #93C5FD;transition:var(--transition)}
+a.sch::after{content:'↗';font-size:.62em;color:var(--primary);margin-left:3px;vertical-align:super;font-weight:800}
+a.sch:hover{color:var(--primary-dark);border-bottom-color:var(--primary);border-bottom-style:solid}
+
+.tag{display:inline-block;font-size:.64rem;font-weight:700;padding:1px 7px;border-radius:100px;white-space:nowrap;vertical-align:middle}
+.t-top{background:#FEF2F2;color:#DC2626;border:1px solid #FECACA}
+.t-mid{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+.t-flex{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+.t-date{background:#FFFBEB;color:#B45309;border:1px solid #FDE68A}
+
+.curr{display:inline-flex;flex-wrap:wrap;gap:3px}
+.chip{font-size:.64rem;font-weight:600;padding:1px 6px;border-radius:4px;background:#F1F5F9;color:#475569;white-space:nowrap}
+
+/* cards */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.card-box{background:#fff;border:1px solid var(--border-light);border-radius:var(--radius-md);padding:13px 15px;box-shadow:var(--shadow-sm)}
+.card-box h4{font-size:.86rem;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:6px;color:var(--text-main)}
+.card-box p,.card-box li{font-size:.76rem;color:var(--text-muted);line-height:1.6}
+.card-box ul{padding-left:16px;margin-top:4px}
+
+.tips{display:grid;gap:9px}
+.tip{background:#fff;border:1px solid var(--border-light);border-radius:var(--radius-md);padding:12px 14px;box-shadow:var(--shadow-sm);display:flex;gap:11px}
+.tip-ico{width:26px;height:26px;border-radius:var(--radius-sm);background:var(--primary-light);color:var(--primary-dark);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.78rem;flex-shrink:0;margin-top:1px}
+.tip h4{font-size:.83rem;font-weight:700;margin-bottom:3px}
+.tip p{font-size:.76rem;color:var(--text-muted);line-height:1.55}
+
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--border-light);font-size:.72rem;color:var(--text-light);text-align:center;line-height:1.8}
+footer a{color:var(--text-muted);text-decoration:none}
+.hidden{display:none !important}
+@media(max-width:640px){
+  .hero h1{font-size:1.38rem}
+  .sec-sub{display:none}
+  .stat-num{font-size:1.25rem}
+}
+</style>
+</head>
+<body>
+<div class="bg-decoration"><div class="bg-blob"></div><div class="bg-blob"></div></div>
+
+<div class="container">
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <a href="../index.html" class="back-link">← 返回全景看板</a>
+      <a href="shanghai-international-highschools-V1.html" class="back-link">← 上海国际高中全景图鉴</a>
+    </div>
+    <span class="version-pill">2026年12月开放日 · V1 · 更新 2026-12-07</span>
+  </div>
+
+  <header class="hero">
+    <h1>上海国际高中 · 2026年12月开放日与春招日程</h1>
+    <p>汇总 2026 年 12 月中下旬仍可预约的校园开放日、春招测评场次与滚动预约校，附课程体系、参考学费、考试科目、预约通道及中等生/普娃适配梯度筛选。</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat-card"><div class="stat-num" style="color:#2563EB">3<small>个周末</small></div><div class="stat-label">12月剩余窗口（12/12–26）</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#059669">18<small>场次</small></div><div class="stat-label">已明确日期的开放日/春招考</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#D97706">6<small>所</small></div><div class="stat-label">12月滚动一对一预约校</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#7C3AED">501 / 615<small>分</small></div><div class="stat-label">2026 上海中考普高线 / 自招线</div></div>
+  </div>
+
+  <nav class="anchors">
+    <a href="#dated">12月定档排期总表</a>
+    <a href="#rolling">12月滚动预约校</a>
+    <a href="#rules">考纲与标化提醒</a>
+    <a href="#checklist">探校与缴费避坑 6 问</a>
+  </nav>
+
+  <!-- 一、定档场次 -->
+  <section class="block" id="dated">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:#EFF6FF;color:#2563EB">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+      </div>
+      <div class="sec-title">一、12 月已明确日期的开放日 / 春招场次</div>
+      <div class="sec-sub">2026年12月12日 — 12月26日 · 支持多条件实时筛选</div>
+    </div>
+
+    <div class="note blue">
+      <strong>报名截止提醒：</strong>开放日与春招考试多采用实名制预约，<strong>周末场次一般提前 2–4 天截止网申</strong>（如本周末 12/12–13 场次建议周初即完成预约）。出发前请以各校官方微信公众号最新推送或招办电话为准。
+    </div>
+
+    <div class="filter-bar">
+      <input id="q" type="text" placeholder="搜索学校、课程或关键词…（如 南模、BC、日本、中文卷）">
+      <select id="fDate">
+        <option value="">全部日期</option>
+        <option value="12月12日">12月12日（周六）</option>
+        <option value="12月13日">12月13日（周日）</option>
+        <option value="12月19日">12月19日（周六）</option>
+        <option value="12月20日">12月20日（周日）</option>
+        <option value="12月26日">12月26日（周六）</option>
+      </select>
+      <select id="fDist">
+        <option value="">全部区域</option>
+        <option>浦东</option><option>闵行</option><option>徐汇</option><option>松江</option>
+        <option>青浦</option><option>宝山</option><option>杨浦</option>
+      </select>
+      <select id="fCurr">
+        <option value="">全部课程</option>
+        <option>A-Level</option><option>IB</option><option>AP</option>
+        <option>BC</option><option>日本</option>
+      </select>
+      <select id="fTier">
+        <option value="">全部难度梯队</option>
+        <option value="包容友好">中等生/普娃较友好</option>
+        <option value="中游偏上">中游偏上/需过语言关</option>
+        <option value="头部高门槛">头部校（门槛极高）</option>
+      </select>
+      <button type="button" class="filter-reset" id="btnReset">重置</button>
+      <span class="filter-count" id="count"></span>
+    </div>
+
+    <div class="table-wrap">
+      <div class="tbl-scroll">
+        <table id="openDayTable">
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>学校名称</th>
+              <th>区域</th>
+              <th>开设课程</th>
+              <th>参考学费/年</th>
+              <th>活动与考试内容</th>
+              <th>预约方式与备注</th>
+              <th>难度梯队</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- 12/12 -->
+            <tr data-date="12月12日" data-dist="闵行" data-curr="BC" data-tier="中游偏上">
+              <td class="date">12月12日<br><span class="tag t-date">周六 08:00</span></td>
+              <td class="name">上海闵行区协和双语教科学校</td>
+              <td>闵行</td>
+              <td><span class="curr"><span class="chip">加拿大BC</span><span class="chip">融合</span></span></td>
+              <td class="num">~15 万</td>
+              <td>BC 课程宣讲、经验分享、探校；学生英语、英文数学笔试 + 中英文面试</td>
+              <td>官微“协和教科BC课程”预约；2027 春/秋招</td>
+              <td><span class="tag t-flex">中游偏上</span></td>
+            </tr>
+            <tr data-date="12月12日" data-dist="闵行" data-curr="IB A-Level" data-tier="中游偏上">
+              <td class="date">12月12日<br><span class="tag t-date">周六</span></td>
+              <td class="name">上海闵行区诺达双语学校（NACIS）</td>
+              <td>闵行</td>
+              <td><span class="curr"><span class="chip">IB</span><span class="chip">A-Level</span></span></td>
+              <td class="num">23.6–24 万</td>
+              <td>春招插班转轨全年级体验日、双语课堂体验与校园参观</td>
+              <td>官网/官微预约访校</td>
+              <td><span class="tag t-flex">中游偏上</span></td>
+            </tr>
+            <tr data-date="12月12日" data-dist="宝山" data-curr="AP A-Level" data-tier="头部高门槛">
+              <td class="date">12月12日<br><span class="tag t-date">周六</span></td>
+              <td class="name">WLSA 上海学校</td>
+              <td>宝山（同济路299号）</td>
+              <td><span class="curr"><span class="chip">美高AP</span><span class="chip">A-Level</span></span></td>
+              <td class="num">17.2–20.6 万</td>
+              <td>笔试（数学70分钟倒扣分 + 英语70分钟）+ 小组辩论 + 英文面试 + 家长面谈</td>
+              <td>官微“WLSA上海学校”或 021-65215533；考费 500–600 元；建议多邻国 110+</td>
+              <td><span class="tag t-top">头部高门槛</span></td>
+            </tr>
+
+            <!-- 12/13 -->
+            <tr data-date="12月13日" data-dist="徐汇" data-curr="BC A-Level" data-tier="中游偏上">
+              <td class="date">12月13日<br><span class="tag t-date">周日 09:00</span></td>
+              <td class="name">上海市民办南模中学（国际部）</td>
+              <td>徐汇（龙华西路323号）</td>
+              <td><span class="curr"><span class="chip">加拿大BC</span><span class="chip">A-Level</span></span></td>
+              <td class="num">13–14 万</td>
+              <td>春招说明会 + 校园参观 + 数学笔试（~80分钟）、英语笔试（~80分钟）及英语面试</td>
+              <td>官微“上海民办南模中学”或招办 021-64330581 / 64562025；住宿约 8,000 元/年</td>
+              <td><span class="tag t-flex">中游偏上</span></td>
+            </tr>
+            <tr data-date="12月13日" data-dist="杨浦" data-curr="AP A-Level" data-tier="包容友好">
+              <td class="date">12月13日<br><span class="tag t-date">周日</span></td>
+              <td class="name">上海杨浦双语学校（国际高中）</td>
+              <td>杨浦</td>
+              <td><span class="curr"><span class="chip">美高AP</span><span class="chip">A-Level</span></span></td>
+              <td class="num">~10 万</td>
+              <td>3.5年制春招线下考：英语 + <strong>中文卷数学</strong>笔试 + 中英文面试</td>
+              <td>官微预约；住宿约 4,200 元/学期；中文卷数学对转轨生友好</td>
+              <td><span class="tag t-mid">包容友好</span></td>
+            </tr>
+            <tr data-date="12月13日" data-dist="松江" data-curr="A-Level" data-tier="中游偏上">
+              <td class="date">12月13日<br><span class="tag t-date">周日</span></td>
+              <td class="name">上海赫贤学校（高中部）</td>
+              <td>松江</td>
+              <td><span class="curr"><span class="chip">A-Level</span><span class="chip">艺术</span></span></td>
+              <td class="num">~23 万</td>
+              <td>A-Level 高中部全日体验（含 25 人班/1–8 人小班介绍）、半天笔面试与校内午餐</td>
+              <td>官微预约；重英文浸润与综合素养</td>
+              <td><span class="tag t-flex">中游偏上</span></td>
+            </tr>
+            <tr data-date="12月13日" data-dist="青浦" data-curr="IB AP" data-tier="中游偏上">
+              <td class="date">12月13日<br><span class="tag t-date">周日</span></td>
+              <td class="name">上海青浦区世外高级中学</td>
+              <td>青浦</td>
+              <td><span class="curr"><span class="chip">IBDP</span><span class="chip">AP</span></span></td>
+              <td class="num">19–25 万</td>
+              <td>校园开放日暨初中毕业生家长见面会、校长面对面与课程宣讲</td>
+              <td>官微“青浦世外”预约</td>
+              <td><span class="tag t-flex">中游偏上</span></td>
+            </tr>
+
+            <!-- 12/19 -->
+            <tr data-date="12月19日" data-dist="闵行" data-curr="AP A-Level" data-tier="包容友好">
+              <td class="date">12月19日<br><span class="tag t-date">周六</span></td>
+              <td class="name">上海美高双语学校</td>
+              <td>闵行</td>
+              <td><span class="curr"><span class="chip">美高AP</span><span class="chip">A-Level</span></span></td>
+              <td class="num">~17.8 万</td>
+              <td>校园参观、特色课堂体验；学生数学+英语笔试、中英文面试</td>
+              <td>官微/招办预约（400-9609-559）；另有 12/26 高中专场</td>
+              <td><span class="tag t-mid">包容友好</span></td>
+            </tr>
+            <tr data-date="12月19日" data-dist="松江" data-curr="A-Level IB" data-tier="头部高门槛">
+              <td class="date">12月19日<br><span class="tag t-date">周六</span></td>
+              <td class="name">领科教育上海校区</td>
+              <td>松江</td>
+              <td><span class="curr"><span class="chip">A-Level</span><span class="chip">IBDP</span></span></td>
+              <td class="num">20–23 万</td>
+              <td>2027 春招预录取第二场：英语、数学（国内/国际卷）、科学思维、面试</td>
+              <td>领科官网/官微报名；沪上 A-Level 头部标杆校</td>
+              <td><span class="tag t-top">头部高门槛</span></td>
+            </tr>
+            <tr data-date="12月19日" data-dist="松江" data-curr="IB" data-tier="头部高门槛">
+              <td class="date">12月19日<br><span class="tag t-date">周六</span></td>
+              <td class="name">上海民办包玉刚实验学校（高中部）</td>
+              <td>松江</td>
+              <td><span class="curr"><span class="chip">IBDP</span></span></td>
+              <td class="num">21–21.6 万</td>
+              <td>高中部信息咨询会、IB 课程体系解析与招生政策说明</td>
+              <td>包校官网/官微预约；21 所双学籍校</td>
+              <td><span class="tag t-top">头部高门槛</span></td>
+            </tr>
+
+            <!-- 12/20 -->
+            <tr data-date="12月20日" data-dist="青浦" data-curr="AP A-Level" data-tier="包容友好">
+              <td class="date">12月20日<br><span class="tag t-date">周日 09:00</span></td>
+              <td class="name">上海宏润博源学校</td>
+              <td>青浦（朱家角）</td>
+              <td><span class="curr"><span class="chip">美高AP</span><span class="chip">A-Level</span></span></td>
+              <td class="num">~19.5 万</td>
+              <td>课程体系宣讲、访校 + 英语/数学笔试及全英文面试（另设 2027/1/23 场次）</td>
+              <td>官网/官微预约；配双师基础英语衔接（EF1/EF2）与走班制</td>
+              <td><span class="tag t-mid">包容友好</span></td>
+            </tr>
+            <tr data-date="12月20日" data-dist="浦东" data-curr="IB A-Level AP 日本" data-tier="包容友好">
+              <td class="date">12月20日<br><span class="tag t-date">周日</span></td>
+              <td class="name">上海市民办尚德实验学校</td>
+              <td>浦东</td>
+              <td><span class="curr"><span class="chip">IBDP</span><span class="chip">A-Level</span><span class="chip">AP</span><span class="chip">日本</span></span></td>
+              <td class="num">~17.2 万</td>
+              <td>春招开放日及第二场测评：数学、英语笔试及综合面试</td>
+              <td>官微预约；21 所双学籍校（双轨须过中考自招线，另设体制外班）</td>
+              <td><span class="tag t-mid">包容友好</span></td>
+            </tr>
+            <tr data-date="12月20日" data-dist="杨浦" data-curr="A-Level" data-tier="头部高门槛">
+              <td class="date">12月20日<br><span class="tag t-date">周日 下午</span></td>
+              <td class="name">上实剑桥国际高中部</td>
+              <td>杨浦</td>
+              <td><span class="curr"><span class="chip">A-Level</span></span></td>
+              <td class="num">18–21 万</td>
+              <td>2027 春招第三场笔试（3.5 年/2.5 年制）：数学、英语笔试及面试</td>
+              <td>官网/官微预约；老牌严格管理校</td>
+              <td><span class="tag t-top">头部高门槛</span></td>
+            </tr>
+            <tr data-date="12月20日" data-dist="浦东" data-curr="A-Level" data-tier="中游偏上">
+              <td class="date">12月20日<br><span class="tag t-date">周日</span></td>
+              <td class="name">上海浦华曜 ONE</td>
+              <td>浦东</td>
+              <td><span class="curr"><span class="chip">A-Level（3–8人小班）</span></span></td>
+              <td class="num">~21.8 万</td>
+              <td>2026/2027 春招第二场笔试（英语、数学）与访校</td>
+              <td>官微预约；主打定制化小班模式</td>
+              <td><span class="tag t-flex">中游偏上</span></td>
+            </tr>
+            <tr data-date="12月20日" data-dist="闵行" data-curr="A-Level IB AP 日本" data-tier="中游偏上">
+              <td class="date">12月20日<br><span class="tag t-date">周日</span></td>
+              <td class="name">上海圣华紫竹学院</td>
+              <td>闵行</td>
+              <td><span class="curr"><span class="chip">A-Level</span><span class="chip">AP</span><span class="chip">IBDP</span><span class="chip">日本EJU</span></span></td>
+              <td class="num">17.8–22.8 万</td>
+              <td>校园开放日暨春招测评（笔试+面试）</td>
+              <td>官微“圣华紫竹学院”预约；另有 12/26 大型开放日</td>
+              <td><span class="tag t-flex">中游偏上</span></td>
+            </tr>
+            <tr data-date="12月20日" data-dist="浦东" data-curr="A-Level AP" data-tier="头部高门槛">
+              <td class="date">12月20日<br><span class="tag t-date">周日</span></td>
+              <td class="name">上海光华学院剑桥国际中心（光华剑桥）</td>
+              <td>浦东</td>
+              <td><span class="curr"><span class="chip">A-Level</span><span class="chip">AP</span></span></td>
+              <td class="num">~21 万</td>
+              <td>3.5 年制 / 2.5 年制春招考试：高难度数学 + 英语笔试及面试</td>
+              <td>光剑官网/官微报名；牛剑主力名校</td>
+              <td><span class="tag t-top">头部高门槛</span></td>
+            </tr>
+
+            <!-- 12/26 -->
+            <tr data-date="12月26日" data-dist="闵行" data-curr="AP A-Level" data-tier="包容友好">
+              <td class="date">12月26日<br><span class="tag t-date">周六</span></td>
+              <td class="name">上海美高双语学校（高中专场）</td>
+              <td>闵行</td>
+              <td><span class="curr"><span class="chip">美高AP</span><span class="chip">A-Level</span></span></td>
+              <td class="num">~17.8 万</td>
+              <td>高中部专场校园开放日、课程与升学讲解及现场评估预约</td>
+              <td>官微/招办预约（400-9609-559）</td>
+              <td><span class="tag t-mid">包容友好</span></td>
+            </tr>
+            <tr data-date="12月26日" data-dist="闵行" data-curr="A-Level IB AP 日本" data-tier="中游偏上">
+              <td class="date">12月26日<br><span class="tag t-date">周六 09:30</span></td>
+              <td class="name">上海圣华紫竹学院（大型开放日）</td>
+              <td>闵行</td>
+              <td><span class="curr"><span class="chip">A-Level</span><span class="chip">AP</span><span class="chip">IBDP</span><span class="chip">日本EJU</span></span></td>
+              <td class="num">17.8–22.8 万</td>
+              <td>09:30–12:30 大型校园开放日：四大课程全面解析、访校与升学规划咨询</td>
+              <td>官微“圣华紫竹学院”预约</td>
+              <td><span class="tag t-flex">中游偏上</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 二、滚动预约校 -->
+  <section class="block" id="rolling">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:#ECFDF5;color:#059669">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <div class="sec-title">二、12 月实行「滚动预约访校 / 测评」的重点对比校</div>
+      <div class="sec-sub">随约随探 · 适合补足通勤与特色赛道</div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>学校名称</th>
+              <th>所在区</th>
+              <th>核心课程方向</th>
+              <th>参考学费/年</th>
+              <th>12 月预约机制与学校特点</th>
+              <th>联系/预约入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name">上海诺科学校</td>
+              <td>宝山/静安交界</td>
+              <td><span class="curr"><span class="chip">美高AP</span><span class="chip">A-Level</span><span class="chip">艺术</span></span></td>
+              <td class="num">~17.9 万<br><span style="font-size:.7rem;font-weight:500;color:#64748B">艺术~19.3万</span></td>
+              <td>12 月接受春招一对一预约访校与测试；小班“文理学院式”管理，师生比约 1:4，纪律较严，住宿 1.5–2 万/年</td>
+              <td>官微“上海诺科学校”预约</td>
+            </tr>
+            <tr>
+              <td class="name"><a class="sch" href="school-xinhongqiao-V1.html">上海市民办新虹桥中学（国际部）</a></td>
+              <td>长宁</td>
+              <td><span class="curr"><span class="chip">OSSD</span><span class="chip">DSE</span><span class="chip">AP</span><span class="chip">中日班</span></span></td>
+              <td class="num">14.8–20.8 万<br><span style="font-size:.7rem;font-weight:500;color:#64748B">中日班约11–13万</span></td>
+              <td>12 月持续接受春招资料审核与预约面试；OSSD 过程性评价、中日班零起点高一 400+ 课时学日语，市区走读便利</td>
+              <td>查看<a class="sch" href="school-xinhongqiao-V1.html">新虹桥全景专题</a>；官微预约</td>
+            </tr>
+            <tr>
+              <td class="name">上海市燎原双语学校（国际部）</td>
+              <td>闵行</td>
+              <td><span class="curr"><span class="chip">OSSD</span><span class="chip">A-Level</span><span class="chip">AP</span><span class="chip">日本</span></span></td>
+              <td class="num">14.8–17.2 万<br><span style="font-size:.7rem;font-weight:500;color:#64748B">IB约17–21万</span></td>
+              <td>12 月采取“线上登记 → 初筛 → 进校评估”分批推进；老牌双语校，OSSD 与日本方向性价比突出</td>
+              <td>官微“上海市燎原双语学校”登记</td>
+            </tr>
+            <tr>
+              <td class="name">上海英澳美行中国际（BANZ）</td>
+              <td>宝山（行中）/ 嘉定</td>
+              <td><span class="curr"><span class="chip">A-Level</span><span class="chip">澳洲VCE</span><span class="chip">AP</span></span></td>
+              <td class="num">15.8 万<br><span style="font-size:.7rem;font-weight:500;color:#64748B">含学籍注册/杂住约22.3–23.3万</span></td>
+              <td>滚动春招，全寄宿严管（收手机、盯晚自习）；配有 VCE EAL 英语及蒙纳士/NCUK 2+2 校内 EAP 衔接通道</td>
+              <td>宝山行中招办 021-56788230</td>
+            </tr>
+            <tr>
+              <td class="name">上海科桥教育</td>
+              <td>浦东</td>
+              <td><span class="curr"><span class="chip">IGCSE</span><span class="chip">A-Level</span></span></td>
+              <td class="num">~18.8 万</td>
+              <td>12 月上中旬滚动测试或联合场次；理工科加工能力突出，数学可选中/英文卷，学风偏传统严管</td>
+              <td>官微“科桥学院”预约</td>
+            </tr>
+            <tr>
+              <td class="name">上海阿德科特学校</td>
+              <td>松江（外青松公路9288号）</td>
+              <td><span class="curr"><span class="chip">IGCSE</span><span class="chip">A-Level</span><span class="chip">IBDP</span></span></td>
+              <td class="num">20 万<br><span style="font-size:.7rem;font-weight:500;color:#64748B">含住餐约24–25万</span></td>
+              <td>11 月底大场后 12 月视补录余位开放预约访校；英伦学院制全寄宿，数学可选国内/国际卷，建议词汇量 3,000–4,000+</td>
+              <td>招办 400-160-5622 / 021-31775876；官微“上海阿德科特AdcoteSH”</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三、考纲与政策提醒 -->
+  <section class="block" id="rules">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:#FEF3C7;color:#B45309">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+      </div>
+      <div class="sec-title">三、12 月春招考纲差异与 2026 上海政策基线</div>
+      <div class="sec-sub">先看清门槛，避免盲目陪跑</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-box">
+        <h4>1. 「21 所」双学籍门槛（2025–2026 上海中考线）</h4>
+        <ul>
+          <li><strong>公办普高最低控分线</strong>：2026 年 <strong>501 分</strong>（2025 年 513 分，满分 750）。</li>
+          <li><strong>自主招生最低控分线</strong>：2026 年 <strong>615 分</strong>（2025 年 605 分）。</li>
+          <li><strong>核心区分</strong>：世外、平和、包玉刚、尚德、文来等「21 所」校保留上海普高学籍，本市生源官方通常须达<strong>自招线（605–615 分）</strong>；未达线或非双轨纯国际高中（不限户籍），主要凭校考笔面试录取。</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h4>2. 春招考场常见特殊规则与标化参考</h4>
+        <ul>
+          <li><strong>数学卷差异</strong>：领科、科桥、阿德科特、光剑、杨浦双语等支持或提供<strong>中文卷数学</strong>，体制内转轨生优先选中文卷；协和教科等采用全英文数学。</li>
+          <li><strong>WLSA 数学倒扣分</strong>：25 道五选一禁用计算器，<strong>对 +4、空 +1、错 -2</strong>，无把握切忌瞎蒙。</li>
+          <li><strong>免笔试参考</strong>：部分校接受多邻国（如 110+）、托福或雅思免英语笔试；无标化可直接参加校内笔试，不必卡死在考前突击标化上。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 四、避坑6问 -->
+  <section class="block" id="checklist">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:#FFF1F2;color:#E11D48">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <div class="sec-title">四、开放日现场 & 签约缴费前必问 6 件事</div>
+      <div class="sec-sub">把“隐性账单”和“退费条款”问在前面</div>
+    </div>
+
+    <div class="tips">
+      <div class="tip"><div class="tip-ico">1</div><div><h4>确认最终授课校区与学籍归属</h4><p>集团化办学的学校（如协和系、世外系、BANZ、华二/紫竹等）存在多校区联动，务必书面核实孩子被录取后<strong>具体在哪个区、哪一栋校址上课与住宿</strong>，以及注册的是国内普高学籍还是海外考试局/合作高中学籍。</p></div></div>
+      <div class="tip"><div class="tip-ico">2</div><div><h4>拆分“宣传基础学费”与“全包年度账单”</h4><p>很多学校对外宣传 15–18 万基础学费，但实际缴费单会另列<strong>外方学籍注册费（约 3–4 万/年）</strong>、住宿费、活动/教材杂费、一次性校服寝具费以及<strong>另行结算的餐费</strong>。对比学校时一律按“年总支出”横比。</p></div></div>
+      <div class="tip"><div class="tip-ico">3</div><div><h4>盯死“留位费 / 全额退费”文字条款</h4><p>部分春招校 12 月初即要求缴纳数万留位费甚至首年全款。缴款前务必微信/书面留存：<strong>约定截止日前申请退学，是否 100% 退还全部款项（含单独扫码的外方学籍注册费与杂费）</strong>，不要只看“退还学费”四字口头承诺。</p></div></div>
+      <div class="tip"><div class="tip-ico">4</div><div><h4>分清“海外名校直录”与“2+2 合作预录取”</h4><p>部分学校发 Offer 时附带海外合作中心或 2+2 项目的“预录取通知书”。这类属于<strong>高中毕业后国内读 2 年 + 达标后赴海外读 2 年</strong>的兜底衔接通道（国内大学阶段需另缴学费且限对接专业），并非零门槛直接拿海外名校本科直录。</p></div></div>
+      <div class="tip"><div class="tip-ico">5</div><div><h4>英语基础一般时，重点问清分层与过程评价比例</h4><p>若孩子对全英文学术写作或一考定终身不适应，优先询问校内是否有 <strong>ESL / 双师英语衔接班</strong>，或是否开设 <strong>澳洲 VCE（EAL 英语）/ 加拿大 OSSD / BC（平时作业占比较高）/ 零起点中日班</strong>，同时核实 A-Level 能否选修偏理科与中文科目避短。</p></div></div>
+      <div class="tip"><div class="tip-ico">6</div><div><h4>别被“最高榜单”误导，问清普通班出口与分母</h4><p>看升学喜报时，问清<strong>牛剑/G5 是否集中在少数重点班（如牛剑班/梦之队）</strong>，普通平行班近两届的真实去向（QS 前 50 / 前 100 比例、退学/转学流动情况），这才是中等生最真实的参照线。</p></div></div>
+    </div>
+  </section>
+
+  <footer>
+    整理日期：2026-12-07 · 信息来源：各校官方公众号/官网、公开招生简章及公开择校排期汇总。开放日场次与名额会随报名进度动态调整，请以校方最新通知为准。<br>
+    <a href="../index.html">← 返回全景看板</a> ·
+    <a href="shanghai-international-highschools-V1.html" style="color:#2563EB;font-weight:700">上海国际高中全景图鉴 →</a> ·
+    <a href="school-xinhongqiao-V1.html" style="color:#2563EB;font-weight:700">新虹桥中学研究 →</a> ·
+    <a href="qibao-dwight-V1.html">七宝德怀特 →</a> ·
+    <a href="wenlai-international-V1.html">文来国际部 →</a>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var fDate = document.getElementById('fDate');
+  var fDist = document.getElementById('fDist');
+  var fCurr = document.getElementById('fCurr');
+  var fTier = document.getElementById('fTier');
+  var btnReset = document.getElementById('btnReset');
+  var countEl = document.getElementById('count');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#openDayTable tbody tr'));
+
+  function apply(){
+    var kw = q.value.trim().toLowerCase();
+    var dt = fDate.value;
+    var dist = fDist.value;
+    var curr = fCurr.value;
+    var tier = fTier.value;
+    var visible = 0;
+
+    rows.forEach(function(tr){
+      var text = tr.textContent.toLowerCase();
+      var rDate = tr.getAttribute('data-date') || '';
+      var rDist = tr.getAttribute('data-dist') || '';
+      var rCurr = tr.getAttribute('data-curr') || '';
+      var rTier = tr.getAttribute('data-tier') || '';
+
+      var ok = true;
+      if (kw && text.indexOf(kw) === -1) ok = false;
+      if (dt && rDate !== dt) ok = false;
+      if (dist && rDist.indexOf(dist) === -1) ok = false;
+      if (curr && rCurr.indexOf(curr) === -1) ok = false;
+      if (tier && rTier !== tier) ok = false;
+
+      tr.classList.toggle('hidden', !ok);
+      if (ok) visible++;
+    });
+
+    countEl.textContent = '显示 ' + visible + ' / ' + rows.length + ' 场';
+  }
+
+  btnReset.addEventListener('click', function(){
+    q.value = '';
+    fDate.value = '';
+    fDist.value = '';
+    fCurr.value = '';
+    fTier.value = '';
+    apply();
+  });
+
+  [q, fDate, fDist, fCurr, fTier].forEach(function(el){
+    el.addEventListener('input', apply);
+    el.addEventListener('change', apply);
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
