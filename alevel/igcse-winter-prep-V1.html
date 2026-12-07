@@ -156,11 +156,33 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;ba
 .vs-math{background:#EFF6FF;color:#1D4ED8}
 .vs-phys{background:#ECFDF5;color:#047857}
 .vs-chem{background:#F3E8FF;color:#7C3AED}
+.speak-btn{font-family:inherit;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:100px;border:1px solid var(--border-light);background:#F8FAFC;color:#334155;cursor:pointer;transition:var(--transition)}
+.speak-btn:hover{background:#EFF6FF;border-color:#93C5FD;color:#1D4ED8}
 .v-en{font-size:.98rem;font-weight:800;color:var(--text-main);letter-spacing:-.01em}
 .v-zh{font-size:.82rem;font-weight:700;color:var(--primary-dark);margin-top:3px}
-.v-note{font-size:.72rem;color:var(--text-muted);margin-top:3px}
-.hide-zh .v-zh,.hide-zh .v-note{filter:blur(5px);user-select:none}
-.v-card.revealed .v-zh,.v-card.revealed .v-note{filter:none !important}
+.v-memo{font-size:.73rem;color:#92400E;background:#FFFBEB;border:1px solid #FDE68A;border-radius:6px;padding:5px 7px;margin-top:6px;line-height:1.45}
+.v-note{font-size:.7rem;color:var(--text-muted);margin-top:4px}
+.hide-zh .v-zh,.hide-zh .v-memo,.hide-zh .v-note{filter:blur(5px);user-select:none}
+.v-card.revealed .v-zh,.v-card.revealed .v-memo,.v-card.revealed .v-note{filter:none !important}
+
+/* roots & quiz */
+.roots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-bottom:14px}
+.root-card{background:#fff;border:1px solid #DBEAFE;border-left:4px solid #2563EB;border-radius:8px;padding:9px 11px;font-size:.75rem;color:var(--text-muted);line-height:1.5}
+.root-card b{color:#1D4ED8;font-size:.83rem;display:block;margin-bottom:2px}
+.quiz-box{background:#fff;border:2px solid #BFDBFE;border-radius:var(--radius-md);padding:18px;box-shadow:var(--shadow-md);max-width:680px;margin:0 auto 14px}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:.78rem;color:var(--text-muted);font-weight:700}
+.quiz-word-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+.quiz-word{font-size:1.45rem;font-weight:800;color:var(--text-main);text-align:center}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.q-opt{font-family:inherit;font-size:.84rem;font-weight:700;text-align:left;padding:12px 14px;border-radius:8px;border:1.5px solid var(--border-light);background:#F8FAFC;color:var(--text-main);cursor:pointer;transition:var(--transition)}
+.q-opt:hover:not(:disabled){border-color:var(--primary);background:#EFF6FF}
+.q-opt.correct{background:#ECFDF5;border-color:#10B981;color:#065F46}
+.q-opt.wrong{background:#FEF2F2;border-color:#EF4444;color:#991B1B}
+.quiz-fb{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:.8rem;line-height:1.55;display:none}
+.quiz-fb.show{display:block}
+.quiz-fb.ok{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}
+.quiz-fb.bad{background:#FFFBEB;color:#92400E;border:1px solid #FDE68A}
+@media(max-width:560px){.quiz-opts{grid-template-columns:1fr}}
 
 /* plan */
 .plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
@@ -424,24 +446,49 @@ footer a{color:var(--text-muted);text-decoration:none}
     </div>
   </section>
 
-  <!-- 五、数理化英文高频词汇卡 -->
+  <!-- 五、数理化英文高频词汇卡 + 拆词记忆 + 闯关游戏 -->
   <section class="block" id="vocab">
     <div class="sec-head">
       <div class="sec-icon" style="background:#ECFDF5;color:#059669">词</div>
-      <div class="sec-title">五、IGCSE 数学(0580) · 物理(0625) · 化学(0620) 开学前 72 个核心英文词</div>
-      <div class="sec-sub">点击卡片可单独揭晓中文，支持一键隐藏中文自测</div>
+      <div class="sec-title">五、72 个数理化核心词：🔊听发音 + 拆词记忆妙招 + 🎮 4选1闯关</div>
+      <div class="sec-sub">先看 10 个词根规律，再按视频章节每次只背 6–10 个</div>
     </div>
 
+    <div class="roots-grid" id="rootsGrid"></div>
+
     <div class="vocab-toolbar">
-      <input id="vq" type="text" placeholder="搜索英文术语或中文释义…（如 equation、velocity、mole）">
+      <button type="button" class="btn active" id="modeCard">🗂 记忆卡片</button>
+      <button type="button" class="btn" id="modeQuiz">🎮 4选1闯关</button>
+      <input id="vq" type="text" placeholder="搜索英文、中文或第几课…">
       <select id="vSub">
-        <option value="">全部学科</option>
-        <option value="math">数学 0580（30 词）</option>
-        <option value="phys">物理 0625（26 词）</option>
+        <option value="">全部 72 词</option>
+        <option value="math">全部数学 0580（30 词）</option>
+        <option value="math_alg">数学：第1–2章 数与代数</option>
+        <option value="math_geo">数学：第3–4章 函数几何统计</option>
+        <option value="phys">全部物理 0625（26 词）</option>
+        <option value="phys_mech">物理：第1章 力学</option>
+        <option value="phys_wave">物理：第2–3章 热学与光波</option>
+        <option value="phys_elec">物理：第4–5章 电磁与原子</option>
         <option value="chem">化学 0620（16 词）</option>
       </select>
       <button type="button" class="btn" id="toggleBlur">隐藏中文自测</button>
       <span class="vocab-count" id="vCount"></span>
+    </div>
+
+    <div class="quiz-box hidden" id="quizBox">
+      <div class="quiz-head">
+        <span id="qProgress">第 1 题</span>
+        <span id="qStreak">🔥 连对 0 题 · 错题待重练 0 题</span>
+      </div>
+      <div class="quiz-word-row">
+        <div class="quiz-word" id="qWord"></div>
+        <button type="button" class="speak-btn" id="qSpeak">🔊 听发音</button>
+      </div>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb" id="qFb"></div>
+      <div style="text-align:right;margin-top:10px">
+        <button type="button" class="btn active hidden" id="qNext">下一题 →</button>
+      </div>
     </div>
 
     <div class="vocab-grid" id="vocabGrid"></div>
@@ -585,85 +632,119 @@ footer a{color:var(--text-muted);text-decoration:none}
     {en:'Write down', zh:'直接写下（无需计算）', tip:'送分提示！说明这问一眼就能从图或上一问读出来，不需要复杂算式。'}
   ];
 
+  var ROOTS = [
+    {k:'equi- / iso- = 相等/相同', ex:'<b>equation</b> 方程（左右相等的式子）· <b>equilibrium</b> 平衡 · <b>isotope</b> 同位素（质子数相同）'},
+    {k:'de- = 向下/减少/去掉', ex:'<b>denominator</b> 分母（在分数线下面）· <b>deceleration</b> 减速（速度往下掉）· <b>decay</b> 衰变'},
+    {k:'re- = 反过来/再一次', ex:'<b>reciprocal</b> 倒数（分子分母反过来）· <b>rearrange</b> 变形 · <b>reflection</b> 反射/轴对称'},
+    {k:'co- / con- = 共同/一起', ex:'<b>coefficient</b> 系数（跟字母一起的数）· <b>congruent</b> 全等 · <b>conduction</b> 热传导'},
+    {k:'therm- = 热（联想保温杯 thermos）', ex:'<b>thermal</b> 热的 · <b>exothermic</b> 放热（exo=往外exit）· <b>endothermic</b> 吸热（endo=往里enter）'},
+    {k:'para- / perp- = 平行 / 垂直', ex:'<b>parallel</b> 平行（中间两个 ll 就像两条平行线）· <b>perpendicular</b> 垂直（pend=铅锤垂直挂）'},
+    {k:'quad- / tri- = 四 / 三', ex:'<b>quadratic</b> 二次（边长平方=正方形四角）· <b>trigonometry</b> 三角学（tri=3 + gon=角）'},
+    {k:'-tion / -ment = 名词尾巴，不认识先砍掉', ex:'<b>acceleration</b> 去掉尾巴看 accelerate（加速）· <b>displacement</b> 看 displace（移动位置=位移）'},
+    {k:'inter- = 在中间交叉', ex:'<b>intersection</b> 交集∩（两条路交叉）· <b>y-intercept</b> 截距（直线穿过y轴的点）'},
+    {k:'electro- / mag- = 电 / 磁', ex:'<b>electrolysis</b> 电解（lysis=分解）· <b>electromagnetic</b> 电磁 · <b>e.m.f.</b> 电动势'}
+  ];
+
   var VOCAB = [
     // Math 0580 (30)
-    {s:'math', en:'integer / rational number', zh:'整数 / 有理数', note:'0580 L1 Reviewing number concepts'},
-    {s:'math', en:'prime factor / HCF / LCM', zh:'质因数 / 最大公因数 / 最小公倍数', note:'常考短除法与分解质因数'},
-    {s:'math', en:'significant figures (s.f.)', zh:'有效数字', note:'0580 答题默认常要求保留 3 位有效数字'},
-    {s:'math', en:'decimal places (d.p.)', zh:'小数位数', note:'如 correct to 2 decimal places'},
-    {s:'math', en:'standard form', zh:'科学记数法（a × 10ⁿ）', note:'0580 L5 Fractions and standard form'},
-    {s:'math', en:'fraction / reciprocal', zh:'分数 / 倒数', note:'numerator 分子，denominator 分母'},
-    {s:'math', en:'ratio / proportion', zh:'比 / 比例', note:'direct / inverse proportion 正/反比例'},
-    {s:'math', en:'percentage increase / compound interest', zh:'百分比增长 / 复利', note:'0580 L17 Managing money 必考'},
-    {s:'math', en:'algebraic expression / term / coefficient', zh:'代数式 / 项 / 系数', note:'0580 L2 Making sense of algebra'},
-    {s:'math', en:'expand / factorise', zh:'展开 / 因式分解', note:'最常见英文指令动词'},
-    {s:'math', en:'simplify / substitute', zh:'化简 / 代入', note:'题干高频动词'},
-    {s:'math', en:'rearrange the formula / make x the subject', zh:'公式变形 / 用其他字母表示 x', note:'0580 L6 重点题型'},
-    {s:'math', en:'linear equation / simultaneous equations', zh:'一次方程 / 联立方程组', note:'0580 L10 & L14'},
-    {s:'math', en:'quadratic equation', zh:'二次方程', note:'completing the square 配方法'},
-    {s:'math', en:'inequality', zh:'不等式', note:'注意乘除负数变号 reverse the sign'},
-    {s:'math', en:'gradient (slope) / y-intercept', zh:'斜率 / y 轴截距', note:'y = mx + c 中 m 为斜率'},
-    {s:'math', en:'perpendicular / parallel lines', zh:'垂直线 / 平行线', note:'垂直斜率乘积 m1·m2 = -1'},
-    {s:'math', en:'sequence / nth term', zh:'数列 / 第 n 项通项公式', note:'0580 L9 Sequences and sets'},
-    {s:'math', en:'Venn diagram / union / intersection', zh:'维恩图 / 并集(∪) / 交集(∩)', note:'0580 L9 & L24 必考符号'},
-    {s:'math', en:'function / inverse function', zh:'函数 / 反函数 f⁻¹(x)', note:'0580 L22 重点'},
-    {s:'math', en:'perimeter / area / volume', zh:'周长 / 面积 / 体积', note:'0580 L7 基础几何测量'},
-    {s:'math', en:'surface area / cross-section', zh:'表面积 / 横截面', note:'柱体体积 = cross-section area × length'},
-    {s:'math', en:'parallel / acute / obtuse / reflex angle', zh:'平行 / 锐角 / 钝角 / 优角(>180°)', note:'0580 L3 角度词汇'},
-    {s:'math', en:'congruent / similar shapes', zh:'全等 / 相似图形', note:'0580 L11（国内几何证明优势对接）'},
-    {s:'math', en:'Pythagoras’ theorem', zh:'勾股定理', note:'直角三角形 right-angled triangle'},
-    {s:'math', en:'trigonometry (sine / cosine / tangent)', zh:'三角学（正弦 / 余弦 / 正切）', note:'0580 L15 三角比基础'},
-    {s:'math', en:'bearing', zh:'方位角（从正北顺时针三位数字）', note:'0580 L15 常考易错点，如 045°'},
-    {s:'math', en:'vector / translation / reflection / rotation', zh:'向量 / 平移 / 轴对称 / 旋转', note:'0580 L23 图形变换'},
-    {s:'math', en:'probability / mutually exclusive / independent', zh:'概率 / 互斥事件 / 独立事件', note:'0580 L8 & L24 树形图'},
-    {s:'math', en:'mean / median / mode / range', zh:'平均数 / 中位数 / 众数 / 极差', note:'0580 L12 统计基础'},
+    {s:'math', m:'math_alg', en:'integer / rational number', zh:'整数 / 有理数', memo:'rational = ratio(比例)+al → 能写成分数比的数就是有理数', note:'0580 L1 Reviewing number concepts'},
+    {s:'math', m:'math_alg', en:'prime factor / HCF / LCM', zh:'质因数 / 最大公因数 / 最小公倍数', memo:'prime=首要的/质数；HCF=Highest Common Factor，LCM=Lowest Common Multiple', note:'常考短除法与分解质因数'},
+    {s:'math', m:'math_alg', en:'significant figures (s.f.)', zh:'有效数字', memo:'significant=重要的，从第一个非零数字算起的重要位数', note:'0580 答题默认常要求保留 3 位有效数字'},
+    {s:'math', m:'math_alg', en:'decimal places (d.p.)', zh:'小数位数', memo:'deci=十（十进制），小数点后面数几位就是几个 d.p.', note:'如 correct to 2 decimal places'},
+    {s:'math', m:'math_alg', en:'standard form', zh:'科学记数法（a × 10ⁿ）', memo:'standard=标准的格式，把超大超小数写成“1位整数×10的几次方”', note:'0580 L5 Fractions and standard form'},
+    {s:'math', m:'math_alg', en:'fraction / reciprocal', zh:'分数 / 倒数', memo:'numerator(num=数，分子在上面)，denominator(de=下，分母在下面)；reciprocal=re反过来', note:'分数四则运算高频词'},
+    {s:'math', m:'math_alg', en:'ratio / proportion', zh:'比 / 比例', memo:'ratio=A:B 比值；direct=直着同增同减(正比)，inverse=反着来(反比)', note:'0580 L21 Ratio & proportion'},
+    {s:'math', m:'math_alg', en:'percentage increase / compound interest', zh:'百分比增长 / 复利', memo:'per-cent=每100（百分数）；compound=叠在一起滚雪球(复利)', note:'0580 L17 Managing money 必考'},
+    {s:'math', m:'math_alg', en:'algebraic expression / term / coefficient', zh:'代数式 / 项 / 系数', memo:'co-(共同)+efficient → 和字母 x 一起搭档的数字就是系数', note:'0580 L2 Making sense of algebra'},
+    {s:'math', m:'math_alg', en:'expand / factorise', zh:'展开 / 因式分解', memo:'expand=像气球膨胀把括号拆开；factorise=找回 factor(因数) 打包成括号', note:'最常见英文指令动词'},
+    {s:'math', m:'math_alg', en:'simplify / substitute', zh:'化简 / 代入', memo:'simple(简单)+ify → 变简单(化简)；substitute=足球换人“替补代入”', note:'题干高频动词'},
+    {s:'math', m:'math_alg', en:'rearrange the formula / make x the subject', zh:'公式变形 / 用其他字母表示 x', memo:'re-arrange=重新排队；subject=主角，把 x 单独放到等号左边当主角', note:'0580 L6 重点题型'},
+    {s:'math', m:'math_alg', en:'linear equation / simultaneous equations', zh:'一次方程 / 联立方程组', memo:'line(直线)→一次方程；simul(same同时)→两个方程同时成立=方程组', note:'0580 L10 & L14'},
+    {s:'math', m:'math_alg', en:'quadratic equation', zh:'二次方程', memo:'quad=4（正方形边长的平方），x 的最高次是 2 次就是 quadratic', note:'completing the square 配方法'},
+    {s:'math', m:'math_alg', en:'inequality', zh:'不等式', memo:'in-(不) + equal(相等) → 不相等的式子（<, >, ≤, ≥）', note:'注意乘除负数变号 reverse the sign'},
+    {s:'math', m:'math_geo', en:'gradient (slope) / y-intercept', zh:'斜率 / y 轴截距', memo:'grade=台阶坡度(斜率)；inter(中间)+cept(抓)→直线撞上y轴的点', note:'y = mx + c 中 m 为斜率'},
+    {s:'math', m:'math_geo', en:'perpendicular / parallel lines', zh:'垂直线 / 平行线', memo:'parallel 中间两个 ll 就像两条平行线；pend=铅锤垂直挂下来', note:'垂直斜率乘积 m1·m2 = -1'},
+    {s:'math', m:'math_geo', en:'sequence / nth term', zh:'数列 / 第 n 项通项公式', memo:'sequ=顺序排队（一串数字排排队）；nth=第 n 个', note:'0580 L9 Sequences and sets'},
+    {s:'math', m:'math_geo', en:'Venn diagram / union / intersection', zh:'维恩图 / 并集(∪) / 交集(∩)', memo:'union=united 团结全合并(∪)；intersection=十字路口交叉重叠(∩)', note:'0580 L9 & L24 必考符号'},
+    {s:'math', m:'math_geo', en:'function / inverse function', zh:'函数 / 反函数 f⁻¹(x)', memo:'in-verse=反着转回去，原来 x→y 现在反过来 y→x', note:'0580 L22 重点'},
+    {s:'math', m:'math_geo', en:'perimeter / area / volume', zh:'周长 / 面积 / 体积', memo:'peri-(周围一圈)+meter(量) → 绕一圈量就是周长！', note:'0580 L7 基础几何测量'},
+    {s:'math', m:'math_geo', en:'surface area / cross-section', zh:'表面积 / 横截面', memo:'surface=表面；cross(切一刀)+section(截面)=柱体切开的横截面', note:'柱体体积 = cross-section area × length'},
+    {s:'math', m:'math_geo', en:'parallel / acute / obtuse / reflex angle', zh:'平行 / 锐角 / 钝角 / 优角(>180°)', memo:'acute 像针一样尖(锐角<90°)；reflex=反折过去(>180°)', note:'0580 L3 角度词汇'},
+    {s:'math', m:'math_geo', en:'congruent / similar shapes', zh:'全等 / 相似图形', memo:'similar=长相相似(对应角相等)；congruent=大小形状完全一模一样(全等)', note:'0580 L11（国内几何证明优势对接）'},
+    {s:'math', m:'math_geo', en:'Pythagoras’ theorem', zh:'勾股定理', memo:'古希腊数学家毕达哥拉斯定理，记住出现它就找直角三角形三边 a²+b²=c²', note:'直角三角形 right-angled triangle'},
+    {s:'math', m:'math_geo', en:'trigonometry (sine / cosine / tangent)', zh:'三角学（正弦 / 余弦 / 正切）', memo:'tri(3)+gon(角)+metry(测量)=测量三角形；口诀 SOH-CAH-TOA', note:'0580 L15 三角比基础'},
+    {s:'math', m:'math_geo', en:'bearing', zh:'方位角（从正北顺时针三位数字）', memo:'bear=方向朝向，记住“北起顺时针，写满三位数”如 045°', note:'0580 L15 常考易错点'},
+    {s:'math', m:'math_geo', en:'vector / translation / reflection / rotation', zh:'向量 / 平移 / 轴对称 / 旋转', memo:'trans=平着挪(平移)；reflect=照镜子(对称)；rotate=转圈(旋转)', note:'0580 L23 图形变换'},
+    {s:'math', m:'math_geo', en:'probability / mutually exclusive / independent', zh:'概率 / 互斥事件 / 独立事件', memo:'probable=可能的；exclusive=互相排斥(不会同时发生)；independent=各自独立', note:'0580 L8 & L24 树形图'},
+    {s:'math', m:'math_geo', en:'mean / median / mode / range', zh:'平均数 / 中位数 / 众数 / 极差', memo:'medi=middle 中间数；mode=出现最多次数(时髦流行)；range=最大减最小跨度', note:'0580 L12 统计基础'},
 
     // Physics 0625 (26)
-    {s:'phys', en:'scalar / vector quantity', zh:'标量（只有大小）/ 矢量（有大小和方向）', note:'0625 1.1 必考概念区分'},
-    {s:'phys', en:'displacement / velocity / acceleration', zh:'位移 / 速度 / 加速度', note:'0625 1.2 Motion 运动学核心'},
-    {s:'phys', en:'gradient of distance-time / speed-time graph', zh:'路程-时间图斜率(速度) / 速度-时间图斜率(加速度)', note:'面积表示路程 area under graph'},
-    {s:'phys', en:'deceleration / terminal velocity', zh:'减速 / 终端速度（收尾速度）', note:'重力与空气阻力平衡时达匀速'},
-    {s:'phys', en:'mass / weight / gravitational field strength (g)', zh:'质量(kg) / 重力(N) / 重力场强度', note:'0625 1.3：W = mg（区分质量与重量）'},
-    {s:'phys', en:'density', zh:'密度（ρ = m / V）', note:'0625 1.4 常用单位 g/cm³ 或 kg/m³'},
-    {s:'phys', en:'resultant force / friction / air resistance', zh:'合力 / 摩擦力 / 空气阻力', note:'0625 1.5 Force：F = ma'},
-    {s:'phys', en:'moment of a force / pivot / equilibrium', zh:'力矩 / 支点 / 平衡状态', note:'Moment = F × d（顺逆时针力矩相等）'},
-    {s:'phys', en:'extension / Hooke’s law / spring constant', zh:'伸长量 / 胡克定律 / 劲度系数', note:'F = kx，注意 limit of proportionality'},
-    {s:'phys', en:'momentum / impulse', zh:'动量(p = mv) / 冲量(Ft)', note:'0625 1.6 conservation of momentum'},
-    {s:'phys', en:'kinetic energy / gravitational potential energy', zh:'动能(½mv²) / 重力势能(mgh)', note:'0625 1.7 Energy, work and power'},
-    {s:'phys', en:'work done / power / efficiency', zh:'做功(W = Fd) / 功率(P = W/t) / 机械效率', note:'效率 = useful output / total input × 100%'},
-    {s:'phys', en:'pressure', zh:'压强（p = F/A，液体 p = ρgh）', note:'0625 1.8 单位 Pa (N/m²)'},
-    {s:'phys', en:'kinetic particle model / Brownian motion', zh:'分子动理论模型 / 布朗运动', note:'0625 2.1 固液气微观粒子排布与碰撞'},
-    {s:'phys', en:'evaporation / boiling / melting', zh:'蒸发 / 沸腾 / 熔化', note:'0625 2.2 区分蒸发（任何温度表面发生）与沸腾'},
-    {s:'phys', en:'specific heat capacity', zh:'比热容（Q = mcΔT）', note:'0625 2.2 高频计算公式'},
-    {s:'phys', en:'conduction / convection / radiation', zh:'热传导 / 热对流 / 热辐射', note:'0625 2.3 三种热传递英文解释题常考'},
-    {s:'phys', en:'wavelength / frequency / amplitude', zh:'波长(λ) / 频率(f) / 振幅', note:'0625 3.1 波速公式 v = fλ'},
-    {s:'phys', en:'transverse / longitudinal wave', zh:'横波 / 纵波（如声波）', note:'compression 密部，rarefaction 疏部'},
-    {s:'phys', en:'reflection / refraction / total internal reflection', zh:'反射 / 折射 / 全反射', note:'0625 3.3 入射角 angle of incidence'},
-    {s:'phys', en:'electric charge / current (I) / potential difference (V)', zh:'电荷 / 电流 / 电势差（电压）', note:'0625 4.3 I = Q/t，V = E/Q'},
-    {s:'phys', en:'electromotive force (e.m.f.) / resistance (R)', zh:'电动势 / 电阻（R = V/I）', note:'欧姆定律与伏安特性曲线'},
-    {s:'phys', en:'series / parallel circuit', zh:'串联电路 / 并联电路', note:'0625 4.4 串并联电流电压电阻规律'},
-    {s:'phys', en:'magnetic field / electromagnetic induction', zh:'磁场 / 电磁感应', note:'0625 4.1 & 4.6 发电机与变压器基础'},
-    {s:'phys', en:'transformer (step-up / step-down)', zh:'变压器（升压 / 降压）', note:'Vp / Vs = Np / Ns'},
-    {s:'phys', en:'radioactive decay / half-life', zh:'放射性衰变 / 半衰期', note:'0625 5.2 alpha / beta / gamma'},
+    {s:'phys', m:'phys_mech', en:'scalar / vector quantity', zh:'标量（只有大小）/ 矢量（有大小和方向）', memo:'scale=刻度尺(只有数字大小)；vector=带箭头的量(既有大小又有方向)', note:'0625 1.1 必考概念区分'},
+    {s:'phys', m:'phys_mech', en:'displacement / velocity / acceleration', zh:'位移 / 速度 / 加速度', memo:'dis-place=改变位置(位移)；velocity 带方向的速度；ac-celerate=踩油门加速', note:'0625 1.2 Motion 运动学核心'},
+    {s:'phys', m:'phys_mech', en:'gradient of distance-time / speed-time graph', zh:'路程-时间图斜率(速度) / 速度-时间图斜率(加速度)', memo:'记住口诀：s-t图看斜率是速度，v-t图看斜率是加速度、看面积是路程', note:'面积表示路程 area under graph'},
+    {s:'phys', m:'phys_mech', en:'deceleration / terminal velocity', zh:'减速 / 终端速度（收尾速度）', memo:'de-(往下减)+celeration=减速；terminal=终点站→跳伞阻力=重力时不再加速', note:'重力与空气阻力平衡时达匀速'},
+    {s:'phys', m:'phys_mech', en:'mass / weight / gravitational field strength (g)', zh:'质量(kg) / 重力(N) / 重力场强度', memo:'mass=物体含多少物质(千克不变)；weight=地球拽它的力(牛顿 W=mg)', note:'0625 1.3 必考区分'},
+    {s:'phys', m:'phys_mech', en:'density', zh:'密度（ρ = m / V）', memo:'dense=稠密拥挤 → 单位体积里挤了多少质量', note:'0625 1.4 常用单位 g/cm³ 或 kg/m³'},
+    {s:'phys', m:'phys_mech', en:'resultant force / friction / air resistance', zh:'合力 / 摩擦力 / 空气阻力', memo:'result=所有力抵消后的“最终结果力”就是合力；resist=抵抗/阻力', note:'0625 1.5 Force：F = ma'},
+    {s:'phys', m:'phys_mech', en:'moment of a force / pivot / equilibrium', zh:'力矩 / 支点 / 平衡状态', memo:'Moment = F × d 转动效果；pivot=跷跷板中间支点；equi=两边相等平衡', note:'顺逆时针力矩相等'},
+    {s:'phys', m:'phys_mech', en:'extension / Hooke’s law / spring constant', zh:'伸长量 / 胡克定律 / 劲度系数', memo:'ex-(向外)+tend(拉长)=弹簧拉长了多少(注意不是总长度！)', note:'F = kx，注意 limit of proportionality'},
+    {s:'phys', m:'phys_mech', en:'momentum / impulse', zh:'动量(p = mv) / 冲量(Ft)', memo:'联想瞬间爆发冲击力 momentum = m×v', note:'0625 1.6 conservation of momentum'},
+    {s:'phys', m:'phys_mech', en:'kinetic energy / gravitational potential energy', zh:'动能(½mv²) / 重力势能(mgh)', memo:'kine=动(联想电影cinema动态画面)；potential=潜在蓄势待发的能量(势能)', note:'0625 1.7 Energy, work and power'},
+    {s:'phys', m:'phys_mech', en:'work done / power / efficiency', zh:'做功(W = Fd) / 功率(P = W/t) / 机械效率', memo:'work=干活做了多少功；power=干活多快(功率)；efficient=高效不浪费(效率)', note:'效率 = useful output / total input × 100%'},
+    {s:'phys', m:'phys_mech', en:'pressure', zh:'压强（p = F/A，液体 p = ρgh）', memo:'press=按压 → 按在单位面积上的力', note:'0625 1.8 单位 Pa (N/m²)'},
+    {s:'phys', m:'phys_wave', en:'kinetic particle model / Brownian motion', zh:'分子动理论模型 / 布朗运动', memo:'particle=小微粒，想象固液气小球的排队和乱撞画面', note:'0625 2.1 固液气微观粒子排布与碰撞'},
+    {s:'phys', m:'phys_wave', en:'evaporation / boiling / melting', zh:'蒸发 / 沸腾 / 熔化', memo:'e-vapor-ation 中间藏着 vapor(水蒸气)！melt=冰激凌融化', note:'0625 2.2 区分蒸发（任何温度表面发生）与沸腾'},
+    {s:'phys', m:'phys_wave', en:'specific heat capacity', zh:'比热容（Q = mcΔT）', memo:'specific(每1千克)+heat(热量)+capacity(容量) → 每千克升1度能装多少热', note:'0625 2.2 高频计算公式'},
+    {s:'phys', m:'phys_wave', en:'conduction / convection / radiation', zh:'热传导 / 热对流 / 热辐射', memo:'conduct(手拉手传热=传导)；convect(冷热空气翻滚=对流)；radiate(光芒四射=辐射)', note:'0625 2.3 三种热传递英文解释题常考'},
+    {s:'phys', m:'phys_wave', en:'wavelength / frequency / amplitude', zh:'波长(λ) / 频率(f) / 振幅', memo:'wave-length=波的长度；frequent=频繁(每秒震几下)；ampli=放大(波峰多高)', note:'0625 3.1 波速公式 v = fλ'},
+    {s:'phys', m:'phys_wave', en:'transverse / longitudinal wave', zh:'横波 / 纵波（如声波）', memo:'trans=横穿垂直震动(水波/光波)；long=沿长方向前后推挤(声波)', note:'compression 密部，rarefaction 疏部'},
+    {s:'phys', m:'phys_wave', en:'reflection / refraction / total internal reflection', zh:'反射 / 折射 / 全反射', memo:'reflect=照镜子弹回来(反射)；fract=折断(像筷子插水里看起来折了=折射)', note:'0625 3.3 入射角 angle of incidence'},
+    {s:'phys', m:'phys_elec', en:'electric charge / current (I) / potential difference (V)', zh:'电荷 / 电流 / 电势差（电压）', memo:'current=像水流(water current)一样流动的电流；potential difference=两点电势差', note:'0625 4.3 I = Q/t，V = E/Q'},
+    {s:'phys', m:'phys_elec', en:'electromotive force (e.m.f.) / resistance (R)', zh:'电动势 / 电阻（R = V/I）', memo:'motive=提供动力的(电源推力)；resist=阻挡反抗(电阻)', note:'欧姆定律与伏安特性曲线'},
+    {s:'phys', m:'phys_elec', en:'series / parallel circuit', zh:'串联电路 / 并联电路', memo:'series=追剧一集接一集“串起来”；parallel=两条铁轨“并排走”', note:'0625 4.4 串并联电流电压电阻规律'},
+    {s:'phys', m:'phys_elec', en:'magnetic field / electromagnetic induction', zh:'磁场 / 电磁感应', memo:'magnet=磁铁；induce=诱导产生→磁场变化诱导出电流', note:'0625 4.1 & 4.6 发电机与变压器基础'},
+    {s:'phys', m:'phys_elec', en:'transformer (step-up / step-down)', zh:'变压器（升压 / 降压）', memo:'trans-form=改变电压形态；step-up=上台阶(升压)，step-down=下台阶(降压)', note:'Vp / Vs = Np / Ns'},
+    {s:'phys', m:'phys_elec', en:'radioactive decay / half-life', zh:'放射性衰变 / 半衰期', memo:'decay=腐烂衰变变少；half-life=寿命掉一半所需的时间', note:'0625 5.2 alpha / beta / gamma'},
 
     // Chemistry 0620 (16)
-    {s:'chem', en:'solid / liquid / gas / diffusion', zh:'固体 / 液体 / 气体 / 扩散', note:'0620 1. State of matter'},
-    {s:'chem', en:'proton / neutron / electron / isotope', zh:'质子 / 中子 / 电子 / 同位素', note:'0620 2. Atomic structure'},
-    {s:'chem', en:'ionic / covalent / metallic bonding', zh:'离子键 / 共价键 / 金属键', note:'0620 3. Chemical bonding 核心区分'},
-    {s:'chem', en:'chemical formula / balanced equation', zh:'化学式 / 配平的化学方程式', note:'0620 4. 补齐国内初三薄弱环节'},
-    {s:'chem', en:'state symbol: (s), (l), (g), (aq)', zh:'物态符号：固、液、气、水溶液', note:'写方程式常要求标注 state symbols'},
-    {s:'chem', en:'relative atomic / molecular mass (Ar / Mr)', zh:'相对原子质量 / 相对分子质量', note:'0620 5. Chemical calculations'},
-    {s:'chem', en:'mole / molar mass / concentration', zh:'摩尔 / 摩尔质量 / 浓度（mol/dm³）', note:'n = m / Mr，国际化学核心概念'},
-    {s:'chem', en:'solute / solvent / solution / saturated', zh:'溶质 / 溶剂 / 溶液 / 饱和的', note:'溶解度曲线与溶液配制词汇'},
-    {s:'chem', en:'electrolysis / anode / cathode', zh:'电解 / 阳极（接正极）/ 阴极（接负极）', note:'0620 6. Electrochemistry'},
-    {s:'chem', en:'exothermic / endothermic reaction', zh:'放热反应 / 吸热反应', note:'0620 7. Chemical energetics'},
-    {s:'chem', en:'rate of reaction / catalyst / activation energy', zh:'反应速率 / 催化剂 / 活化能', note:'0620 8. 碰撞理论解释'},
-    {s:'chem', en:'reversible reaction / equilibrium', zh:'可逆反应 / 化学平衡', note:'0620 9. 符号 ⇌'},
-    {s:'chem', en:'oxidation / reduction (redox)', zh:'氧化 / 还原（氧化还原反应）', note:'0620 10. OIL RIG 口诀'},
-    {s:'chem', en:'acid / alkali / base / neutralisation / pH', zh:'酸 / 可溶性碱 / 碱 / 中和反应 / pH 值', note:'0620 11. Acids and bases'},
-    {s:'chem', en:'filtration / crystallisation / distillation', zh:'过滤 / 结晶 / 蒸馏', note:'0620 21. 实验分离提纯常用词'},
-    {s:'chem', en:'precipitate / titration / indicator', zh:'沉淀 / 滴定 / 指示剂', note:'实验题描述现象高频词'}
+    {s:'chem', m:'chem', en:'solid / liquid / gas / diffusion', zh:'固体 / 液体 / 气体 / 扩散', memo:'dif-fuse=向四面八方散开飘走（香水扩散）', note:'0620 1. State of matter'},
+    {s:'chem', m:'chem', en:'proton / neutron / electron / isotope', zh:'质子 / 中子 / 电子 / 同位素', memo:'pro+=正电荷质子；neutr=中立不带电中子；iso(同)+tope(位置)→元素表同一格同位素', note:'0620 2. Atomic structure'},
+    {s:'chem', m:'chem', en:'ionic / covalent / metallic bonding', zh:'离子键 / 共价键 / 金属键', memo:'co-(共同)+valent(价电子)→共用电子对=共价键；ion=带电离子', note:'0620 3. Chemical bonding 核心区分'},
+    {s:'chem', m:'chem', en:'chemical formula / balanced equation', zh:'化学式 / 配平的化学方程式', memo:'balance=天平两边一样重→原子个数配平', note:'0620 4. 补齐国内初三薄弱环节'},
+    {s:'chem', m:'chem', en:'state symbol: (s), (l), (g), (aq)', zh:'物态符号：固、液、气、水溶液', memo:'solid(s)、liquid(l)、gas(g)、aqua(水→aq水溶液)', note:'写方程式常要求标注 state symbols'},
+    {s:'chem', m:'chem', en:'relative atomic / molecular mass (Ar / Mr)', zh:'相对原子质量 / 相对分子质量', memo:'relative=相对比较；A=Atom 原子，M=Molecule 分子', note:'0620 5. Chemical calculations'},
+    {s:'chem', m:'chem', en:'mole / molar mass / concentration', zh:'摩尔 / 摩尔质量 / 浓度（mol/dm³）', memo:'concentrate=集中浓聚→溶液里溶质集中程度=浓度', note:'n = m / Mr，国际化学核心概念'},
+    {s:'chem', m:'chem', en:'solute / solvent / solution / saturated', zh:'溶质 / 溶剂 / 溶液 / 饱和的', memo:'短的 solute 溶质被长的 solvent 溶剂溶解成最长的 solution 溶液', note:'溶解度曲线与溶液配制词汇'},
+    {s:'chem', m:'chem', en:'electrolysis / anode / cathode', zh:'电解 / 阳极（接正极）/ 阴极（接负极）', memo:'electro(电)+lysis(拆解)=通电拆解化合物；口诀 PANIC(Positive Anode 正极阳极)', note:'0620 6. Electrochemistry'},
+    {s:'chem', m:'chem', en:'exothermic / endothermic reaction', zh:'放热反应 / 吸热反应', memo:'exo=exit 往外跑(放热)；endo=enter 往里吸(吸热)；therm=热', note:'0620 7. Chemical energetics'},
+    {s:'chem', m:'chem', en:'rate of reaction / catalyst / activation energy', zh:'反应速率 / 催化剂 / 活化能', memo:'active=激活→必须达到最低激活能量才能撞出反应', note:'0620 8. 碰撞理论解释'},
+    {s:'chem', m:'chem', en:'reversible reaction / equilibrium', zh:'可逆反应 / 化学平衡', memo:'re-verse=汽车倒档开回去→正反都能走的可逆反应', note:'0620 9. 符号 ⇌'},
+    {s:'chem', m:'chem', en:'oxidation / reduction (redox)', zh:'氧化 / 还原（氧化还原反应）', memo:'口诀 OIL RIG：Oxidation Is Loss(失电子), Reduction Is Gain(得电子)', note:'0620 10. 电子得失判断'},
+    {s:'chem', m:'chem', en:'acid / alkali / base / neutralisation / pH', zh:'酸 / 可溶性碱 / 碱 / 中和反应 / pH 值', memo:'neutral=中立不偏不倚(pH=7中性) → 酸碱中和', note:'0620 11. Acids and bases'},
+    {s:'chem', m:'chem', en:'filtration / crystallisation / distillation', zh:'过滤 / 结晶 / 蒸馏', memo:'filter=滤纸过滤器；crystal=亮晶晶晶体(结晶)；still=蒸馏器滴出来(蒸馏)', note:'0620 21. 实验分离提纯常用词'},
+    {s:'chem', m:'chem', en:'precipitate / titration / indicator', zh:'沉淀 / 滴定 / 指示剂', memo:'indicate=指示告诉你酸还是碱；precipitate=反应掉到底部的沉淀物', note:'实验题描述现象高频词'}
   ];
+
+  /* Render root cards */
+  var rootsGrid = document.getElementById('rootsGrid');
+  ROOTS.forEach(function(r){
+    var div = document.createElement('div');
+    div.className = 'root-card';
+    div.innerHTML = '<b>' + r.k + '</b>' + r.ex;
+    rootsGrid.appendChild(div);
+  });
+
+  function speakWord(text){
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var clean = text.split('/')[0].replace(/\(.*?\)/g, '').trim();
+      var u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'en-GB';
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
 
   /* Render translation map */
   var currentTab = 'math';
@@ -715,43 +796,156 @@ footer a{color:var(--text-muted);text-decoration:none}
     cmdGrid.appendChild(div);
   });
 
-  /* Render vocab flashcards */
+  /* Render vocab flashcards & 4-choice game */
   var vq = document.getElementById('vq');
   var vSub = document.getElementById('vSub');
   var toggleBlur = document.getElementById('toggleBlur');
   var vCount = document.getElementById('vCount');
   var grid = document.getElementById('vocabGrid');
+  var modeCard = document.getElementById('modeCard');
+  var modeQuiz = document.getElementById('modeQuiz');
+  var quizBox = document.getElementById('quizBox');
+  var qProgress = document.getElementById('qProgress');
+  var qStreak = document.getElementById('qStreak');
+  var qWord = document.getElementById('qWord');
+  var qSpeak = document.getElementById('qSpeak');
+  var qOpts = document.getElementById('qOpts');
+  var qFb = document.getElementById('qFb');
+  var qNext = document.getElementById('qNext');
   var hiddenMode = false;
+  var quizMode = false;
+  var streak = 0;
+  var qIndex = 0;
+  var retryPool = [];
+  var currentItem = null;
 
-  function renderVocab(){
+  function getFilteredVocab(){
     var kw = vq.value.trim().toLowerCase();
     var sub = vSub.value;
+    return VOCAB.filter(function(item){
+      if (sub) {
+        if (sub === 'math' || sub === 'phys' || sub === 'chem') {
+          if (item.s !== sub) return false;
+        } else if (item.m !== sub) {
+          return false;
+        }
+      }
+      var hay = (item.en + ' ' + item.zh + ' ' + item.memo + ' ' + item.note).toLowerCase();
+      return !kw || hay.indexOf(kw) !== -1;
+    });
+  }
+
+  function renderVocab(){
+    var items = getFilteredVocab();
     grid.innerHTML = '';
-    var shown = 0;
 
-    VOCAB.forEach(function(item){
-      if (sub && item.s !== sub) return;
-      var hay = (item.en + ' ' + item.zh + ' ' + item.note).toLowerCase();
-      if (kw && hay.indexOf(kw) === -1) return;
-      shown++;
-
+    items.forEach(function(item){
       var div = document.createElement('div');
       div.className = 'v-card';
       var badgeCls = item.s === 'math' ? 'vs-math' : (item.s === 'phys' ? 'vs-phys' : 'vs-chem');
       var badgeTxt = item.s === 'math' ? '数学 0580' : (item.s === 'phys' ? '物理 0625' : '化学 0620');
       div.innerHTML =
-        '<div class="v-top"><span class="v-sub ' + badgeCls + '">' + badgeTxt + '</span></div>' +
+        '<div class="v-top"><span class="v-sub ' + badgeCls + '">' + badgeTxt + '</span><button type="button" class="speak-btn">🔊 读音</button></div>' +
         '<div class="v-en">' + item.en + '</div>' +
         '<div class="v-zh">' + item.zh + '</div>' +
+        '<div class="v-memo">💡 ' + item.memo + '</div>' +
         '<div class="v-note">' + item.note + '</div>';
+      div.querySelector('.speak-btn').addEventListener('click', function(ev){
+        ev.stopPropagation();
+        speakWord(item.en);
+      });
       div.addEventListener('click', function(){
         div.classList.toggle('revealed');
       });
       grid.appendChild(div);
     });
 
-    vCount.textContent = '显示 ' + shown + ' / ' + VOCAB.length + ' 词';
+    vCount.textContent = '显示 ' + items.length + ' / ' + VOCAB.length + ' 词';
+    if (quizMode) nextQuizQuestion();
   }
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function nextQuizQuestion(){
+    var pool = getFilteredVocab();
+    if (pool.length < 4) pool = VOCAB;
+    qIndex++;
+    qFb.className = 'quiz-fb';
+    qFb.textContent = '';
+    qNext.classList.add('hidden');
+
+    if (retryPool.length > 0 && qIndex % 3 === 0) {
+      currentItem = retryPool.shift();
+    } else {
+      currentItem = pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    var distractors = shuffle(VOCAB.filter(function(v){ return v.en !== currentItem.en; })).slice(0, 3);
+    var options = shuffle([currentItem].concat(distractors));
+
+    qProgress.textContent = '第 ' + qIndex + ' 题 · 当前题库 ' + pool.length + ' 词';
+    qStreak.textContent = '🔥 连对 ' + streak + ' 题 · 错题待重练 ' + retryPool.length + ' 题';
+    qWord.textContent = currentItem.en;
+    qOpts.innerHTML = '';
+
+    options.forEach(function(opt){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'q-opt';
+      btn.textContent = opt.zh;
+      btn.addEventListener('click', function(){
+        var allBtns = qOpts.querySelectorAll('.q-opt');
+        Array.prototype.forEach.call(allBtns, function(b){ b.disabled = true; });
+        if (opt.en === currentItem.en) {
+          btn.classList.add('correct');
+          streak++;
+          qFb.className = 'quiz-fb show ok';
+          qFb.innerHTML = '✅ 答对！<b>💡 记忆法：</b>' + currentItem.memo;
+        } else {
+          btn.classList.add('wrong');
+          streak = 0;
+          if (retryPool.indexOf(currentItem) === -1) retryPool.push(currentItem);
+          Array.prototype.forEach.call(allBtns, function(b){
+            if (b.textContent === currentItem.zh) b.classList.add('correct');
+          });
+          qFb.className = 'quiz-fb show bad';
+          qFb.innerHTML = '❌ 正确答案：<b>' + currentItem.zh + '</b>（已加入错题重练）<br>💡 记忆法：' + currentItem.memo;
+        }
+        qStreak.textContent = '🔥 连对 ' + streak + ' 题 · 错题待重练 ' + retryPool.length + ' 题';
+        qNext.classList.remove('hidden');
+      });
+      qOpts.appendChild(btn);
+    });
+  }
+
+  modeCard.addEventListener('click', function(){
+    quizMode = false;
+    modeCard.classList.add('active');
+    modeQuiz.classList.remove('active');
+    quizBox.classList.add('hidden');
+    grid.classList.remove('hidden');
+    toggleBlur.classList.remove('hidden');
+  });
+
+  modeQuiz.addEventListener('click', function(){
+    quizMode = true;
+    modeQuiz.classList.add('active');
+    modeCard.classList.remove('active');
+    quizBox.classList.remove('hidden');
+    grid.classList.add('hidden');
+    toggleBlur.classList.add('hidden');
+    nextQuizQuestion();
+  });
+
+  qSpeak.addEventListener('click', function(){ if (currentItem) speakWord(currentItem.en); });
+  qNext.addEventListener('click', nextQuizQuestion);
 
   toggleBlur.addEventListener('click', function(){
     hiddenMode = !hiddenMode;
