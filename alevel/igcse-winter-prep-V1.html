@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IGCSE 寒假衔接预习清单：全英文 PDF/PPT 中文对照导学与 72 核心词</title>
+<title>IGCSE 寒假衔接预习清单：100 词图解认读卡与 18 个审题动词</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -226,7 +226,7 @@ footer a{color:var(--text-muted);text-decoration:none}
   <nav class="anchors">
     <a href="#priority" style="background:#FEF2F2;color:#DC2626;border-color:#FCA5A5">🔴 红标中文课</a>
     <a href="#commands" style="background:#EFF6FF;color:#1D4ED8;border-color:#93C5FD">⚡ 18 个审题动词（图解）</a>
-    <a href="#vocab" style="background:#ECFDF5;color:#047857;border-color:#6EE7B7">🖼 72 词图解 + 闯关</a>
+    <a href="#vocab" style="background:#ECFDF5;color:#047857;border-color:#6EE7B7">🖼 100 词图解认读 + 闯关</a>
     <a href="#translator">📖 英文 PDF/PPT 中文翻译</a>
     <a href="#inventory">📁 文件夹盘点</a>
     <a href="#daily">⏱ 每日节奏</a>
@@ -270,8 +270,8 @@ footer a{color:var(--text-muted);text-decoration:none}
   <section class="block" id="vocab">
     <div class="sec-head">
       <div class="sec-icon" style="background:#ECFDF5;color:#059669">词</div>
-      <div class="sec-title">三、72 个带图解核心词：🖼 图案 + 🔊 发音 + 💡 记忆法 + 🎮 闯关</div>
-      <div class="sec-sub">先看 10 个词根规律，再按视频章节每次背 6–10 个</div>
+      <div class="sec-title">三、100 个带图解核心词：认得就行（不用默写！）</div>
+      <div class="sec-sub">🖼 图案 + 🔊 发音 + 💡 记忆法 + 🎮 4选1闯关</div>
     </div>
 
     <div class="roots-grid" id="rootsGrid"></div>
@@ -281,15 +281,15 @@ footer a{color:var(--text-muted);text-decoration:none}
       <button type="button" class="btn" id="modeQuiz">🎮 4选1闯关</button>
       <input id="vq" type="text" placeholder="搜索英文、中文或第几课…">
       <select id="vSub">
-        <option value="">全部 72 词</option>
-        <option value="math">全部数学 0580（30 词）</option>
+        <option value="">全部 100 词</option>
+        <option value="math">全部数学 0580（44 词）</option>
         <option value="math_alg">数学：第1–2章 数与代数</option>
         <option value="math_geo">数学：第3–4章 函数几何统计</option>
-        <option value="phys">全部物理 0625（26 词）</option>
-        <option value="phys_mech">物理：第1章 力学</option>
+        <option value="phys">全部物理 0625（38 词）</option>
+        <option value="phys_mech">物理：第1章 力学与测量</option>
         <option value="phys_wave">物理：第2–3章 热学与光波</option>
         <option value="phys_elec">物理：第4–5章 电磁与原子</option>
-        <option value="chem">化学 0620（16 词）</option>
+        <option value="chem">化学 0620（18 词）</option>
       </select>
       <button type="button" class="btn" id="toggleBlur">隐藏中文自测</button>
       <span class="vocab-count" id="vCount"></span>
@@ -677,8 +677,22 @@ footer a{color:var(--text-muted);text-decoration:none}
     {s:'math', m:'math_geo', en:'vector / translation / reflection / rotation', zh:'向量 / 平移 / 轴对称 / 旋转', memo:'trans=平着挪(平移)；reflect=照镜子(对称)；rotate=转圈(旋转)', note:'0580 L23 图形变换'},
     {s:'math', m:'math_geo', en:'probability / mutually exclusive / independent', zh:'概率 / 互斥事件 / 独立事件', memo:'probable=可能的；exclusive=互相排斥(不会同时发生)；independent=各自独立', note:'0580 L8 & L24 树形图'},
     {s:'math', m:'math_geo', en:'mean / median / mode / range', zh:'平均数 / 中位数 / 众数 / 极差', memo:'medi=middle 中间数；mode=出现最多次数(时髦流行)；range=最大减最小跨度', note:'0580 L12 统计基础'},
+    {s:'math', m:'math_alg', en:'even / odd / square / cube number', zh:'偶数 / 奇数 / 平方数 / 立方数', memo:'even=双数整齐平分(2,4,6)；odd=奇特孤单(1,3,5)；square=正方形面积(n²)；cube=正方体体积(n³)', note:'0580 L1 数论高频条件词'},
+    {s:'math', m:'math_alg', en:'numerator / denominator', zh:'分子 / 分母', memo:'num=数(在分数线上面)；de-=向下(分母在分数线下面)', note:'分数加减通分题必现'},
+    {s:'math', m:'math_alg', en:'upper bound / lower bound', zh:'近似值上限 / 下限', memo:'bound=边界范围；题目给 correct to nearest cm 就先加减 0.5 cm 找上下界', note:'0580 L13 误差区间必考'},
+    {s:'math', m:'math_alg', en:'at least / at most / greater than', zh:'至少 (≥) / 至多 (≤) / 大于 (>)', memo:'least=最少不能再少(≥)；most=最多不能超过(≤)', note:'列不等式应用题最易错翻译'},
+    {s:'math', m:'math_alg', en:'direct / inverse variation', zh:'正比例 / 反比例关系 (y ∝ x)', memo:'vary=变化；direct=同向一起大(y=kx)；inverse=反过来一个大一个小(y=k/x)', note:'0580 L21 变分常考'},
+    {s:'math', m:'math_geo', en:'isosceles / equilateral / scalene triangle', zh:'等腰 / 等边 / 不等边三角形', memo:'iso=相等(两条腿相等=等腰)；equi+lateral=三边全等(等边)；scalene=三边不等', note:'0580 几何求角必认词'},
+    {s:'math', m:'math_geo', en:'quadrilateral / trapezium / parallelogram', zh:'四边形 / 梯形 / 平行四边形', memo:'quad=4(四边)；trapezium=梯形 ½(a+b)h；parallelogram=两组平行对边', note:'0580 L3 & L7 多边形与面积'},
+    {s:'math', m:'math_geo', en:'rhombus / kite / regular polygon', zh:'菱形 / 筝形 / 正多边形', memo:'rhombus=四边相等歪斜正方形；kite=风筝；regular=所有边角都相等', note:'外角和永远 360°'},
+    {s:'math', m:'math_geo', en:'hypotenuse / right-angled triangle', zh:'直角斜边 / 直角三角形', memo:'直角 90° 对面那条最长的边叫 hypotenuse，勾股定理和三角比全靠找它', note:'SOH-CAH-TOA 中的 H'},
+    {s:'math', m:'math_geo', en:'bisector / perpendicular bisector', zh:'平分线 / 垂直平分线', memo:'bi-(一分为二)+sect(切开) → 对半平分线！', note:'尺规作图 locus 必考'},
+    {s:'math', m:'math_geo', en:'radius / diameter / circumference', zh:'半径 / 直径 / 圆周长', memo:'radius(r) 半径；diameter(d=2r) 穿过圆心直径；circum-(绕圈)+ference=圆周长 2πr', note:'0580 L7 圆公式核心'},
+    {s:'math', m:'math_geo', en:'chord / tangent / arc / sector', zh:'弦 / 切线 / 弧 / 扇形', memo:'tangent=擦边碰1点(切线⊥半径)；sector=切一块披萨饼(扇形)；arc=披萨边(弧)', note:'0580 圆定理必考'},
+    {s:'math', m:'math_geo', en:'clockwise / anticlockwise', zh:'顺时针 / 逆时针', memo:'clock=钟表指针走的方向；anti-=反着走(逆时针)', note:'旋转变换与方位角必看方向'},
+    {s:'math', m:'math_geo', en:'cumulative frequency / interquartile range', zh:'累积频数 / 四分位距 (IQR)', memo:'accumulate=越攒越多(一路累加S型曲线)；IQR = Q₃ − Q₁(中间50%跨度)', note:'0580 统计图表高频压轴'},
 
-    // Physics 0625 (26)
+    // Physics 0625 (38)
     {s:'phys', m:'phys_mech', en:'scalar / vector quantity', zh:'标量（只有大小）/ 矢量（有大小和方向）', memo:'scale=刻度尺(只有数字大小)；vector=带箭头的量(既有大小又有方向)', note:'0625 1.1 必考概念区分'},
     {s:'phys', m:'phys_mech', en:'displacement / velocity / acceleration', zh:'位移 / 速度 / 加速度', memo:'dis-place=改变位置(位移)；velocity 带方向的速度；ac-celerate=踩油门加速', note:'0625 1.2 Motion 运动学核心'},
     {s:'phys', m:'phys_mech', en:'gradient of distance-time / speed-time graph', zh:'路程-时间图斜率(速度) / 速度-时间图斜率(加速度)', memo:'记住口诀：s-t图看斜率是速度，v-t图看斜率是加速度、看面积是路程', note:'面积表示路程 area under graph'},
@@ -705,8 +719,20 @@ footer a{color:var(--text-muted);text-decoration:none}
     {s:'phys', m:'phys_elec', en:'magnetic field / electromagnetic induction', zh:'磁场 / 电磁感应', memo:'magnet=磁铁；induce=诱导产生→磁场变化诱导出电流', note:'0625 4.1 & 4.6 发电机与变压器基础'},
     {s:'phys', m:'phys_elec', en:'transformer (step-up / step-down)', zh:'变压器（升压 / 降压）', memo:'trans-form=改变电压形态；step-up=上台阶(升压)，step-down=下台阶(降压)', note:'Vp / Vs = Np / Ns'},
     {s:'phys', m:'phys_elec', en:'radioactive decay / half-life', zh:'放射性衰变 / 半衰期', memo:'decay=腐烂衰变变少；half-life=寿命掉一半所需的时间', note:'0625 5.2 alpha / beta / gamma'},
+    {s:'phys', m:'phys_mech', en:'parallax error / zero error', zh:'视线视差 / 零刻度误差', memo:'读量筒或刻度尺视线必须垂直对齐，歪着看就是 parallax error；没对准 0 叫 zero error', note:'0625 Paper 6 实验题必考'},
+    {s:'phys', m:'phys_mech', en:'vernier caliper / micrometer', zh:'游标卡尺 / 螺旋测微器(千分尺)', memo:'micro-(极微小的)+meter(尺) → 测铁丝直径/纸厚度的精密尺', note:'0625 1.1 测量工具'},
+    {s:'phys', m:'phys_mech', en:'centre of mass / stability', zh:'重心 / 稳定性', memo:'重心越低、底面积越宽(wide base)，物体越稳不易翻倒(stable)', note:'0625 1.5 不倒翁与赛车题'},
+    {s:'phys', m:'phys_mech', en:'upthrust / atmospheric pressure', zh:'浮力 / 大气压', memo:'up-(向上)+thrust(推力)=水把物体往上托的浮力；atmosphere=大气层', note:'流体力学基础词'},
+    {s:'phys', m:'phys_wave', en:'thermal equilibrium / latent heat', zh:'热平衡 / 潜热', memo:'latent=潜藏看不见的(熔化/沸腾时温度计不动，热量暗中打破分子键)', note:'0625 热学常考词'},
+    {s:'phys', m:'phys_wave', en:'internal energy / thermal expansion', zh:'内能 / 热膨胀(热胀冷缩)', memo:'internal=物体内部的分子动能+势能；expand=受热膨胀变大', note:'双金属片与铁轨留缝题'},
+    {s:'phys', m:'phys_wave', en:'vacuum / medium', zh:'真空 / 传播介质', memo:'联想吸尘器 vacuum(里面抽空)；声波必须靠介质 medium 传，光可在真空中传', note:'0625 声光热高频对比'},
+    {s:'phys', m:'phys_wave', en:'pitch / loudness / echo / ultrasound', zh:'音调 / 响度 / 回声 / 超声波', memo:'pitch 看频率(尖不尖)，loudness 看振幅(大不大声)；ultra-(超过)>20000Hz超声波', note:'0625 3.2 声学全套'},
+    {s:'phys', m:'phys_wave', en:'converging / diverging lens / focal length', zh:'凸透镜(会聚) / 凹透镜(发散) / 焦距', memo:'con-(聚到一起=凸透镜)；di-(分叉散开=凹透镜)；focus=焦点', note:'0625 3.3 光路作图必考'},
+    {s:'phys', m:'phys_wave', en:'electromagnetic spectrum / infrared / ultraviolet', zh:'电磁波谱 / 红外线 / 紫外线', memo:'infra-(在红光下面)=红外遥控/夜视；ultra-(在紫光上面)=紫外杀菌', note:'0625 3.4 电磁波应用'},
+    {s:'phys', m:'phys_elec', en:'ammeter / voltmeter / variable resistor', zh:'电流表 / 电压表 / 滑动变阻器', memo:'am-(Ampere安培)测电流串联；volt-(Volt伏特)测电压并联；vary=可调节大小', note:'0625 4.3 电路实验必考'},
+    {s:'phys', m:'phys_elec', en:'fuse / circuit breaker / earth wire', zh:'保险丝 / 空气开关 / 地线', memo:'fuse=电流太大就熔断(melt)；earth wire=接地把漏电导走保护人', note:'0625 4.4 用电安全必考'},
 
-    // Chemistry 0620 (16)
+    // Chemistry 0620 (18)
     {s:'chem', m:'chem', en:'solid / liquid / gas / diffusion', zh:'固体 / 液体 / 气体 / 扩散', memo:'dif-fuse=向四面八方散开飘走（香水扩散）', note:'0620 1. State of matter'},
     {s:'chem', m:'chem', en:'proton / neutron / electron / isotope', zh:'质子 / 中子 / 电子 / 同位素', memo:'pro+=正电荷质子；neutr=中立不带电中子；iso(同)+tope(位置)→元素表同一格同位素', note:'0620 2. Atomic structure'},
     {s:'chem', m:'chem', en:'ionic / covalent / metallic bonding', zh:'离子键 / 共价键 / 金属键', memo:'co-(共同)+valent(价电子)→共用电子对=共价键；ion=带电离子', note:'0620 3. Chemical bonding 核心区分'},
@@ -722,7 +748,9 @@ footer a{color:var(--text-muted);text-decoration:none}
     {s:'chem', m:'chem', en:'oxidation / reduction (redox)', zh:'氧化 / 还原（氧化还原反应）', memo:'口诀 OIL RIG：Oxidation Is Loss(失电子), Reduction Is Gain(得电子)', note:'0620 10. 电子得失判断'},
     {s:'chem', m:'chem', en:'acid / alkali / base / neutralisation / pH', zh:'酸 / 可溶性碱 / 碱 / 中和反应 / pH 值', memo:'neutral=中立不偏不倚(pH=7中性) → 酸碱中和', note:'0620 11. Acids and bases'},
     {s:'chem', m:'chem', en:'filtration / crystallisation / distillation', zh:'过滤 / 结晶 / 蒸馏', memo:'filter=滤纸过滤器；crystal=亮晶晶晶体(结晶)；still=蒸馏器滴出来(蒸馏)', note:'0620 21. 实验分离提纯常用词'},
-    {s:'chem', m:'chem', en:'precipitate / titration / indicator', zh:'沉淀 / 滴定 / 指示剂', memo:'indicate=指示告诉你酸还是碱；precipitate=反应掉到底部的沉淀物', note:'实验题描述现象高频词'}
+    {s:'chem', m:'chem', en:'precipitate / titration / indicator', zh:'沉淀 / 滴定 / 指示剂', memo:'indicate=指示告诉你酸还是碱；precipitate=反应掉到底部的沉淀物', note:'实验题描述现象高频词'},
+    {s:'chem', m:'chem', en:'metals / non-metals / alloy', zh:'金属 / 非金属 / 合金', memo:'alloy=不同金属熔混在一起(如钢/黄铜)，原子大小不同所以更硬不易滑动', note:'0620 金属与材料必考'},
+    {s:'chem', m:'chem', en:'periodic table / group / period', zh:'元素周期表 / 族(竖列) / 周期(横行)', memo:'记口诀：竖族 Group 看最外层电子数，横周期 Period 看电子层数', note:'0620 周期律基础'}
   ];
 
   var DIAGRAMS = {
@@ -799,7 +827,36 @@ footer a{color:var(--text-muted);text-decoration:none}
     'oxidation / reduction (redox)': '<svg viewBox="0 0 200 66"><rect x="20" y="14" width="72" height="38" rx="6" fill="#FEF2F2" stroke="#FCA5A5"/><text x="27" y="32" font-size="11" font-weight="800" fill="#DC2626">Oxidation</text><text x="27" y="45" font-size="9" font-weight="700" fill="#991B1B">失 e⁻ (OIL)</text><rect x="108" y="14" width="72" height="38" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/><text x="115" y="32" font-size="11" font-weight="800" fill="#059669">Reduction</text><text x="115" y="45" font-size="9" font-weight="700" fill="#065F46">得 e⁻ (RIG)</text></svg>',
     'acid / alkali / base / neutralisation / pH': '<svg viewBox="0 0 200 66"><rect x="20" y="20" width="46" height="20" fill="#EF4444"/><rect x="66" y="20" width="26" height="20" fill="#F59E0B"/><rect x="92" y="20" width="18" height="20" fill="#22C55E"/><rect x="110" y="20" width="26" height="20" fill="#3B82F6"/><rect x="136" y="20" width="44" height="20" fill="#7C3AED"/><text x="28" y="54" font-size="9" font-weight="800" fill="#DC2626">酸 pH1</text><text x="89" y="54" font-size="9" font-weight="800" fill="#059669">中7</text><text x="142" y="54" font-size="9" font-weight="800" fill="#7C3AED">碱 pH14</text></svg>',
     'filtration / crystallisation / distillation': '<svg viewBox="0 0 200 66"><polygon points="62,14 108,14 89,36 81,36" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><rect x="82" y="36" width="6" height="12" fill="#D97706"/><circle cx="85" cy="54" r="3" fill="#2563EB"/><rect x="66" y="42" width="38" height="18" fill="none" stroke="#2563EB" stroke-width="1.5"/><text x="118" y="36" font-size="10" font-weight="800" fill="#B45309">漏斗过滤</text></svg>',
-    'precipitate / titration / indicator': '<svg viewBox="0 0 200 66"><rect x="96" y="6" width="8" height="24" fill="#E2E8F0" stroke="#64748B"/><circle cx="100" cy="34" r="2.5" fill="#7C3AED"/><polygon points="82,42 118,42 126,58 74,58" fill="#F3E8FF" stroke="#7C3AED" stroke-width="2"/><circle cx="92" cy="54" r="2.5" fill="#7C3AED"/><circle cx="100" cy="54" r="2.5" fill="#7C3AED"/><circle cx="108" cy="54" r="2.5" fill="#7C3AED"/><text x="128" y="48" font-size="9" font-weight="800" fill="#6D28D9">滴定/沉淀</text></svg>'
+    'precipitate / titration / indicator': '<svg viewBox="0 0 200 66"><rect x="96" y="6" width="8" height="24" fill="#E2E8F0" stroke="#64748B"/><circle cx="100" cy="34" r="2.5" fill="#7C3AED"/><polygon points="82,42 118,42 126,58 74,58" fill="#F3E8FF" stroke="#7C3AED" stroke-width="2"/><circle cx="92" cy="54" r="2.5" fill="#7C3AED"/><circle cx="100" cy="54" r="2.5" fill="#7C3AED"/><circle cx="108" cy="54" r="2.5" fill="#7C3AED"/><text x="128" y="48" font-size="9" font-weight="800" fill="#6D28D9">滴定/沉淀</text></svg>',
+    'even / odd / square / cube number': '<svg viewBox="0 0 200 66"><rect x="16" y="18" width="44" height="26" rx="5" fill="#EFF6FF" stroke="#2563EB"/><text x="22" y="35" font-size="11" font-weight="800" fill="#1D4ED8">2,4,6</text><rect x="68" y="18" width="44" height="26" rx="5" fill="#FEF2F2" stroke="#DC2626"/><text x="74" y="35" font-size="11" font-weight="800" fill="#DC2626">1,3,5</text><rect x="122" y="16" width="22" height="22" fill="#A7F3D0" stroke="#059669"/><text x="128" y="31" font-size="10" font-weight="800" fill="#047857">n²</text><text x="152" y="34" font-size="11" font-weight="800" fill="#7C3AED">n³</text><text x="26" y="57" font-size="9" font-weight="700" fill="#475569">偶 · 奇 · 平方 · 立方</text></svg>',
+    'numerator / denominator': '<svg viewBox="0 0 200 66"><rect x="44" y="10" width="26" height="20" rx="4" fill="#DBEAFE" stroke="#2563EB"/><text x="53" y="25" font-size="14" font-weight="800" fill="#1D4ED8">3</text><line x1="38" y1="34" x2="76" y2="34" stroke="#334155" stroke-width="2.5"/><rect x="44" y="38" width="26" height="20" rx="4" fill="#FEE2E2" stroke="#DC2626"/><text x="53" y="53" font-size="14" font-weight="800" fill="#DC2626">4</text><text x="86" y="24" font-size="10" font-weight="800" fill="#1D4ED8">← 分子 numerator</text><text x="86" y="52" font-size="10" font-weight="800" fill="#DC2626">← 分母 denominator</text></svg>',
+    'upper bound / lower bound': '<svg viewBox="0 0 200 66"><line x1="24" y1="36" x2="176" y2="36" stroke="#94A3B8" stroke-width="2"/><line x1="56" y1="36" x2="144" y2="36" stroke="#2563EB" stroke-width="4"/><circle cx="56" cy="36" r="5" fill="#059669"/><circle cx="100" cy="36" r="4" fill="#334155"/><circle cx="144" cy="36" r="5" fill="#fff" stroke="#DC2626" stroke-width="2"/><text x="40" y="22" font-size="10" font-weight="800" fill="#059669">4.5下界</text><text x="94" y="54" font-size="10" font-weight="800" fill="#334155">5</text><text x="128" y="22" font-size="10" font-weight="800" fill="#DC2626">5.5上界</text></svg>',
+    'at least / at most / greater than': '<svg viewBox="0 0 200 66"><rect x="18" y="16" width="52" height="32" rx="6" fill="#ECFDF5" stroke="#059669"/><text x="27" y="36" font-size="13" font-weight="800" fill="#047857">≥ 至少</text><rect x="76" y="16" width="52" height="32" rx="6" fill="#FEF3C7" stroke="#F59E0B"/><text x="85" y="36" font-size="13" font-weight="800" fill="#B45309">≤ 至多</text><rect x="134" y="16" width="48" height="32" rx="6" fill="#EFF6FF" stroke="#2563EB"/><text x="142" y="36" font-size="13" font-weight="800" fill="#1D4ED8">&gt; 大于</text></svg>',
+    'direct / inverse variation': '<svg viewBox="0 0 200 66"><line x1="22" y1="50" x2="84" y2="50" stroke="#64748B" stroke-width="1.5"/><line x1="22" y1="12" x2="22" y2="50" stroke="#64748B" stroke-width="1.5"/><line x1="22" y1="50" x2="78" y2="14" stroke="#2563EB" stroke-width="2.5"/><text x="38" y="61" font-size="9" font-weight="800" fill="#2563EB">正比 y=kx</text><line x1="112" y1="50" x2="178" y2="50" stroke="#64748B" stroke-width="1.5"/><line x1="112" y1="12" x2="112" y2="50" stroke="#64748B" stroke-width="1.5"/><path d="M120 14 Q128 42 174 46" fill="none" stroke="#DC2626" stroke-width="2.5"/><text x="122" y="61" font-size="9" font-weight="800" fill="#DC2626">反比 y=k/x</text></svg>',
+    'isosceles / equilateral / scalene triangle': '<svg viewBox="0 0 200 66"><polygon points="24,48 56,48 40,14" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><line x1="29" y1="30" x2="35" y2="32" stroke="#DC2626" stroke-width="2"/><line x1="51" y1="30" x2="45" y2="32" stroke="#DC2626" stroke-width="2"/><text x="28" y="60" font-size="9" font-weight="700" fill="#1D4ED8">等腰</text><polygon points="82,48 118,48 100,16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/><text x="88" y="60" font-size="9" font-weight="700" fill="#047857">等边</text><polygon points="140,48 182,48 152,18" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><text x="142" y="60" font-size="9" font-weight="700" fill="#B45309">不等边</text></svg>',
+    'quadrilateral / trapezium / parallelogram': '<svg viewBox="0 0 200 66"><polygon points="26,18 58,18 68,46 16,46" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="30" y="60" font-size="9" font-weight="700" fill="#1D4ED8">梯形</text><polygon points="114,18 168,18 156,46 102,46" fill="#ECFDF5" stroke="#059669" stroke-width="2"/><text x="112" y="60" font-size="9" font-weight="700" fill="#047857">平行四边形</text></svg>',
+    'rhombus / kite / regular polygon': '<svg viewBox="0 0 200 66"><polygon points="44,12 66,30 44,48 22,30" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/><text x="34" y="60" font-size="9" font-weight="700" fill="#DC2626">菱形</text><polygon points="100,10 116,24 100,50 84,24" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/><text x="90" y="60" font-size="9" font-weight="700" fill="#B45309">筝形</text><polygon points="154,12 172,22 172,40 154,48 136,40 136,22" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><text x="136" y="60" font-size="9" font-weight="700" fill="#1D4ED8">正多边形</text></svg>',
+    'hypotenuse / right-angled triangle': '<svg viewBox="0 0 200 66"><polygon points="46,50 138,50 46,14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><line x1="46" y1="14" x2="138" y2="50" stroke="#DC2626" stroke-width="3.5"/><polyline points="46,40 56,40 56,50" fill="none" stroke="#2563EB" stroke-width="1.5"/><text x="92" y="26" font-size="10" font-weight="800" fill="#DC2626">斜边 H</text></svg>',
+    'bisector / perpendicular bisector': '<svg viewBox="0 0 200 66"><line x1="30" y1="42" x2="170" y2="42" stroke="#334155" stroke-width="2.5"/><line x1="100" y1="8" x2="100" y2="56" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,2"/><polyline points="100,34 108,34 108,42" fill="none" stroke="#DC2626" stroke-width="1.5"/><text x="58" y="57" font-size="9" font-weight="700" fill="#2563EB">左=右</text><text x="114" y="24" font-size="9" font-weight="800" fill="#DC2626">垂直平分</text></svg>',
+    'radius / diameter / circumference': '<svg viewBox="0 0 200 66"><circle cx="70" cy="33" r="24" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/><circle cx="70" cy="33" r="2.5" fill="#334155"/><line x1="46" y1="33" x2="94" y2="33" stroke="#059669" stroke-width="2"/><line x1="70" y1="33" x2="88" y2="16" stroke="#DC2626" stroke-width="2"/><text x="108" y="22" font-size="10" font-weight="800" fill="#DC2626">r 半径</text><text x="108" y="37" font-size="10" font-weight="800" fill="#059669">d 直径=2r</text><text x="108" y="52" font-size="10" font-weight="800" fill="#2563EB">C 圆周=2πr</text></svg>',
+    'chord / tangent / arc / sector': '<svg viewBox="0 0 200 66"><circle cx="72" cy="33" r="22" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/><path d="M72 33 L94 33 A22 22 0 0 0 78 12 Z" fill="rgba(245,158,11,0.35)" stroke="#D97706" stroke-width="2"/><line x1="56" y1="48" x2="88" y2="48" stroke="#2563EB" stroke-width="2"/><line x1="94" y1="10" x2="94" y2="56" stroke="#DC2626" stroke-width="2"/><text x="108" y="22" font-size="9" font-weight="800" fill="#D97706">sector扇形</text><text x="108" y="36" font-size="9" font-weight="800" fill="#DC2626">tangent切线</text><text x="108" y="50" font-size="9" font-weight="800" fill="#2563EB">chord弦</text></svg>',
+    'clockwise / anticlockwise': '<svg viewBox="0 0 200 66"><path d="M40 44 A20 20 0 1 1 70 44" fill="none" stroke="#2563EB" stroke-width="2.5"/><polygon points="73,42 64,41 68,49" fill="#2563EB"/><text x="38" y="60" font-size="9" font-weight="800" fill="#2563EB">顺时针</text><path d="M156 44 A20 20 0 1 0 126 44" fill="none" stroke="#DC2626" stroke-width="2.5"/><polygon points="123,42 132,41 128,49" fill="#DC2626"/><text x="124" y="60" font-size="9" font-weight="800" fill="#DC2626">逆时针</text></svg>',
+    'cumulative frequency / interquartile range': '<svg viewBox="0 0 200 66"><line x1="30" y1="54" x2="174" y2="54" stroke="#64748B" stroke-width="1.5"/><line x1="30" y1="10" x2="30" y2="54" stroke="#64748B" stroke-width="1.5"/><path d="M32 52 C70 50, 100 16, 162 12" fill="none" stroke="#2563EB" stroke-width="2.5"/><line x1="30" y1="22" x2="108" y2="22" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3,2"/><line x1="30" y1="42" x2="72" y2="42" stroke="#059669" stroke-width="1.2" stroke-dasharray="3,2"/><text x="116" y="42" font-size="9" font-weight="800" fill="#DC2626">Q₃−Q₁=IQR</text></svg>',
+
+    'parallax error / zero error': '<svg viewBox="0 0 200 66"><line x1="78" y1="10" x2="78" y2="56" stroke="#334155" stroke-width="3"/><line x1="78" y1="32" x2="128" y2="32" stroke="#059669" stroke-width="2"/><ellipse cx="136" cy="32" rx="8" ry="5" fill="#ECFDF5" stroke="#059669"/><circle cx="136" cy="32" r="2" fill="#059669"/><text x="148" y="35" font-size="9" font-weight="800" fill="#059669">平视✔</text><line x1="78" y1="32" x2="126" y2="16" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="3,2"/><text x="130" y="17" font-size="9" font-weight="800" fill="#DC2626">歪看视差❌</text></svg>',
+    'vernier caliper / micrometer': '<svg viewBox="0 0 200 66"><rect x="20" y="22" width="144" height="12" fill="#DBEAFE" stroke="#2563EB"/><line x1="34" y1="22" x2="34" y2="29" stroke="#1D4ED8"/><line x1="50" y1="22" x2="50" y2="29" stroke="#1D4ED8"/><line x1="66" y1="22" x2="66" y2="29" stroke="#1D4ED8"/><rect x="52" y="34" width="54" height="14" fill="#FEF3C7" stroke="#D97706"/><text x="38" y="59" font-size="9" font-weight="800" fill="#1D4ED8">精密测长度（读主尺+副尺）</text></svg>',
+    'centre of mass / stability': '<svg viewBox="0 0 200 66"><polygon points="40,14 58,48 22,48" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/><circle cx="40" cy="24" r="3.5" fill="#DC2626"/><text x="20" y="60" font-size="9" font-weight="700" fill="#DC2626">高重心易倒</text><polygon points="136,24 176,48 96,48" fill="#ECFDF5" stroke="#059669" stroke-width="2"/><circle cx="136" cy="40" r="4" fill="#059669"/><text x="108" y="60" font-size="9" font-weight="800" fill="#059669">低重心宽底最稳</text></svg>',
+    'upthrust / atmospheric pressure': '<svg viewBox="0 0 200 66"><rect x="30" y="24" width="140" height="32" fill="#DBEAFE"/><rect x="82" y="16" width="36" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><line x1="100" y1="54" x2="100" y2="30" stroke="#059669" stroke-width="3"/><polygon points="100,26 95,33 105,33" fill="#059669"/><text x="116" y="48" font-size="10" font-weight="800" fill="#059669">↑ 浮力</text></svg>',
+    'thermal equilibrium / latent heat': '<svg viewBox="0 0 200 66"><line x1="26" y1="52" x2="174" y2="52" stroke="#64748B" stroke-width="1.5"/><line x1="26" y1="10" x2="26" y2="52" stroke="#64748B" stroke-width="1.5"/><polyline points="30,48 64,28 118,28 156,12" fill="none" stroke="#DC2626" stroke-width="2.5"/><text x="64" y="22" font-size="9" font-weight="800" fill="#DC2626">温度平着走=潜热</text></svg>',
+    'internal energy / thermal expansion': '<svg viewBox="0 0 200 66"><circle cx="48" cy="34" r="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="38" y="57" font-size="9" font-weight="700" fill="#2563EB">冷缩</text><text x="72" y="38" font-size="11" font-weight="800" fill="#DC2626">加热→</text><circle cx="142" cy="32" r="18" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,2"/><text x="128" y="60" font-size="9" font-weight="800" fill="#DC2626">热胀变大</text></svg>',
+    'vacuum / medium': '<svg viewBox="0 0 200 66"><rect x="20" y="14" width="72" height="36" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="3,2"/><text x="34" y="34" font-size="10" font-weight="800" fill="#64748B">真空(无声)</text><rect x="108" y="14" width="72" height="36" rx="6" fill="#DBEAFE" stroke="#2563EB"/><circle cx="126" cy="32" r="3" fill="#2563EB"/><circle cx="144" cy="32" r="3" fill="#2563EB"/><circle cx="162" cy="32" r="3" fill="#2563EB"/><text x="116" y="60" font-size="9" font-weight="800" fill="#1D4ED8">介质传声</text></svg>',
+    'pitch / loudness / echo / ultrasound': '<svg viewBox="0 0 200 66"><path d="M16 32 Q24 10 32 32 T48 32 T64 32 T80 32" fill="none" stroke="#DC2626" stroke-width="2"/><text x="24" y="56" font-size="9" font-weight="800" fill="#DC2626">高频=高音调</text><path d="M110 32 Q128 4 146 32 T182 32" fill="none" stroke="#2563EB" stroke-width="2.5"/><text x="120" y="56" font-size="9" font-weight="800" fill="#2563EB">高幅=响度大</text></svg>',
+    'converging / diverging lens / focal length': '<svg viewBox="0 0 200 66"><ellipse cx="76" cy="33" rx="8" ry="22" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><polyline points="20,21 76,21 132,33" fill="none" stroke="#DC2626" stroke-width="2"/><polyline points="20,45 76,45 132,33" fill="none" stroke="#DC2626" stroke-width="2"/><circle cx="132" cy="33" r="4" fill="#DC2626"/><text x="139" y="37" font-size="10" font-weight="800" fill="#DC2626">F 焦点</text></svg>',
+    'electromagnetic spectrum / infrared / ultraviolet': '<svg viewBox="0 0 200 66"><rect x="16" y="20" width="52" height="22" rx="4" fill="#FEE2E2" stroke="#DC2626"/><text x="20" y="34" font-size="9" font-weight="800" fill="#DC2626">红外 IR</text><rect x="72" y="20" width="52" height="22" rx="4" fill="#FEF3C7" stroke="#F59E0B"/><text x="78" y="34" font-size="9" font-weight="800" fill="#B45309">可见光</text><rect x="128" y="20" width="54" height="22" rx="4" fill="#F3E8FF" stroke="#7C3AED"/><text x="134" y="34" font-size="9" font-weight="800" fill="#6D28D9">紫外 UV</text></svg>',
+    'ammeter / voltmeter / variable resistor': '<svg viewBox="0 0 200 66"><circle cx="44" cy="30" r="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/><text x="39" y="35" font-size="14" font-weight="800" fill="#059669">A</text><circle cx="100" cy="30" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><text x="95" y="35" font-size="14" font-weight="800" fill="#2563EB">V</text><rect x="136" y="22" width="42" height="16" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><line x1="138" y1="42" x2="176" y2="18" stroke="#DC2626" stroke-width="2"/><text x="22" y="58" font-size="9" font-weight="700" fill="#334155">电流表(串) · 电压表(并) · 变阻器</text></svg>',
+    'fuse / circuit breaker / earth wire': '<svg viewBox="0 0 200 66"><rect x="24" y="22" width="60" height="20" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/><path d="M36 32 Q54 24 72 32" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,2"/><text x="28" y="57" font-size="9" font-weight="800" fill="#DC2626">保险丝熔断</text><line x1="142" y1="14" x2="142" y2="38" stroke="#059669" stroke-width="2.5"/><line x1="126" y1="38" x2="158" y2="38" stroke="#059669" stroke-width="2.5"/><line x1="132" y1="44" x2="152" y2="44" stroke="#059669" stroke-width="2"/><line x1="138" y1="50" x2="146" y2="50" stroke="#059669" stroke-width="2"/><text x="122" y="62" font-size="9" font-weight="800" fill="#059669">接地线保护</text></svg>',
+    'metals / non-metals / alloy': '<svg viewBox="0 0 200 66"><circle cx="46" cy="24" r="6" fill="#2563EB"/><circle cx="60" cy="24" r="6" fill="#2563EB"/><circle cx="46" cy="38" r="6" fill="#2563EB"/><circle cx="60" cy="38" r="6" fill="#2563EB"/><text x="34" y="57" font-size="9" font-weight="700" fill="#1D4ED8">纯金属易滑</text><circle cx="132" cy="24" r="6" fill="#2563EB"/><circle cx="147" cy="26" r="9" fill="#F59E0B"/><circle cx="163" cy="24" r="6" fill="#2563EB"/><circle cx="136" cy="40" r="6" fill="#2563EB"/><circle cx="154" cy="42" r="6" fill="#2563EB"/><text x="124" y="59" font-size="9" font-weight="800" fill="#B45309">合金掺杂更硬</text></svg>',
+    'periodic table / group / period': '<svg viewBox="0 0 200 66"><rect x="30" y="12" width="140" height="40" rx="4" fill="#F8FAFC" stroke="#7C3AED" stroke-width="2"/><rect x="44" y="12" width="16" height="40" fill="rgba(124,58,237,0.2)"/><rect x="30" y="24" width="140" height="14" fill="rgba(37,99,235,0.16)"/><text x="20" y="62" font-size="9" font-weight="800" fill="#7C3AED">竖列=族 Group</text><text x="108" y="62" font-size="9" font-weight="800" fill="#2563EB">横行=周期 Period</text></svg>'
   };
 
   function getDiagramSvg(en){
@@ -841,7 +898,12 @@ footer a{color:var(--text-muted);text-decoration:none}
     'oxidation / reduction (redox)': ['oxidation', 'reduction', 'redox'],
     'state symbol: (s), (l), (g), (aq)': ['state symbol', 'solid', 'liquid', 'gas', 'aqueous'],
     'relative atomic / molecular mass (Ar / Mr)': ['relative atomic mass', 'relative molecular mass'],
-    'acid / alkali / base / neutralisation / pH': ['acid', 'alkali', 'base', 'neutralisation']
+    'acid / alkali / base / neutralisation / pH': ['acid', 'alkali', 'base', 'neutralisation'],
+    'even / odd / square / cube number': ['even number', 'odd number', 'square number', 'cube number'],
+    'isosceles / equilateral / scalene triangle': ['isosceles triangle', 'equilateral triangle', 'scalene triangle'],
+    'direct / inverse variation': ['direct variation', 'inverse variation'],
+    'cumulative frequency / interquartile range': ['cumulative frequency', 'interquartile range'],
+    'converging / diverging lens / focal length': ['converging lens', 'diverging lens', 'focal length']
   };
 
   function getSpeakTerms(en){
