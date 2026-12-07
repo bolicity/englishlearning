@@ -133,11 +133,15 @@ td.fname{font-weight:700;color:var(--text-main)}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;background:#F1F5F9;padding:1px 5px;border-radius:4px;color:#0F172A}
 
 /* command words grid */
-.cmd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
-.cmd-card{background:#fff;border:1px solid var(--border-light);border-radius:var(--radius-md);padding:11px 13px;box-shadow:var(--shadow-sm)}
-.cmd-en{font-size:.93rem;font-weight:800;color:#1D4ED8}
-.cmd-zh{font-size:.82rem;font-weight:700;color:var(--text-main);margin-top:2px}
-.cmd-tip{font-size:.73rem;color:var(--text-muted);margin-top:3px;line-height:1.5}
+.cmd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.cmd-card{background:#fff;border:1px solid var(--border-light);border-radius:var(--radius-md);padding:12px 13px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.cmd-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.cmd-tag{font-size:.66rem;font-weight:700;padding:2px 8px;border-radius:100px;background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+.cmd-pic{height:68px;margin-bottom:7px;border-radius:8px;background:#F8FAFC;border:1px solid #E2E8F0;padding:3px 6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cmd-pic svg{width:100%;height:100%;max-width:220px;display:block}
+.cmd-en{font-size:.96rem;font-weight:800;color:#1D4ED8}
+.cmd-zh{font-size:.83rem;font-weight:700;color:var(--text-main);margin-top:2px}
+.cmd-tip{font-size:.74rem;color:var(--text-muted);margin-top:4px;line-height:1.5}
 
 /* vocab flashcards */
 .vocab-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid var(--border-light);border-radius:var(--radius-md);padding:10px 12px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
@@ -215,246 +219,59 @@ footer a{color:var(--text-muted);text-decoration:none}
   </div>
 
   <header class="hero">
-    <h1>IGCSE 寒假预习：<span>中文网课优先</span> + 全英文 PDF/PPT 中文对照</h1>
-    <p>刚从国内初中转看全英文 PDF/PPT 看不懂完全正常——不是数理化不会，而是没把英文标题对上国内学过的知识点。先看<strong>Finder 红标的中文系统课</strong>，再用下方<strong>74 项英文讲义/PPT 中文翻译地图</strong>与<strong>18 个审题动词</strong>直接破译英文题。</p>
+    <h1>IGCSE 寒假衔接：<span>看中文课</span> · 图解记词与审题</h1>
+    <p>先看 Finder 标红的中文视频课，再用下方图解卡片扫清英文障碍。</p>
   </header>
 
-  <div class="stats">
-    <div class="stat-card red"><div class="stat-num" style="color:#DC2626">5 个<small>Finder 红标</small></div><div class="stat-label">只标视频课（含王瑞雪/沈俊崇中文目录）</div></div>
-    <div class="stat-card"><div class="stat-num" style="color:#2563EB">74 项<small>英文讲义对照</small></div><div class="stat-label">数学24 PDF · 物理45 PPT · ESL 6 PPT</div></div>
-    <div class="stat-card"><div class="stat-num" style="color:#059669">18 个<small>审题指令词</small></div><div class="stat-label">看懂题目动词就能直接列公式算</div></div>
-    <div class="stat-card"><div class="stat-num" style="color:#7C3AED" id="statVocab">72<small>词</small></div><div class="stat-label">数理化高频英文术语交互记忆卡</div></div>
-  </div>
-
   <nav class="anchors">
-    <a href="#rescue" style="background:#EFF6FF;color:#1D4ED8;border-color:#93C5FD">💡 英文 PDF/PPT 怎么看</a>
-    <a href="#priority" style="background:#FEF2F2;color:#DC2626;border-color:#FCA5A5">🔴 红标中文课顺序</a>
-    <a href="#translator" style="background:#ECFDF5;color:#047857;border-color:#6EE7B7">📖 英文讲义/PPT 逐章中文翻译</a>
-    <a href="#commands">⚡ 18 个审题指令动词</a>
-    <a href="#inventory">目录全盘点</a>
-    <a href="#vocab">72 核心词汇卡</a>
-    <a href="#daily">每日 50 分钟节奏</a>
+    <a href="#priority" style="background:#FEF2F2;color:#DC2626;border-color:#FCA5A5">🔴 红标中文课</a>
+    <a href="#commands" style="background:#EFF6FF;color:#1D4ED8;border-color:#93C5FD">⚡ 18 个审题动词（图解）</a>
+    <a href="#vocab" style="background:#ECFDF5;color:#047857;border-color:#6EE7B7">🖼 72 词图解 + 闯关</a>
+    <a href="#translator">📖 英文 PDF/PPT 中文翻译</a>
+    <a href="#inventory">📁 文件夹盘点</a>
+    <a href="#daily">⏱ 每日节奏</a>
   </nav>
 
-  <!-- 零、全英文 PDF/PPT 破局 3 步法 -->
-  <section class="block" id="rescue">
-    <div class="sec-head">
-      <div class="sec-icon" style="background:#EFF6FF;color:#1D4ED8">解</div>
-      <div class="sec-title" style="color:#1E40AF">零、全英文 PDF / PPT 完全看不懂？用这 3 步立刻看懂</div>
-      <div class="sec-sub">先中文听懂原理，再看英文图和公式</div>
-    </div>
-
-    <div class="rescue-banner">
-      <h3>核心原则：绝对不要从头逐字翻译全英文原版教材！</h3>
-      <div class="rescue-steps">
-        <div class="r-step">
-          <b>第 1 步：只看 Finder 里“红标中文老师课”</b>
-          不要先点 <code>数学/</code>、<code>物理/</code>、<code>英语第二/</code> 里的英文 PDF 和 PPT。先打开标红的 <code>CAIE IG数学 01（王瑞雪）</code> 和 <code>【2号课程】IGCSE物理培优进阶班（沈俊崇）</code>，这两套从目录到真题解析都是中国讲师系统讲解。
-        </div>
-        <div class="r-step">
-          <b>第 2 步：用下面“逐章中文翻译表”秒认初中老知识</b>
-          数学 0580 和物理 0625 前半部分有 80% 是国内初一至初三学过的内容（如 <code>Pythagoras’ theorem</code> 就是勾股定理，<code>Simultaneous equations</code> 就是二元一次方程组）。先对表知道讲啥，英文 PPT 只看公式和图就能懂。
-        </div>
-        <div class="r-step">
-          <b>第 3 步：Mac 预览 2 秒整段划词翻译</b>
-          打开英文 PDF 时用 Mac 自带「预览 Preview」打开，鼠标拖选整段英文题干 → 右键点击 <strong>「翻译 "…"」</strong>，无需装任何插件就能弹出中文释义；PPT 用 WPS / Keynote 打开同样支持右键翻译。
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 一、红色优先核心课（与重新标红的 Finder 一致） -->
+  <!-- 一、红标中文视频课（3 列紧凑速览） -->
   <section class="block" id="priority">
     <div class="sec-head">
       <div class="sec-icon" style="background:#FEF2F2;color:#DC2626">红</div>
-      <div class="sec-title" style="color:#B91C1C">一、寒假优先看这 5 个红标视频课目录（已剔除纯英文书库）</div>
-      <div class="sec-sub">优先选带中文讲师名字与中文目录的系统课</div>
+      <div class="sec-title" style="color:#B91C1C">一、Finder 红标必看课（先看视频，别硬啃全英文书）</div>
+      <div class="sec-sub">英文 PDF 在 Mac 预览选中 → 右键「翻译」即可</div>
     </div>
 
-    <div class="prio-grid">
-      <div class="prio-card red-card">
-        <div class="prio-head">
-          <div class="prio-title">1. 🔴 数学首选：CAIE IG数学 01（王瑞雪中文目录）＋ IG数学（0580）系统录播课</div>
-          <span class="badge b-red">数学红标 · 中文讲师起步</span>
-        </div>
-        <div class="prio-body">
-          <strong>Finder 红标目录：</strong><code>CAIE IG数学 01/【1号课程】IGCSE数学培优进阶班（CAIE）王瑞雪 031623/</code>（从 <code>00 导学课</code> 到 <code>08.3 概率</code> 全中文标题）＋ <code>IG数学（0580）系统录播课/</code><br>
-          <strong>寒假学法：</strong>先看王瑞雪老师的第 1–4 章（整数/小数分数/科学计数法/代数/一次二次函数/线性不等式/几何与相似），每听懂 1 节再去对下面翻译表看对应的英文讲义题型。
-          <div class="lesson-chips">
-            <span class="l-chip">00 导学课</span>
-            <span class="l-chip">01.1–01.6 整数/分数/比/集合</span>
-            <span class="l-chip">02.1–02.5 代数/指数/方程</span>
-            <span class="l-chip">03.1–03.4 一次与二次函数/不等式</span>
-            <span class="l-chip">04.1–04.3 几何/相似/对称</span>
-          </div>
-        </div>
+    <div class="plan-grid">
+      <div class="plan-box" style="border-top:4px solid #DC2626;background:#FFFBFB">
+        <h4>🔴 数学（优先看中文讲师）</h4>
+        <p>首选 <code>CAIE IG数学 01</code>（王瑞雪，从 <code>00 导学课</code> 看至第 4 章）；对照看 <code>IG数学（0580）系统录播课</code>。</p>
       </div>
-
-      <div class="prio-card red-card">
-        <div class="prio-head">
-          <div class="prio-title">2. 🔴 物理首选：【2号课程】IGCSE物理培优进阶班（讲师：沈俊崇）＋ IGCSE物理（0625）系统录播课</div>
-          <span class="badge b-red">物理红标 · 中文讲师起步</span>
-        </div>
-        <div class="prio-body">
-          <strong>Finder 红标目录：</strong><code>【2号课程】IGCSE物理培优进阶班  讲师：沈俊崇/</code>（从 <code>1.01 第一单元第一节 测量</code> 到热、光、电全中文单元）＋ <code>IGCSE物理（0625）系统录播课/</code><br>
-          <strong>寒假学法：</strong>先攻克第 1 章力学（<code>1.01 测量</code> ~ <code>1.11 功和功率</code>）和第 2 章热学（<code>2.1–2.4</code>），每章都配有「综合题讲解」和「中国区真题讲解」，对初三力学/热学基础极其友好。
-          <div class="lesson-chips">
-            <span class="l-chip">1.01–1.03 测量/速率/加速度</span>
-            <span class="l-chip">1.04–1.06 力/动量/转动效果</span>
-            <span class="l-chip">1.07–1.08 弹簧/压强</span>
-            <span class="l-chip">1.09–1.11 能量/功/功率</span>
-            <span class="l-chip">2.1–2.4 分子动理论/热能传递</span>
-          </div>
-        </div>
+      <div class="plan-box" style="border-top:4px solid #DC2626;background:#FFFBFB">
+        <h4>🔴 物理（优先看中文讲师）</h4>
+        <p>首选 <code>【2号课程】IGCSE物理培优进阶班（沈俊崇）</code>（从 <code>1.01 测量</code> 看至第 2 章热学）；对照看 <code>IGCSE物理（0625）系统录播课</code>。</p>
       </div>
-
-      <div class="prio-card red-card">
-        <div class="prio-head">
-          <div class="prio-title">3. 🔴 英语衔接：IGCSE ESL（0510）系统课</div>
-          <span class="badge b-red">英语红标 · 每天 25 分钟</span>
-        </div>
-        <div class="prio-body">
-          <strong>Finder 红标目录：</strong><code>IGCSE ESL（0510）/</code>（从 <code>01 L1 ESL介绍</code> 起共 26 讲，含 <b>Social life / Fitness / Study &amp; life / Environment</b> 四大模块听说读写）<br>
-          <strong>寒假学法：</strong>从 <code>01 L1 ESL介绍</code> 开始按 <code>L2–L5</code>（Social life）与 <code>L8–L11</code>（Fitness）听写跟学；配套的 <code>英语第二/</code> 文件夹因里面是全英文原版书和 PPT，已取消红标，只当查资料用。
-        </div>
-      </div>
-
-      <div class="prio-card gray-card">
-        <div class="prio-head">
-          <div class="prio-title">4. ⚪ 以下纯英文教材/重复网课目录已取消红标（寒假先不硬啃）</div>
-          <span class="badge b-gray">灰色暂缓 · 避免被全英文劝退</span>
-        </div>
-        <div class="prio-body">
-          • <strong>数学/ · 物理/ · 英语第二/</strong>：里面是剑桥原版英文 PDF 教材、复旦英文 PPT 和历年真题库，<strong>没有中文讲课</strong>，只配合下方“中英对照翻译表”按章节查找公式与例题；<br>
-          • <strong>所有「GCSE 9-1 ...」英文长标题文件夹</strong>：英国本土英文视频课，与上面 CAIE 中文课重复；<br>
-          • <strong>附加数学 0606（含培优班）及化学/生物/经济/人文冷门课</strong>：寒假不分散精力。
-        </div>
+      <div class="plan-box" style="border-top:4px solid #DC2626;background:#FFFBFB">
+        <h4>🔴 英语（每天 25 分钟）</h4>
+        <p>看 <code>IGCSE ESL（0510）</code>（从 <code>01 L1</code> 看至 L17）；<code>数学/</code>、<code>物理/</code>、<code>英语第二/</code> 英文书库已去红标，仅查题用。</p>
       </div>
     </div>
   </section>
 
-  <!-- 二、全英文 PDF / PPT 逐章中文翻译对照地图 -->
-  <section class="block" id="translator">
-    <div class="sec-head">
-      <div class="sec-icon" style="background:#ECFDF5;color:#059669">译</div>
-      <div class="sec-title" style="color:#065F46">二、全英文 PDF / PPT 逐章中文翻译对照表（直接对号入座）</div>
-      <div class="sec-sub">覆盖本地 24 份数学讲义 PDF · 45 份物理复旦 PPT · 6 份 ESL PPT</div>
-    </div>
-
-    <div class="tab-bar">
-      <button type="button" class="tab-btn active" data-tab="math">数学 0580 讲义（24 份 PDF）</button>
-      <button type="button" class="tab-btn" data-tab="phys">物理 0625 复旦课件（45 份 PPT）</button>
-      <button type="button" class="tab-btn" data-tab="esl">英语 ESL PPT 与教辅（6 份 + 教材）</button>
-      <input id="mapSearch" class="tab-search" type="text" placeholder="搜英文文件名或中文知识点…（如 algebra / 压强）">
-    </div>
-
-    <div class="table-wrap">
-      <div class="tbl-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>英文文件名（本地原文件）</th>
-              <th>中文直译（讲的是什么）</th>
-              <th>对应国内初中知识点</th>
-              <th>寒假优先级</th>
-            </tr>
-          </thead>
-          <tbody id="mapBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 三、18个审题指令词 -->
+  <!-- 二、18个审题指令词（图解+发音） -->
   <section class="block" id="commands">
     <div class="sec-head">
       <div class="sec-icon" style="background:#EFF6FF;color:#2563EB">令</div>
-      <div class="sec-title">三、做全英文题必背：18 个审题指令动词（看懂它就懂题目要干嘛）</div>
-      <div class="sec-sub">很多题目不是不会算，是没看懂开头动词要求怎么写</div>
+      <div class="sec-title">二、做英文题必背：18 个审题动词（看图秒懂怎么下笔）</div>
+      <div class="sec-sub">先看标题动词 + 附图，就知道这道题要算、要写还是不能倒推</div>
     </div>
     <div class="cmd-grid" id="cmdGrid"></div>
   </section>
 
-  <!-- 四、完整文件夹对照表 -->
-  <section class="block" id="inventory">
-    <div class="sec-head">
-      <div class="sec-icon" style="background:#F1F5F9;color:#334155">目</div>
-      <div class="sec-title">四、本地 GCSE 文件夹重整后的红标状态总览</div>
-      <div class="sec-sub">与 Mac Finder 最新标红完全同步</div>
-    </div>
-
-    <div class="table-wrap">
-      <div class="tbl-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Finder 状态</th>
-              <th>本地文件夹名称</th>
-              <th>里面是什么</th>
-              <th>寒假怎么用</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="row-red">
-              <td><span class="badge b-red">🔴 已标红</span></td>
-              <td class="fname">CAIE IG数学 01</td>
-              <td>王瑞雪老师中文目录系统课（含中国区真题讲解）</td>
-              <td><strong>数学第一首选</strong>：从 <code>00 导学课</code> 开始看</td>
-            </tr>
-            <tr class="row-red">
-              <td><span class="badge b-red">🔴 已标红</span></td>
-              <td class="fname">IG数学（0580）系统录播课</td>
-              <td>24 讲录播课 + 24 份全英文讲义 PDF</td>
-              <td>配合上方“24 份数学 PDF 中文翻译表”查漏补缺</td>
-            </tr>
-            <tr class="row-red">
-              <td><span class="badge b-red">🔴 已标红</span></td>
-              <td class="fname">【2号课程】IGCSE物理培优进阶班 讲师：沈俊崇</td>
-              <td>沈俊崇老师全中文单元课 + 中国区真题讲解</td>
-              <td><strong>物理第一首选</strong>：从 <code>1.01 测量</code> 开始看</td>
-            </tr>
-            <tr class="row-red">
-              <td><span class="badge b-red">🔴 已标红</span></td>
-              <td class="fname">IGCSE物理（0625）系统录播课</td>
-              <td>55 讲分节录播课（涵盖力热光电原子）</td>
-              <td>与沈俊崇课程对照，按薄弱章节补看</td>
-            </tr>
-            <tr class="row-red">
-              <td><span class="badge b-red">🔴 已标红</span></td>
-              <td class="fname">IGCSE ESL（0510）</td>
-              <td>26 讲 ESL 听说读写系统课</td>
-              <td>每天 25 分钟，从 <code>01 L1 ESL介绍</code> 开始</td>
-            </tr>
-            <tr>
-              <td><span class="badge b-gray">⚪ 已去红标</span></td>
-              <td class="fname">数学 / 物理 / 英语第二</td>
-              <td>全英文原版教材 PDF、复旦英文 PPT、历年英文真题</td>
-              <td><strong>别直接硬啃</strong>！听完中文视频再查题</td>
-            </tr>
-            <tr>
-              <td><span class="badge b-amber">🟡 暂未标红</span></td>
-              <td class="fname">IG化学（0620）/ 【2号】化学·经济培优</td>
-              <td>化学/经济系统课</td>
-              <td>确认春季课表有对应学科后再看前几讲扫盲</td>
-            </tr>
-            <tr>
-              <td><span class="badge b-gray">⚪ 寒假不碰</span></td>
-              <td class="fname">01 附加数学0606 / GCSE 9-1 英文视频 / 生物地理戏剧</td>
-              <td>超纲进阶课、英国本土重复课或暂不选修科目</td>
-              <td>寒假一律忽略，不分散注意力</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 五、数理化英文高频词汇卡 + 图解 + 拆词记忆 + 闯关游戏 -->
+  <!-- 三、数理化英文高频词汇卡 + 图解 + 拆词记忆 + 闯关游戏 -->
   <section class="block" id="vocab">
     <div class="sec-head">
       <div class="sec-icon" style="background:#ECFDF5;color:#059669">词</div>
-      <div class="sec-title">五、72 个带图解核心词：🖼 图案记忆 + 🔊 听发音 + 💡 拆词妙招 + 🎮 4选1闯关</div>
-      <div class="sec-sub">每张卡片配专属手绘示意图，看图秒懂含义</div>
+      <div class="sec-title">三、72 个带图解核心词：🖼 图案 + 🔊 发音 + 💡 记忆法 + 🎮 闯关</div>
+      <div class="sec-sub">先看 10 个词根规律，再按视频章节每次背 6–10 个</div>
     </div>
 
     <div class="roots-grid" id="rootsGrid"></div>
@@ -499,26 +316,132 @@ footer a{color:var(--text-muted);text-decoration:none}
     <div class="vocab-grid" id="vocabGrid"></div>
   </section>
 
-  <!-- 六、寒假每日节奏 -->
+  <!-- 四、全英文 PDF / PPT 逐章中文翻译对照地图 -->
+  <section class="block" id="translator">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:#ECFDF5;color:#059669">译</div>
+      <div class="sec-title" style="color:#065F46">四、全英文 PDF / PPT 逐章中文翻译对照表（直接查题用）</div>
+      <div class="sec-sub">24 份数学讲义 PDF · 45 份物理复旦 PPT · 6 份 ESL PPT</div>
+    </div>
+
+    <div class="tab-bar">
+      <button type="button" class="tab-btn active" data-tab="math">数学 0580 讲义（24 份 PDF）</button>
+      <button type="button" class="tab-btn" data-tab="phys">物理 0625 复旦课件（45 份 PPT）</button>
+      <button type="button" class="tab-btn" data-tab="esl">英语 ESL PPT 与教辅（6 份 + 教材）</button>
+      <input id="mapSearch" class="tab-search" type="text" placeholder="搜英文文件名或中文知识点…（如 algebra / 压强）">
+    </div>
+
+    <div class="table-wrap">
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>英文文件名（本地原文件）</th>
+              <th>中文直译（讲的是什么）</th>
+              <th>对应国内初中知识点</th>
+              <th>寒假优先级</th>
+            </tr>
+          </thead>
+          <tbody id="mapBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 五、寒假每日节奏 -->
   <section class="block" id="daily">
     <div class="sec-head">
       <div class="sec-icon" style="background:#FFFBEB;color:#B45309">练</div>
-      <div class="sec-title">六、寒假每日 50 分钟轻量衔接节奏（先中文课、后英文术语）</div>
-      <div class="sec-sub">把“基础英语＋数理英文切换”拆成每天可完成的小块</div>
+      <div class="sec-title">五、寒假每日 50 分钟轻量衔接节奏</div>
+      <div class="sec-sub">先中文课、后图解词汇</div>
     </div>
 
     <div class="plan-grid">
       <div class="plan-box" style="border-top:3px solid #DC2626">
         <h4>前 25 分钟：🔴 ESL 0510 + 基础句子修错</h4>
-        <p>背 20 个初中核心高频词；每两天看 1 节 <code>IGCSE ESL（0510）</code> 红标视频课，练习写出<strong>无双动词、时态与主谓一致</strong>的完整英文短句，不直接硬啃全英文书。</p>
+        <p>背 20 个初中核心词；每两天看 1 节 <code>IGCSE ESL（0510）</code> 视频课，练习写出无双动词、时态主谓一致的短句。</p>
       </div>
       <div class="plan-box" style="border-top:3px solid #2563EB">
         <h4>中 15 分钟：🔴 王瑞雪数学 / 沈俊崇物理</h4>
-        <p>数学和物理<strong>隔天交替</strong>看 1 节红标中文系统课，看懂后再对照本页“翻译对照表”翻看 2–3 道英文例题，把题目中的英文词对上公式。</p>
+        <p>数学和物理隔天交替看 1 节中文系统课，看完再翻 2–3 道对应章节英文例题即可。</p>
       </div>
       <div class="plan-box" style="border-top:3px solid #059669">
-        <h4>后 10 分钟：🔴 本页指令词 + 72 词汇抽测</h4>
-        <p>打开上方“隐藏中文自测”，每天抽测 15 个数学/物理术语和 3 个审题动词，做到<strong>看到英文就能立刻知道用哪条初中公式</strong>。</p>
+        <h4>后 10 分钟：🔴 本页图解卡 + 4选1闯关</h4>
+        <p>在上方按当天学的章节筛词，玩两轮 <strong>🎮 4选1闯关</strong>，做到看图和词秒出中文。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 六、本地文件夹对照表 -->
+  <section class="block" id="inventory">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:#F1F5F9;color:#334155">目</div>
+      <div class="sec-title">六、本地 GCSE 文件夹状态总览（与 Mac Finder 红标同步）</div>
+      <div class="sec-sub">一目了然决定点开哪个文件夹</div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Finder 状态</th>
+              <th>本地文件夹名称</th>
+              <th>里面是什么</th>
+              <th>寒假怎么用</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-red">
+              <td><span class="badge b-red">🔴 已标红</span></td>
+              <td class="fname">CAIE IG数学 01</td>
+              <td>王瑞雪老师中文目录系统课（含中国区真题讲解）</td>
+              <td><strong>数学首选</strong>：从 <code>00 导学课</code> 开始看</td>
+            </tr>
+            <tr class="row-red">
+              <td><span class="badge b-red">🔴 已标红</span></td>
+              <td class="fname">IG数学（0580）系统录播课</td>
+              <td>24 讲录播课 + 24 份全英文讲义 PDF</td>
+              <td>配合上方翻译表查漏补缺</td>
+            </tr>
+            <tr class="row-red">
+              <td><span class="badge b-red">🔴 已标红</span></td>
+              <td class="fname">【2号课程】IGCSE物理培优进阶班 讲师：沈俊崇</td>
+              <td>沈俊崇老师全中文单元课 + 中国区真题讲解</td>
+              <td><strong>物理首选</strong>：从 <code>1.01 测量</code> 开始看</td>
+            </tr>
+            <tr class="row-red">
+              <td><span class="badge b-red">🔴 已标红</span></td>
+              <td class="fname">IGCSE物理（0625）系统录播课</td>
+              <td>55 讲分节录播课（力热光电原子）</td>
+              <td>与沈俊崇课程对照，按薄弱章节补看</td>
+            </tr>
+            <tr class="row-red">
+              <td><span class="badge b-red">🔴 已标红</span></td>
+              <td class="fname">IGCSE ESL（0510）</td>
+              <td>26 讲 ESL 听说读写系统课</td>
+              <td>每天 25 分钟，从 <code>01 L1</code> 开始</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-gray">⚪ 已去红标</span></td>
+              <td class="fname">数学 / 物理 / 英语第二</td>
+              <td>全英文原版教材 PDF、复旦英文 PPT、历年真题</td>
+              <td><strong>别直接硬啃</strong>！听完中文视频再查题</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-amber">🟡 暂未标红</span></td>
+              <td class="fname">IG化学（0620）/ 【2号】化学·经济培优</td>
+              <td>化学/经济系统课</td>
+              <td>确定选修后再看前几讲扫盲</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-gray">⚪ 寒假不碰</span></td>
+              <td class="fname">01 附加数学0606 / GCSE 9-1 / 生物地理戏剧</td>
+              <td>超纲进阶课、英国本土重复课或暂不选修科目</td>
+              <td>寒假不分散精力</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -617,24 +540,96 @@ footer a{color:var(--text-muted);text-decoration:none}
   };
 
   var COMMANDS = [
-    {en:'Calculate / Find', zh:'计算 / 求出', tip:'必须写出公式或算式步骤，最后带上正确单位。'},
-    {en:'State / Give / Name', zh:'直接写出', tip:'通常 1 分，不用写长篇解释，直接给名称、数值或短语。'},
-    {en:'Define', zh:'给出定义', tip:'用文字或公式精准定义物理量（如“单位时间通过的电荷量”）。'},
-    {en:'Describe', zh:'描述现象或趋势', tip:'只说“看到了什么变化 / 随着 X 增大 Y 如何变”，不要解释原因。'},
-    {en:'Explain', zh:'解释原因', tip:'必须用 because / so / therefore 讲清背后的原理，1 个分值对应 1 个得分点。'},
-    {en:'Show that ...', zh:'证明结果为某已知数', tip:'题目已给出答案，必须完整代值算出来，不能把答案代回去倒推。'},
-    {en:'Deduce / Hence', zh:'由此推导出', tip:'暗示你一定要用到上一问算出的结论，不可另起炉灶。'},
-    {en:'Suggest', zh:'合理推断 / 提出建议', tip:'结合学过的原理推测未知情境，通常答案不唯一，合情合理即得分。'},
-    {en:'Compare', zh:'对比异同', tip:'必须同时提到 A 和 B（用 higher than / while），只写一边不给分。'},
-    {en:'Sketch', zh:'画草图', tip:'无需描点，但形状趋势、起点、顶点、交点特征必须画对。'},
-    {en:'Plot', zh:'精准描点画图', tip:'必须读数据点在坐标纸上打 × 描点，并按要求连平滑曲线或直线。'},
-    {en:'Estimate', zh:'估算', tip:'先将数字保留 1 位有效数字再粗算，考查心算近似能力。'},
-    {en:'Expand / Simplify', zh:'展开 / 化简', tip:'代数去括号并合并同类项。'},
-    {en:'Factorise (completely)', zh:'（彻底）因式分解', tip:'先提公因式，再看平方差或十字相乘。'},
-    {en:'Make x the subject', zh:'公式变形（用其他字母表示 x）', tip:'移项、合并或开方，使等号左边只剩单独的 x。'},
-    {en:'Solve', zh:'解方程 / 不等式', tip:'求出未知数的值或取值范围（不等式乘除负数记得变号）。'},
-    {en:'Correct to 3 s.f.', zh:'保留 3 位有效数字', tip:'IGCSE 数学/物理默认精度，过程多留 1–2 位，最终四舍五入至 3 个有效数字。'},
-    {en:'Write down', zh:'直接写下（无需计算）', tip:'送分提示！说明这问一眼就能从图或上一问读出来，不需要复杂算式。'}
+    {
+      en:'Calculate / Find', zh:'计算 / 求出', tag:'✍ 算式＋单位',
+      tip:'必须写出公式或算式步骤，最后带上正确单位。',
+      svg:'<svg viewBox="0 0 210 64"><rect x="18" y="10" width="38" height="44" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/><rect x="23" y="15" width="28" height="10" rx="2" fill="#DBEAFE"/><text x="27" y="23" font-size="8" font-weight="800" fill="#1D4ED8">12.5</text><circle cx="28" cy="33" r="2.5" fill="#64748B"/><circle cx="37" cy="33" r="2.5" fill="#64748B"/><circle cx="46" cy="33" r="2.5" fill="#64748B"/><circle cx="28" cy="43" r="2.5" fill="#64748B"/><circle cx="37" cy="43" r="2.5" fill="#64748B"/><rect x="43" y="40" width="6" height="6" rx="1" fill="#DC2626"/><text x="68" y="25" font-size="11" font-weight="800" fill="#334155">F = m × a</text><text x="68" y="44" font-size="12" font-weight="800" fill="#059669">= 2 × 3 = 6 N ✔</text></svg>'
+    },
+    {
+      en:'State / Give / Name', zh:'直接写出', tag:'⚡ 1分快答',
+      tip:'通常 1 分，不用写长篇解释，直接给名称、数值或短语。',
+      svg:'<svg viewBox="0 0 210 64"><rect x="16" y="14" width="34" height="22" rx="11" fill="#FEF3C7" stroke="#F59E0B"/><text x="24" y="29" font-size="11" font-weight="800" fill="#B45309">[1分]</text><path d="M56 25 L80 25" stroke="#2563EB" stroke-width="2"/><polygon points="84,25 77,21 77,29" fill="#2563EB"/><rect x="88" y="12" width="104" height="26" rx="6" fill="#ECFDF5" stroke="#10B981"/><text x="98" y="29" font-size="11" font-weight="800" fill="#047857">答：Friction ✔</text><text x="88" y="52" font-size="9" font-weight="700" fill="#64748B">❌ 不用写“因为…”一大段</text></svg>'
+    },
+    {
+      en:'Define', zh:'给出定义', tag:'📏 标准公式/概念',
+      tip:'用文字或公式精准定义物理量（如“单位时间通过的电荷量”）。',
+      svg:'<svg viewBox="0 0 210 64"><rect x="18" y="12" width="174" height="40" rx="7" fill="#EFF6FF" stroke="#93C5FD"/><text x="28" y="29" font-size="10" font-weight="800" fill="#1D4ED8">速度 = 单位时间内的位移</text><text x="28" y="45" font-size="10" font-weight="700" fill="#475569">或写标准式：v = s / t</text></svg>'
+    },
+    {
+      en:'Describe', zh:'描述现象或趋势', tag:'👀 只说变化不解释',
+      tip:'只说“看到了什么变化 / 随着 X 增大 Y 如何变”，不要解释原因。',
+      svg:'<svg viewBox="0 0 210 64"><line x1="22" y1="50" x2="96" y2="50" stroke="#64748B" stroke-width="1.5"/><line x1="22" y1="12" x2="22" y2="50" stroke="#64748B" stroke-width="1.5"/><path d="M24 46 Q56 42 88 16" fill="none" stroke="#2563EB" stroke-width="2.5"/><polygon points="91,13 83,16 88,22" fill="#2563EB"/><text x="106" y="27" font-size="11" font-weight="800" fill="#1D4ED8">X 增大 → Y 加快</text><text x="106" y="45" font-size="9" font-weight="700" fill="#DC2626">只描述！不写because</text></svg>'
+    },
+    {
+      en:'Explain', zh:'解释原因', tag:'🔗 必写 because',
+      tip:'必须用 because / so / therefore 讲清背后的原理，1 个分值对应 1 个得分点。',
+      svg:'<svg viewBox="0 0 210 64"><rect x="16" y="16" width="54" height="30" rx="6" fill="#F1F5F9" stroke="#94A3B8"/><text x="27" y="35" font-size="11" font-weight="800" fill="#334155">现象</text><path d="M74 31 L98 31" stroke="#DC2626" stroke-width="2.5"/><polygon points="102,31 94,27 94,35" fill="#DC2626"/><rect x="106" y="14" width="88" height="34" rx="6" fill="#FEF2F2" stroke="#EF4444"/><text x="114" y="29" font-size="10" font-weight="800" fill="#DC2626">because ...</text><text x="114" y="42" font-size="9" font-weight="700" fill="#991B1B">写出背后原理得分</text></svg>'
+    },
+    {
+      en:'Show that ...', zh:'证明结果为某已知数', tag:'⚠️ 禁止倒推',
+      tip:'题目已给出答案，必须完整代值算出来，不能把答案代回去倒推。',
+      svg:'<svg viewBox="0 0 210 64"><rect x="16" y="16" width="46" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB"/><text x="23" y="34" font-size="10" font-weight="800" fill="#1D4ED8">代公式</text><path d="M66 30 L84 30" stroke="#2563EB" stroke-width="2"/><polygon points="88,30 81,26 81,34" fill="#2563EB"/><rect x="92" y="16" width="44" height="28" rx="5" fill="#FEF3C7" stroke="#F59E0B"/><text x="99" y="34" font-size="10" font-weight="800" fill="#B45309">2×4.9</text><path d="M140 30 L154 30" stroke="#059669" stroke-width="2"/><text x="158" y="34" font-size="11" font-weight="800" fill="#059669">=9.8 ✔</text><text x="58" y="57" font-size="9" font-weight="700" fill="#DC2626">不能直接写 =9.8</text></svg>'
+    },
+    {
+      en:'Deduce / Hence', zh:'由此推导出', tag:'🏃 接力上一问',
+      tip:'暗示你一定要用到上一问算出的结论，不可另起炉灶。',
+      svg:'<svg viewBox="0 0 210 64"><rect x="16" y="16" width="64" height="30" rx="6" fill="#DBEAFE" stroke="#2563EB"/><text x="24" y="35" font-size="10" font-weight="800" fill="#1D4ED8">(a) 问结果</text><path d="M86 31 Q106 16 122 31" fill="none" stroke="#DC2626" stroke-width="2.5"/><polygon points="126,33 118,32 122,25" fill="#DC2626"/><rect x="130" y="16" width="64" height="30" rx="6" fill="#ECFDF5" stroke="#059669"/><text x="137" y="35" font-size="10" font-weight="800" fill="#047857">(b) 接着算</text><text x="86" y="54" font-size="9" font-weight="700" fill="#DC2626">接力棒传递</text></svg>'
+    },
+    {
+      en:'Suggest', zh:'合理推断 / 提出建议', tag:'💡 合理即可',
+      tip:'结合学过的原理推测未知情境，通常答案不唯一，合情合理即得分。',
+      svg:'<svg viewBox="0 0 210 64"><circle cx="48" cy="28" r="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/><text x="41" y="33" font-size="15">💡</text><line x1="66" y1="24" x2="96" y2="18" stroke="#64748B" stroke-width="1.8"/><line x1="66" y1="32" x2="96" y2="42" stroke="#64748B" stroke-width="1.8"/><rect x="98" y="9" width="92" height="18" rx="4" fill="#ECFDF5" stroke="#10B981"/><text x="106" y="21" font-size="9" font-weight="800" fill="#047857">思路1：减少误差 ✔</text><rect x="98" y="34" width="92" height="18" rx="4" fill="#EFF6FF" stroke="#3B82F6"/><text x="106" y="46" font-size="9" font-weight="800" fill="#1D4ED8">思路2：温度太高 ✔</text></svg>'
+    },
+    {
+      en:'Compare', zh:'对比异同', tag:'⚖️ 两边都要写',
+      tip:'必须同时提到 A 和 B（用 higher than / while），只写一边不给分。',
+      svg:'<svg viewBox="0 0 210 64"><rect x="20" y="16" width="52" height="28" rx="6" fill="#DBEAFE" stroke="#2563EB"/><text x="34" y="34" font-size="12" font-weight="800" fill="#1D4ED8">A 大</text><text x="80" y="35" font-size="11" font-weight="800" fill="#DC2626">whereas</text><rect x="136" y="16" width="52" height="28" rx="6" fill="#FEE2E2" stroke="#DC2626"/><text x="150" y="34" font-size="12" font-weight="800" fill="#DC2626">B 小</text><text x="58" y="58" font-size="9" font-weight="700" fill="#475569">只写一边 = 0 分</text></svg>'
+    },
+    {
+      en:'Sketch', zh:'画草图', tag:'✏️ 看形状不描点',
+      tip:'无需描点，但形状趋势、起点、顶点、交点特征必须画对。',
+      svg:'<svg viewBox="0 0 210 64"><line x1="36" y1="50" x2="176" y2="50" stroke="#64748B" stroke-width="1.5"/><line x1="106" y1="10" x2="106" y2="56" stroke="#64748B" stroke-width="1.5"/><path d="M56 14 Q106 66 156 14" fill="none" stroke="#2563EB" stroke-width="2.5"/><circle cx="106" cy="40" r="3.5" fill="#DC2626"/><text x="112" y="38" font-size="9" font-weight="800" fill="#DC2626">标顶点/交点</text><text x="128" y="20" font-size="9" font-weight="700" fill="#059669">徒手画趋势</text></svg>'
+    },
+    {
+      en:'Plot', zh:'精准描点画图', tag:'❌ 打叉再连线',
+      tip:'必须读数据点在坐标纸上打 × 描点，并按要求连平滑曲线或直线。',
+      svg:'<svg viewBox="0 0 210 64"><line x1="28" y1="50" x2="184" y2="50" stroke="#64748B" stroke-width="1.5"/><line x1="28" y1="10" x2="28" y2="50" stroke="#64748B" stroke-width="1.5"/><line x1="28" y1="48" x2="168" y2="14" stroke="#2563EB" stroke-width="2"/><text x="54" y="44" font-size="11" font-weight="800" fill="#DC2626">×</text><text x="90" y="35" font-size="11" font-weight="800" fill="#DC2626">×</text><text x="126" y="26" font-size="11" font-weight="800" fill="#DC2626">×</text><text x="158" y="18" font-size="11" font-weight="800" fill="#DC2626">×</text><text x="120" y="45" font-size="9" font-weight="700" fill="#DC2626">先打×后连线</text></svg>'
+    },
+    {
+      en:'Estimate', zh:'估算', tag:'≈ 先凑整再心算',
+      tip:'先将数字保留 1 位有效数字再粗算，考查心算近似能力。',
+      svg:'<svg viewBox="0 0 210 64"><text x="18" y="34" font-size="13" font-weight="800" fill="#64748B">3.94 × 2.1</text><text x="88" y="35" font-size="16" font-weight="800" fill="#DC2626">≈</text><rect x="108" y="15" width="84" height="30" rx="6" fill="#ECFDF5" stroke="#10B981"/><text x="116" y="34" font-size="13" font-weight="800" fill="#047857">4 × 2 = 8</text><text x="48" y="57" font-size="9" font-weight="700" fill="#B45309">先四舍五入到 1 位有效数字</text></svg>'
+    },
+    {
+      en:'Expand / Simplify', zh:'展开 / 化简', tag:'📦 拆括号合同类',
+      tip:'代数去括号并合并同类项。',
+      svg:'<svg viewBox="0 0 210 64"><rect x="16" y="16" width="76" height="28" rx="6" fill="#EFF6FF" stroke="#2563EB"/><text x="23" y="34" font-size="12" font-weight="800" fill="#1D4ED8">2(x+3)+x</text><path d="M96 30 L114 30" stroke="#DC2626" stroke-width="2"/><polygon points="118,30 111,26 111,34" fill="#DC2626"/><rect x="122" y="16" width="72" height="28" rx="6" fill="#ECFDF5" stroke="#059669"/><text x="132" y="34" font-size="13" font-weight="800" fill="#047857">3x + 6</text></svg>'
+    },
+    {
+      en:'Factorise (completely)', zh:'（彻底）因式分解', tag:'🎁 打包回括号',
+      tip:'先提公因式，再看平方差或十字相乘。',
+      svg:'<svg viewBox="0 0 210 64"><rect x="18" y="16" width="60" height="28" rx="6" fill="#FEF2F2" stroke="#EF4444"/><text x="28" y="34" font-size="12" font-weight="800" fill="#DC2626">x² − 9</text><path d="M84 30 L102 30" stroke="#2563EB" stroke-width="2"/><polygon points="106,30 99,26 99,34" fill="#2563EB"/><rect x="110" y="16" width="84" height="28" rx="6" fill="#EFF6FF" stroke="#2563EB"/><text x="117" y="34" font-size="12" font-weight="800" fill="#1D4ED8">(x+3)(x−3)</text></svg>'
+    },
+    {
+      en:'Make x the subject', zh:'公式变形（用其他字母表示 x）', tag:'👑 x站C位',
+      tip:'移项、合并或开方，使等号左边只剩单独的 x。',
+      svg:'<svg viewBox="0 0 210 64"><text x="18" y="36" font-size="13" font-weight="700" fill="#64748B">y = 2x+1</text><path d="M82 32 L100 32" stroke="#2563EB" stroke-width="2"/><polygon points="104,32 97,28 97,36" fill="#2563EB"/><rect x="108" y="15" width="22" height="28" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/><text x="114" y="34" font-size="15" font-weight="800" fill="#DC2626">x</text><text x="134" y="35" font-size="13" font-weight="800" fill="#1D4ED8">= (y−1)/2</text><text x="104" y="56" font-size="9" font-weight="800" fill="#B45309">x 单独留左边</text></svg>'
+    },
+    {
+      en:'Solve', zh:'解方程 / 不等式', tag:'🎯 算出 x 值',
+      tip:'求出未知数的值或取值范围（不等式乘除负数记得变号）。',
+      svg:'<svg viewBox="0 0 210 64"><rect x="18" y="16" width="76" height="28" rx="6" fill="#F1F5F9" stroke="#94A3B8"/><text x="26" y="35" font-size="12" font-weight="800" fill="#334155">2x + 1 = 7</text><path d="M98 30 L118 30" stroke="#059669" stroke-width="2"/><polygon points="122,30 115,26 115,34" fill="#059669"/><rect x="126" y="16" width="66" height="28" rx="6" fill="#ECFDF5" stroke="#10B981"/><text x="136" y="35" font-size="13" font-weight="800" fill="#047857">x = 3 ✔</text></svg>'
+    },
+    {
+      en:'Correct to 3 s.f.', zh:'保留 3 位有效数字', tag:'🎯 留3位重要数',
+      tip:'IGCSE 数学/物理默认精度，过程多留 1–2 位，最终四舍五入至 3 个有效数字。',
+      svg:'<svg viewBox="0 0 210 64"><text x="20" y="36" font-size="16" font-weight="800" fill="#94A3B8">12.368</text><path d="M80 32 L100 32" stroke="#2563EB" stroke-width="2"/><polygon points="104,32 97,28 97,36" fill="#2563EB"/><rect x="110" y="14" width="64" height="32" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/><text x="118" y="36" font-size="17" font-weight="800" fill="#DC2626">12.4</text><text x="120" y="57" font-size="9" font-weight="800" fill="#B45309">只留 3 位</text></svg>'
+    },
+    {
+      en:'Write down', zh:'直接写下（无需计算）', tag:'🎁 白给送分题',
+      tip:'送分提示！说明这问一眼就能从图或上一问读出来，不需要复杂算式。',
+      svg:'<svg viewBox="0 0 210 64"><circle cx="48" cy="30" r="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><line x1="60" y1="42" x2="72" y2="54" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/><text x="41" y="35" font-size="14" font-weight="800" fill="#1D4ED8">5</text><path d="M84 31 L106 31" stroke="#059669" stroke-width="2"/><polygon points="110,31 103,27 103,35" fill="#059669"/><rect x="114" y="16" width="80" height="30" rx="6" fill="#ECFDF5" stroke="#10B981"/><text x="121" y="35" font-size="11" font-weight="800" fill="#047857">一眼读出: 5</text></svg>'
+    }
   ];
 
   var ROOTS = [
@@ -821,6 +816,9 @@ footer a{color:var(--text-muted);text-decoration:none}
   });
 
   var SPEAK_OVERRIDES = {
+    'Show that ...': ['show that'],
+    'Factorise (completely)': ['factorise completely'],
+    'Correct to 3 s.f.': ['correct to three significant figures'],
     'significant figures (s.f.)': ['significant figures'],
     'decimal places (d.p.)': ['decimal places'],
     'percentage increase / compound interest': ['percentage increase', 'compound interest'],
@@ -989,9 +987,15 @@ footer a{color:var(--text-muted);text-decoration:none}
     var div = document.createElement('div');
     div.className = 'cmd-card';
     div.innerHTML =
+      '<div class="cmd-top"><span class="cmd-tag">' + c.tag + '</span><button type="button" class="speak-btn">🔊 读音</button></div>' +
+      '<div class="cmd-pic">' + c.svg + '</div>' +
       '<div class="cmd-en">' + c.en + '</div>' +
       '<div class="cmd-zh">' + c.zh + '</div>' +
       '<div class="cmd-tip">' + c.tip + '</div>';
+    div.querySelector('.speak-btn').addEventListener('click', function(ev){
+      ev.stopPropagation();
+      speakWord(c.en, ev.currentTarget);
+    });
     cmdGrid.appendChild(div);
   });
 
