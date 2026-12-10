@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>上海中考真题库 · 本地归档 V2 | 162 份真题</title>
+<title>上海中考真题库 V2 | 162 份全真真题在线直阅</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
@@ -86,29 +86,46 @@
       <div class="brand-logo">中</div>
       <div>
         <div class="brand-title">上海中考真题库</div>
-        <div class="brand-subtitle">本地归档 · 162 份</div>
+        <div class="brand-subtitle">全科归档 · 162 份 PDF</div>
       </div>
     </a>
-    <a class="back-btn" href="../index.html">← 返回主页</a>
+    <div style="display:flex;gap:0.5rem;align-items:center;">
+      <a class="back-btn" href="shanghai-zhongkao-papers-V1.html" style="background:var(--accent-gold-bg);color:#92400E;">网盘渠道索引 V1</a>
+      <a class="back-btn" href="../index.html">← 返回主页</a>
+    </div>
   </div>
 </header>
 
 <div class="wrap">
   <div class="hero">
-    <h1>上海中考真题库 · 本地归档</h1>
-    <p>从夸克网盘 21 个分享中逐份提取的上海中考真题，已落盘归档。文件按科目分组，点击文件名即可打开。</p>
+    <h1>上海中考真题库 · 162 份全真归档</h1>
+    <p>已汇总并上线 10 个科目共 162 份上海中考真题 PDF（覆盖 2008–2026），支持按科目/年份筛选、关键词检索及直接点击在线阅读或下载。</p>
     <div class="hero-meta">
       <span class="chip">共 162 份文件</span>
       <span class="chip">合计 396 MB</span>
       <span class="chip">10 个科目</span>
-      <span class="chip">覆盖 2009–2026</span>
+      <span class="chip">覆盖 2008–2026</span>
     </div>
   </div>
 
   <div class="note">
-    <b>本地归档路径：</b><code>资料索引/上海中考真题-夸克下载/</code>（未上线，仅本机留存）。
-    文件由夸克网盘分享的预览通道直接提取原始 PDF，未经二次转码；标注「来源分享」可回溯到原始分享。
-    压缩包（.zip/.rar/.7z）与图片集不支持在线预览，未纳入本次归档。
+    <b>资料说明：</b>所有 162 份 PDF 已同步部署至线上目录 <code>资料索引/上海中考真题-夸克下载/</code>，点击文件名即可直接在线浏览或下载；
+    如需原始网盘分享汇总或小红书渠道，请查看 <a href="shanghai-zhongkao-papers-V1.html" style="color:#92400E;font-weight:700;">上海中考真题资源索引 V1</a>。
+  </div>
+
+  <div style="background:#fff;border:1px solid var(--border-color);border-radius:12px;padding:0.85rem 1rem;margin-bottom:1.25rem;display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+    <input type="text" id="paperSearch" placeholder="🔍 搜索年份、科目或关键词（如：2026 / 解析 / 杨浦 / 压轴）..." oninput="filterPapers()" style="flex:1;min-width:220px;padding:0.5rem 0.75rem;border:1px solid var(--border-color);border-radius:8px;font-size:0.86rem;outline:none;">
+    <select id="yearFilter" onchange="filterPapers()" style="padding:0.5rem 0.75rem;border:1px solid var(--border-color);border-radius:8px;font-size:0.86rem;background:#fff;">
+      <option value="all">全部年份</option>
+      <option value="2026">2026 年</option>
+      <option value="2025">2025 年</option>
+      <option value="2024">2024 年</option>
+      <option value="2023">2023 年</option>
+      <option value="2022">2022 年</option>
+      <option value="2021">2021 年</option>
+      <option value="older">2020 年及以前</option>
+    </select>
+    <span id="matchCount" style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">显示 162 / 162 份</span>
   </div>
 
   <div class="snav-wrap"><a class="snav" href="#s-语文">语文 <span class="snav-n">70</span></a><a class="snav" href="#s-数学">数学 <span class="snav-n">32</span></a><a class="snav" href="#s-英语">英语 <span class="snav-n">13</span></a><a class="snav" href="#s-物理">物理 <span class="snav-n">17</span></a><a class="snav" href="#s-化学">化学 <span class="snav-n">9</span></a><a class="snav" href="#s-道德与法治">道德与法治 <span class="snav-n">2</span></a><a class="snav" href="#s-综合测试 / 跨学科">综合测试 / 跨学科 <span class="snav-n">1</span></a><a class="snav" href="#s-地理">地理 <span class="snav-n">11</span></a><a class="snav" href="#s-生物">生物 <span class="snav-n">3</span></a><a class="snav" href="#s-历史">历史 <span class="snav-n">4</span></a></div>
@@ -225,5 +242,34 @@
     </div>
   </section>
 </div>
+<script>
+function filterPapers() {
+  const q = (document.getElementById('paperSearch').value || '').trim().toLowerCase();
+  const yr = document.getElementById('yearFilter').value;
+  let totalVisible = 0;
+  document.querySelectorAll('.section-block').forEach(sec => {
+    let secVisible = 0;
+    sec.querySelectorAll('tbody tr').forEach(tr => {
+      const yText = (tr.querySelector('.c-y')?.innerText || '').trim();
+      const rowText = tr.innerText.toLowerCase();
+      let matchYear = true;
+      if (yr === 'older') {
+        const yNum = parseInt(yText, 10);
+        matchYear = !isNaN(yNum) && yNum <= 2020;
+      } else if (yr !== 'all') {
+        matchYear = yText === yr;
+      }
+      const matchQ = !q || rowText.includes(q);
+      const ok = matchYear && matchQ;
+      tr.style.display = ok ? '' : 'none';
+      if (ok) { secVisible++; totalVisible++; }
+    });
+    sec.style.display = secVisible > 0 ? '' : 'none';
+    const cnt = sec.querySelector('.cnt');
+    if (cnt) cnt.innerText = secVisible + ' 份';
+  });
+  document.getElementById('matchCount').innerText = '显示 ' + totalVisible + ' / 162 份';
+}
+</script>
 </body>
 </html>

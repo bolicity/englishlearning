@@ -3,41 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>初中全学科与升学规划中心 | 极简科目全景看板 V17</title>
+  <title>初中全学科与升学规划中心 | 极简科目全景看板 V18</title>
   <link rel="stylesheet" href="index-V3.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <meta name="description" content="个人初中全学科学习中心与升学规划指南，一页极简全景仪表盘。">
   <style>
     :root {
       --primary: #2563EB;
       --primary-light: #EFF6FF;
       --primary-dark: #1D4ED8;
-      
       --bg: #F8FAFC;
       --bg-card: #FFFFFF;
       --text-main: #0F172A;
       --text-muted: #475569;
       --text-light: #94A3B8;
-      
       --border-light: #E2E8F0;
       --border-hover: #CBD5E1;
-      
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 3px 8px -2px rgba(15, 23, 42, 0.06);
-      --shadow-hover: 0 6px 14px -3px rgba(15, 23, 42, 0.08);
-      
-      --radius-lg: 8px;
-      --radius-md: 6px;
-      --radius-sm: 4px;
+      --shadow-hover: 0 6px 16px -4px rgba(15, 23, 42, 0.09);
+      --radius-lg: 10px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
       --transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       color: var(--text-main);
       min-height: 100vh;
@@ -50,46 +45,37 @@
 
     .bg-decoration {
       position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
+      inset: 0;
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
     }
-
-    .bg-blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.22;
-    }
-
-    .bg-blob:nth-child(1) { width: 350px; height: 350px; background: #E0F2FE; top: -100px; right: -50px; }
-    .bg-blob:nth-child(2) { width: 300px; height: 300px; background: #F3E8FF; bottom: 0px; left: -80px; }
+    .bg-blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.22; }
+    .bg-blob:nth-child(1) { width: 360px; height: 360px; background: #E0F2FE; top: -110px; right: -60px; }
+    .bg-blob:nth-child(2) { width: 320px; height: 320px; background: #F3E8FF; bottom: -40px; left: -80px; }
 
     .container {
-      max-width: 1720px;
-      width: 98%;
+      max-width: 1640px;
+      width: 96%;
       margin: 0 auto;
-      padding: 14px 16px 24px 16px;
+      padding: 16px 12px 28px;
       z-index: 1;
     }
 
-    /* 极致紧凑 Header */
+    /* 紧凑 Header */
     header {
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
-
     .header-row {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
-
     h1 {
-      font-size: 1.38rem;
+      font-size: 1.42rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       background: linear-gradient(135deg, #0F172A 0%, #2563EB 100%);
@@ -97,9 +83,8 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
-
     .header-badge {
-      padding: 1px 8px;
+      padding: 2px 9px;
       background: #EFF6FF;
       border: 1px solid #BFDBFE;
       border-radius: 100px;
@@ -107,73 +92,47 @@
       font-size: 0.68rem;
       font-weight: 700;
     }
-
     p.subtitle {
       font-size: 0.78rem;
       color: var(--text-muted);
       font-weight: 500;
     }
 
-    /* 板块区域 */
-    .section-block {
-      margin-bottom: 12px;
-    }
-
+    /* 板块标题行 */
+    .section-block { margin-bottom: 16px; }
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
-      padding-bottom: 3px;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
       border-bottom: 1px solid var(--border-light);
     }
-
-    .section-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .section-title-wrap { display: flex; align-items: center; gap: 7px; }
     .section-icon-badge {
-      width: 22px;
-      height: 22px;
-      border-radius: var(--radius-sm);
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 22px; height: 22px; border-radius: var(--radius-sm);
+      background: var(--primary-light); color: var(--primary-dark);
+      display: flex; align-items: center; justify-content: center;
     }
+    .section-icon-badge svg { width: 13px; height: 13px; }
+    .section-title { font-size: 0.96rem; font-weight: 800; color: var(--text-main); }
+    .section-desc { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
 
-    .section-icon-badge svg {
-      width: 13px;
-      height: 13px;
-    }
-
-    .section-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .section-desc {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    /* 紧凑 5 列响应式网格 */
+    /* 网格系统：核心学科 5 列、升学规划 4 列、日程/财富均齐 */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 8px;
+      gap: 10px;
       width: 100%;
     }
+    .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-    /* 仅聚焦科目信息的超紧凑卡片 (Mini Card) */
+    /* 统一卡片样式 */
     .card {
       background: var(--bg-card);
-      border-radius: var(--radius-md);
-      padding: 8px 12px;
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
       text-decoration: none;
       color: inherit;
       transition: var(--transition);
@@ -185,127 +144,124 @@
       gap: 8px;
       box-shadow: var(--shadow-sm);
       border: 1px solid var(--border-light);
-      min-height: 48px;
+      min-height: 52px;
     }
-
     .card:hover {
       transform: translateY(-1.5px);
       border-color: #94A3B8;
       box-shadow: var(--shadow-hover);
     }
 
-    .card-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-      flex: 1;
-    }
-
+    .card-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
     .card-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: var(--radius-sm);
-      background: #F1F5F9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #334155;
-      flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: var(--radius-sm);
+      background: #F1F5F9; display: flex; align-items: center; justify-content: center;
+      color: #334155; flex-shrink: 0;
     }
-
-    .card-icon svg {
-      width: 15px;
-      height: 15px;
-    }
-
-    .card-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      gap: 1px;
-    }
-
+    .card-icon svg { width: 15px; height: 15px; }
+    .card-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
     .card-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.2;
+      font-size: 0.92rem; font-weight: 700; color: var(--text-main);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;
     }
-
     .card-subtag {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-weight: 500;
+      font-size: 0.69rem; color: var(--text-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500;
     }
-
     .card-arrow {
-      color: var(--text-light);
-      font-size: 0.85rem;
-      font-weight: 700;
-      transition: transform 0.2s ease, color 0.2s ease;
-      flex-shrink: 0;
+      color: var(--text-light); font-size: 0.85rem; font-weight: 700;
+      transition: transform 0.18s ease, color 0.18s ease; flex-shrink: 0;
     }
+    .card:hover .card-arrow { transform: translateX(3px); color: var(--primary); }
 
-    .card:hover .card-arrow {
-      transform: translateX(3px);
-      color: var(--primary);
+    /* 带底部快捷入口的统一双层卡片 */
+    .card-multi {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
     }
-    .card-multi:hover .card-arrow { color: #DC2626; }
-
-    .card-featured {
-      background: #FFFFFF;
-      border-width: 1.2px;
+    .card-multi .card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-
-    /* 语文格：主链接 + 快捷入口（主区仍是 <a>，子入口用 <button> 由 JS 跳转，避免嵌套 <a>） */
-    .card-multi { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 10px; }
-    .card-multi .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .card-multi a.card-main { text-decoration: none; color: inherit; display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
-    .card-quick { display: flex; gap: 5px; flex-wrap: wrap; }
+    .card-multi a.card-main {
+      text-decoration: none; color: inherit;
+      display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1;
+    }
+    .card-quick {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed #F1F5F9;
+    }
     .card-quick a {
-      font-size: 0.66rem; font-weight: 700; text-decoration: none;
-      padding: 2.5px 7px; border-radius: 20px; white-space: nowrap;
-      background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; transition: all 0.15s ease;
+      font-size: 0.66rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 2.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: #F8FAFC;
+      color: #475569;
+      border: 1px solid #E2E8F0;
+      transition: all 0.15s ease;
     }
-    .card-quick a:hover { background: #DC2626; color: #fff; border-color: #DC2626; }
-    .card-quick a:nth-child(2) { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
-    .card-quick a:nth-child(2):hover { background: #1D4ED8; color: #fff; border-color: #1D4ED8; }
-
-    @media (max-width: 1200px) {
-      .grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px; }
+    .card-quick a:hover {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
     }
+    .card-quick a.q-hot {
+      background: #FEF2F2;
+      color: #DC2626;
+      border-color: #FECACA;
+      font-weight: 700;
+    }
+    .card-quick a.q-hot:hover { background: #DC2626; color: #FFFFFF; border-color: #DC2626; }
+    .card-quick a.q-blue {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border-color: #BFDBFE;
+      font-weight: 700;
+    }
+    .card-quick a.q-blue:hover { background: #1D4ED8; color: #FFFFFF; border-color: #1D4ED8; }
+    .card-quick a.q-green {
+      background: #ECFDF5;
+      color: #059669;
+      border-color: #A7F3D0;
+      font-weight: 700;
+    }
+    .card-quick a.q-green:hover { background: #059669; color: #FFFFFF; border-color: #059669; }
+    .card-quick a.q-purple {
+      background: #FAF5FF;
+      color: #7C3AED;
+      border-color: #E9D5FF;
+      font-weight: 700;
+    }
+    .card-quick a.q-purple:hover { background: #7C3AED; color: #FFFFFF; border-color: #7C3AED; }
+    .card-quick a.q-amber {
+      background: #FFFBEB;
+      color: #B45309;
+      border-color: #FDE68A;
+      font-weight: 700;
+    }
+    .card-quick a.q-amber:hover { background: #D97706; color: #FFFFFF; border-color: #D97706; }
 
-    @media (max-width: 768px) {
+    @media (max-width: 1280px) {
+      .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .grid-5, .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
       h1 { font-size: 1.2rem; }
-      .container { padding: 8px 6px; }
-      .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
-      .card { padding: 6px 8px; min-height: 44px; }
-      .card-title { font-size: 0.85rem; }
-      .card-subtag { font-size: 0.65rem; }
+      .container { padding: 10px 8px 20px; }
+      .grid-5, .grid-4, .grid-3 { grid-template-columns: 1fr; }
     }
-
-    /* 上海中考真题库 · 科目子链接 */
-    .zsl-wrap {
-      grid-column: 1 / -1;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-      padding: 8px 10px;
-      background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px;
-    }
-    .zsl-label { font-size: 0.72rem; font-weight: 700; color: #92400E; margin-right: 2px; }
-    .zsl-wrap a {
-      font-size: 0.72rem; font-weight: 600; color: #B45309;
-      background: #fff; border: 1px solid #FDE68A; border-radius: 999px;
-      padding: 3px 9px; text-decoration: none; white-space: nowrap;
-      transition: background 0.15s ease;
-    }
-    .zsl-wrap a:hover { background: #FEF3C7; }
   </style>
 </head>
 <body>
@@ -318,12 +274,12 @@
     <header>
       <div class="header-row">
         <h1>初中全学科与升学规划中心</h1>
-        <span class="header-badge">极简科目全景版 V17</span>
+        <span class="header-badge">全景整合版 V18</span>
       </div>
-      <p class="subtitle">同步核心教材 · 极简科目看板 · 高效中考与升学规划</p>
+      <p class="subtitle">10 门核心学科 · 升学路径与真题库 · 日程核算 · 家庭资产规划</p>
     </header>
 
-    <!-- 第一板块：核心学科与复习中心 (10 个紧凑格子，只保留科目核心信息) -->
+    <!-- 第一板块：核心学科与中考复习 (5×2 整齐网格：上排主科理化，下排文综艺体) -->
     <section class="section-block" id="section-subjects">
       <div class="section-header">
         <div class="section-title-wrap">
@@ -332,11 +288,11 @@
           </div>
           <h2 class="section-title">核心学科与中考复习</h2>
         </div>
-        <span class="section-desc">10 门中考基础科目</span>
+        <span class="section-desc">主科理化（上排）· 文综与跨学科艺体（下排）</span>
       </div>
 
-      <div class="grid">
-        <!-- 语文 -->
+      <div class="grid grid-5">
+        <!-- 1. 语文 -->
         <div class="card card-multi" id="subject-chinese">
           <div class="card-top">
             <a href="chinese/chinese.html" class="card-main">
@@ -345,77 +301,102 @@
               </span>
               <span class="card-text">
                 <span class="card-title">初中语文</span>
-                <span class="card-subtag" style="color: #DC2626;">27届新卷 · 阅读70分</span>
+                <span class="card-subtag" style="color: #DC2626;">27届新卷 · 练习二42篇古诗文</span>
               </span>
             </a>
             <span class="card-arrow" style="color: #DC2626;">→</span>
           </div>
           <div class="card-quick">
-            <a href="chinese/chinese-repair-plan-V1.html">8个月补习计划</a>
-            <a href="chinese/classic-reading-V5.html" style="color:#DC2626; font-weight:700;">14本名著全景V5</a>
-            <a href="chinese/recitation-drill-V1.html">86篇默写自测</a>
-            <a href="chinese/recitation-comics-V2.html">连环画(V2)</a>
+            <a href="chinese/exam2-classical-V1.html" class="q-hot">练习二42篇</a>
+            <a href="chinese/classic-reading-V5.html" class="q-blue">14本名著V5</a>
+            <a href="chinese/recitation-drill-V1.html">86篇默写</a>
           </div>
         </div>
 
-        <!-- 数学 -->
-        <a href="math/math.html" class="card" id="subject-math">
-          <div class="card-left">
-            <div class="card-icon" style="background: #EFF6FF; color: #2563EB;">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 12h18"/><path d="m21 3-9 9 9 9"/><path d="m3 3 9 9-9 9"/></svg>
-            </div>
-            <div class="card-text">
-              <span class="card-title">初中数学</span>
-              <span class="card-subtag" style="color: #2563EB;">几何推导 · 压轴题</span>
-            </div>
+        <!-- 2. 数学 -->
+        <div class="card card-multi" id="subject-math">
+          <div class="card-top">
+            <a href="math/math.html" class="card-main">
+              <span class="card-icon" style="background: #EFF6FF; color: #2563EB;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 12h18"/><path d="m21 3-9 9 9 9"/><path d="m3 3 9 9-9 9"/></svg>
+              </span>
+              <span class="card-text">
+                <span class="card-title">初中数学 V4</span>
+                <span class="card-subtag" style="color: #2563EB;">1-24题配速 · 几何推导压轴</span>
+              </span>
+            </a>
+            <span class="card-arrow" style="color: #2563EB;">→</span>
           </div>
-          <span class="card-arrow" style="color: #2563EB;">→</span>
-        </a>
-
-        <!-- 英语 -->
-        <a href="english/english-hub.html" class="card" id="subject-english">
-          <div class="card-left">
-            <div class="card-icon" style="background: #F0FDF4; color: #16A34A;">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
-            </div>
-            <div class="card-text">
-              <span class="card-title">初中英语 V38</span>
-              <span class="card-subtag" style="color: #16A34A;">88首点读 + 词汇默写</span>
-            </div>
+          <div class="card-quick">
+            <a href="math/math.html" class="q-blue">复习工作台</a>
+            <a href="math/doc-viewer-V1.html">教辅预览库</a>
           </div>
-          <span class="card-arrow" style="color: #16A34A;">→</span>
-        </a>
+        </div>
 
-        <!-- 物理 -->
-        <a href="physics/physics-hub-V4.html" class="card" id="subject-physics">
-          <div class="card-left">
-            <div class="card-icon" style="background: #F5F3FF; color: #7C3AED;">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/><path d="M12 2a14.5 14.5 0 0 1 0 20 14.5 14.5 0 0 1 0-20"/></svg>
-            </div>
-            <div class="card-text">
-              <span class="card-title">初中物理 V4</span>
-              <span class="card-subtag" style="color: #7C3AED;">9月名校真题原卷+解析</span>
-            </div>
+        <!-- 3. 英语 -->
+        <div class="card card-multi" id="subject-english">
+          <div class="card-top">
+            <a href="english/english-hub.html" class="card-main">
+              <span class="card-icon" style="background: #F0FDF4; color: #16A34A;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              </span>
+              <span class="card-text">
+                <span class="card-title">初中英语 V39</span>
+                <span class="card-subtag" style="color: #16A34A;">88首点读 · 单词星球 · 考纲词</span>
+              </span>
+            </a>
+            <span class="card-arrow" style="color: #16A34A;">→</span>
           </div>
-          <span class="card-arrow" style="color: #7C3AED;">→</span>
-        </a>
-
-        <!-- 化学 -->
-        <a href="chemistry/chemistry-V4.html" class="card" id="subject-chemistry">
-          <div class="card-left">
-            <div class="card-icon" style="background: #FFF7ED; color: #EA580C;">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v8L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45L14 10V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
-            </div>
-            <div class="card-text">
-              <span class="card-title">初中化学 V4</span>
-              <span class="card-subtag" style="color: #EA580C;">方程式与酸碱盐解析</span>
-            </div>
+          <div class="card-quick">
+            <a href="english/word-planet.html" class="q-green">单词星球</a>
+            <a href="english/unit-study-hub-V1.html">单元点读</a>
+            <a href="english/doc-viewer-V5.html">教辅资料</a>
           </div>
-          <span class="card-arrow" style="color: #EA580C;">→</span>
-        </a>
+        </div>
 
-        <!-- 道法 -->
-        <div class="card card-multi card-featured" id="subject-daofa" style="border-color: #6EE7B7;">
+        <!-- 4. 物理 -->
+        <div class="card card-multi" id="subject-physics">
+          <div class="card-top">
+            <a href="physics/physics-hub-V4.html" class="card-main">
+              <span class="card-icon" style="background: #F5F3FF; color: #7C3AED;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/><path d="M12 2a14.5 14.5 0 0 1 0 20 14.5 14.5 0 0 1 0-20"/></svg>
+              </span>
+              <span class="card-text">
+                <span class="card-title">初中物理 V4</span>
+                <span class="card-subtag" style="color: #7C3AED;">9月名校真题 · 电学压强专题</span>
+              </span>
+            </a>
+            <span class="card-arrow" style="color: #7C3AED;">→</span>
+          </div>
+          <div class="card-quick">
+            <a href="physics/physics-grade9.html" class="q-purple">九上专题</a>
+            <a href="physics/physics-grade8-review.html">八年级复习</a>
+            <a href="physics/doc-viewer-V3.html">真题解析</a>
+          </div>
+        </div>
+
+        <!-- 5. 化学 -->
+        <div class="card card-multi" id="subject-chemistry">
+          <div class="card-top">
+            <a href="chemistry/chemistry-V4.html" class="card-main">
+              <span class="card-icon" style="background: #FFF7ED; color: #EA580C;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v8L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45L14 10V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
+              </span>
+              <span class="card-text">
+                <span class="card-title">初中化学 V4</span>
+                <span class="card-subtag" style="color: #EA580C;">方程式 · 酸碱盐解析</span>
+              </span>
+            </a>
+            <span class="card-arrow" style="color: #EA580C;">→</span>
+          </div>
+          <div class="card-quick">
+            <a href="chemistry/chemistry-knowledge.html" class="q-amber">知识清单</a>
+            <a href="chemistry/doc-viewer-V3.html">活动手册</a>
+          </div>
+        </div>
+
+        <!-- 6. 道法 -->
+        <div class="card card-multi" id="subject-daofa">
           <div class="card-top">
             <a href="daofa/daofa.html" class="card-main">
               <span class="card-icon" style="background: #ECFDF5; color: #059669;">
@@ -423,48 +404,20 @@
               </span>
               <span class="card-text">
                 <span class="card-title">初中道法</span>
-                <span class="card-subtag" style="color: #059669; font-weight: 700;">考点自测 · 22套冲刺真题 · 答题模板</span>
+                <span class="card-subtag" style="color: #059669;">10套官方资料 · 解题四要素</span>
               </span>
             </a>
             <span class="card-arrow" style="color: #059669;">→</span>
           </div>
           <div class="card-quick">
-            <a href="daofa/daofa-special-bank.html" style="background: #FEF2F2; color: #DC2626; border-color: #FECDD3; font-weight: 700;">🔥 22套冲刺全真题库</a>
-            <a href="daofa/daofa-V7.html" style="background: #ECFDF5; color: #059669; border-color: #A7F3D0;">🧠 全周期考点挖空自测</a>
-            <a href="daofa/daofa-special-bank.html#tmpl-bianxi" style="background: #EFF6FF; color: #2563EB; border-color: #BFDBFE;">三大满分模板</a>
+            <a href="daofa/daofa-special-bank.html" class="q-hot">22套真题</a>
+            <a href="daofa/daofa-V7.html" class="q-green">挖空自测</a>
+            <a href="daofa/daofa-V7.html#sec-method-20261023" class="q-blue">10.23目录</a>
           </div>
         </div>
 
-        <!-- 体育 V2 -->
-        <a href="pe/pe-guide-V2.html" class="card" id="subject-pe">
-          <div class="card-left">
-            <div class="card-icon" style="background: #F0FDF4; color: #15803D;">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><circle cx="12" cy="12" r="3"/></svg>
-            </div>
-            <div class="card-text">
-              <span class="card-title">初中体育 V2</span>
-              <span class="card-subtag" style="color: #15803D;">过程性15分与长跑满分</span>
-            </div>
-          </div>
-          <span class="card-arrow" style="color: #15803D;">→</span>
-        </a>
-
-        <!-- 生物 -->
-        <a href="biology/biology.html" class="card" id="subject-biology">
-          <div class="card-left">
-            <div class="card-icon" style="background: #F0FDF4; color: #16A34A;">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22c1.25-1.5 2.5-3 5-4.5S11 16 12 16s2.5.5 4.5 1.5 3.75 3 5 4.5"/><path d="M7 17.5c-2.5-2-4.5-5.5-4.5-9s2-6.5 4.5-6.5c2 0 3.5 1.5 5 5"/><path d="M17 17.5c2.5-2 4.5-5.5 4.5-9s-2-6.5-4.5-6.5c-2 0-3.5 1.5-5 5"/></svg>
-            </div>
-            <div class="card-text">
-              <span class="card-title">初中生物</span>
-              <span class="card-subtag" style="color: #16A34A;">生命科学 · 遗传与生态</span>
-            </div>
-          </div>
-          <span class="card-arrow" style="color: #16A34A;">→</span>
-        </a>
-
-        <!-- 历史 -->
-        <div class="card card-multi" id="subject-history" style="border-color: #FDE68A;">
+        <!-- 7. 历史 -->
+        <div class="card card-multi" id="subject-history">
           <div class="card-top">
             <a href="history/index.html" class="card-main">
               <span class="card-icon" style="background: #FFFBEB; color: #D97706;">
@@ -472,43 +425,80 @@
               </span>
               <span class="card-text">
                 <span class="card-title">初中历史</span>
-                <span class="card-subtag" style="color: #D97706; font-weight: 700;">时空史料 · 24套真题 · 小论文写作舱</span>
+                <span class="card-subtag" style="color: #D97706;">24套真题 · 小论文写作舱</span>
               </span>
             </a>
             <span class="card-arrow" style="color: #D97706;">→</span>
           </div>
           <div class="card-quick">
-            <a href="history/history.html" style="background: #FEF3C7; color: #92400E; border-color: #FDE68A; font-weight: 700;">🏛️ 24套全真试题库</a>
-            <a href="history/history.html#cabin-1" style="background: #FEF2F2; color: #DC2626; border-color: #FECDD3;">🖋️ 小论文在线写作舱</a>
-            <a href="history/history.html#method-card" style="background: #EFF6FF; color: #1E40AF; border-color: #BFDBFE;">满分论证公式</a>
+            <a href="history/history.html" class="q-amber">24套真题</a>
+            <a href="history/history.html#cabin-1" class="q-hot">小论文写作</a>
+            <a href="history/history.html#method-card">论证公式</a>
           </div>
         </div>
 
-        <!-- 跨学科 -->
-        <div class="card card-multi" id="subject-interdisciplinary" style="border-color: #DDD6FE;">
+        <!-- 8. 跨学科 -->
+        <div class="card card-multi" id="subject-interdisciplinary">
           <div class="card-top">
             <a href="interdisciplinary/interdisciplinary-V3.html" class="card-main">
               <span class="card-icon" style="background: #F3E8FF; color: #7C3AED;">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
               </span>
               <span class="card-text">
-                <span class="card-title">跨学科案例分析 V3</span>
-                <span class="card-subtag" style="color: #7C3AED; font-weight: 700;">10月考东桑西移 + 12篇全真题拆解</span>
+                <span class="card-title">跨学科案例 V3</span>
+                <span class="card-subtag" style="color: #7C3AED;">东桑西移 · 白番红花 · 13篇</span>
               </span>
             </a>
             <span class="card-arrow" style="color: #7C3AED;">→</span>
           </div>
           <div class="card-quick">
-            <a href="interdisciplinary/interdisciplinary-V3.html#sec-official-docs" style="background: #FAF5FF; color: #7C3AED; border-color: #E9D5FF; font-weight: 700;">📑 实考/校本原件</a>
-            <a href="interdisciplinary/interdisciplinary-V3.html#sec-formula" style="background: #F5F3FF; color: #7C3AED; border-color: #DDD6FE;">因果链公式</a>
-            <a href="interdisciplinary/interdisciplinary-V3.html#sec-read-charts" style="background: #F5F3FF; color: #7C3AED; border-color: #DDD6FE;">读图三步法</a>
-            <a href="interdisciplinary/interdisciplinary-V3.html#sec-cases" style="background: #F5F3FF; color: #7C3AED; border-color: #DDD6FE;">12篇真题拆解</a>
+            <a href="interdisciplinary/interdisciplinary-V3.html#sec-official-docs" class="q-purple">校本原件</a>
+            <a href="interdisciplinary/interdisciplinary-V3.html#sec-formula">因果公式</a>
+            <a href="interdisciplinary/interdisciplinary-V3.html#sec-cases">13篇拆解</a>
+          </div>
+        </div>
+
+        <!-- 9. 生物 -->
+        <div class="card card-multi" id="subject-biology">
+          <div class="card-top">
+            <a href="biology/biology.html" class="card-main">
+              <span class="card-icon" style="background: #F0FDF4; color: #16A34A;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22c1.25-1.5 2.5-3 5-4.5S11 16 12 16s2.5.5 4.5 1.5 3.75 3 5 4.5"/><path d="M7 17.5c-2.5-2-4.5-5.5-4.5-9s2-6.5 4.5-6.5c2 0 3.5 1.5 5 5"/><path d="M17 17.5c2.5-2 4.5-5.5 4.5-9s-2-6.5-4.5-6.5c-2 0-3.5 1.5-5 5"/></svg>
+              </span>
+              <span class="card-text">
+                <span class="card-title">初中生物</span>
+                <span class="card-subtag" style="color: #16A34A;">生命科学 · 遗传与生态</span>
+              </span>
+            </a>
+            <span class="card-arrow" style="color: #16A34A;">→</span>
+          </div>
+          <div class="card-quick">
+            <a href="biology/biology.html" class="q-green">知识梳理</a>
+          </div>
+        </div>
+
+        <!-- 10. 体育 V2 -->
+        <div class="card card-multi" id="subject-pe">
+          <div class="card-top">
+            <a href="pe/pe-guide-V2.html" class="card-main">
+              <span class="card-icon" style="background: #F0FDF4; color: #15803D;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+              <span class="card-text">
+                <span class="card-title">初中体育 V2</span>
+                <span class="card-subtag" style="color: #15803D;">过程性15分与长跑满分</span>
+              </span>
+            </a>
+            <span class="card-arrow" style="color: #15803D;">→</span>
+          </div>
+          <div class="card-quick">
+            <a href="pe/pe-guide-V2.html" class="q-green">评分与训练</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 第二板块：升学规划与专项拓展 (纯粹的升学模块，4 个紧凑格子) -->
+    <!-- 第二板块：升学规划与专项拓展 (4×2 整齐网格：上排复盘与升学，下排国际课程与拓展) -->
     <section class="section-block" id="section-planning">
       <div class="section-header">
         <div class="section-title-wrap">
@@ -517,12 +507,12 @@
           </div>
           <h2 class="section-title">升学规划与专项拓展</h2>
         </div>
-        <span class="section-desc">中本贯通 · 国际升学 · 高中研究 · 避坑全景</span>
+        <span class="section-desc">成绩复盘 · 真题归档 · 中本与国际升学 · IGCSE预习</span>
       </div>
 
-      <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));">
-        <!-- 九上第一次月考全科分析与中考预测 V1 -->
-        <div class="card card-multi card-featured" id="monthly-exam-1" style="border-color: #F87171;">
+      <div class="grid grid-4">
+        <!-- 1. 九上第一次月考分析 V1 -->
+        <div class="card card-multi card-featured" id="monthly-exam-1" style="border-color: #FCA5A5;">
           <div class="card-top">
             <a href="zhongkao/monthly-exam-1-analysis-V1.html" class="card-main">
               <span class="card-icon" style="background: #FEF2F2; color: #DC2626;">
@@ -530,70 +520,81 @@
               </span>
               <span class="card-text">
                 <span class="card-title">九上第一次月考分析 V1</span>
-                <span class="card-subtag" style="color: #DC2626;">实考357分复盘 · 失分点诊断 · 中考趋势预测</span>
+                <span class="card-subtag" style="color: #DC2626;">实考357分复盘 · 失分诊断 · 三轨预测</span>
               </span>
             </a>
             <span class="card-arrow" style="color: #DC2626;">→</span>
           </div>
           <div class="card-quick">
-            <a href="zhongkao/monthly-exam-1-analysis-V1.html#scores">成绩单</a>
-            <a href="zhongkao/monthly-exam-1-analysis-V1.html#diagnosis">逐科失分点</a>
-            <a href="zhongkao/monthly-exam-1-analysis-V1.html#prediction">中考三轨预测</a>
-            <a href="zhongkao/monthly-exam-1-analysis-V1.html#action-plan">8个月逆袭</a>
+            <a href="zhongkao/monthly-exam-1-analysis-V1.html#scores" class="q-hot">成绩单</a>
+            <a href="zhongkao/monthly-exam-1-analysis-V1.html#diagnosis">失分诊断</a>
+            <a href="zhongkao/monthly-exam-1-analysis-V1.html#prediction">三轨预测</a>
+            <a href="zhongkao/monthly-exam-1-analysis-V1.html#action-plan">逆袭计划</a>
           </div>
         </div>
 
-        <!-- 中本贯通 V6 -->
-        <a href="zhongben/zhongben-guide-V6.html" class="card card-featured" id="zhongben-guide" style="border-color: #C084FC;">
-          <div class="card-left">
-            <div class="card-icon" style="background: #F3E8FF; color: #7C3AED;">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            </div>
-            <div class="card-text">
-              <span class="card-title">中本贯通 (3+4) V6</span>
-              <span class="card-subtag" style="color: #7C3AED;">86专业点全表 · 501控分线 · 各科规划</span>
-            </div>
-          </div>
-          <span class="card-arrow" style="color: #7C3AED;">→</span>
-        </a>
-
-        <!-- 全轨升学指南 V14 -->
-        <a href="zhongkao/zhongkao-guide-V14.html" class="card card-featured" id="exam-guide" style="border-color: #93C5FD;">
-          <div class="card-left">
-            <div class="card-icon" style="background: #EFF6FF; color: #2563EB;">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H6a2 2 0 0 0-2 2v16l4-3 4 3 4-3 4 3V5a2 2 0 0 0-2-2h-2"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/><path d="M9 3h6v4H9z"/></svg>
-            </div>
-            <div class="card-text">
-              <span class="card-title">全轨升学指南 V14</span>
-              <span class="card-subtag" style="color: #1D4ED8;">美高AP · A-Level · 七宝系</span>
-            </div>
-          </div>
-          <span class="card-arrow" style="color: #2563EB;">→</span>
-        </a>
-
-        <!-- 民办新虹桥中学 全景研究 V1 -->
-        <div class="card card-multi card-featured" id="school-xinhongqiao" style="border-color: #FCA5A5;">
+        <!-- 2. 上海中考真题库 V2 -->
+        <div class="card card-multi card-featured" id="shanghai-zhongkao-papers" style="border-color: #FCD34D;">
           <div class="card-top">
-            <a href="guoji/school-xinhongqiao-V1.html" class="card-main">
-              <span class="card-icon" style="background: #FEF2F2; color: #DC2626;">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/><path d="M9 10h.01"/><path d="M15 10h.01"/></svg>
+            <a href="zhongkao/shanghai-zhongkao-papers-V2.html" class="card-main">
+              <span class="card-icon" style="background: #FFFBEB; color: #D97706;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               </span>
               <span class="card-text">
-                <span class="card-title">民办新虹桥中学 研究 V1</span>
-                <span class="card-subtag" style="color: #DC2626;">长宁末位民办普高 · 503 线 · 四年降 47.5 分 · 美术/日语/国际部四出口</span>
+                <span class="card-title">上海中考真题库 V2</span>
+                <span class="card-subtag" style="color: #D97706;">162 份在线直阅 · 10 科目 · 2008–2026</span>
               </span>
             </a>
-            <span class="card-arrow" style="color: #DC2626;">→</span>
+            <span class="card-arrow" style="color: #D97706;">→</span>
           </div>
           <div class="card-quick">
-            <a href="guoji/school-xinhongqiao-V1.html#s-score">分数线四年走势</a>
-            <a href="guoji/school-xinhongqiao-V1.html#s-district" style="background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE;">区内 113 分断层</a>
-            <a href="guoji/school-xinhongqiao-V1.html#s-outcome" style="background: #FFFBEB; color: #B45309; border-color: #FDE68A;">升学数据核验</a>
-            <a href="guoji/school-xinhongqiao-V1.html#s-check" style="background: #F5F3FF; color: #7C3AED; border-color: #DDD6FE;">现场 12 问</a>
+            <a href="zhongkao/shanghai-zhongkao-papers-V2.html#s-语文" class="q-amber">语文70</a>
+            <a href="zhongkao/shanghai-zhongkao-papers-V2.html#s-数学">数学32</a>
+            <a href="zhongkao/shanghai-zhongkao-papers-V2.html#s-物理">物理17</a>
+            <a href="zhongkao/shanghai-zhongkao-papers-V2.html#s-英语">英语13</a>
+            <a href="zhongkao/shanghai-zhongkao-papers-V1.html">渠道V1</a>
           </div>
         </div>
 
-        <!-- 上海国际高中全景图鉴 V1 -->
+        <!-- 3. 全轨升学指南 V14 -->
+        <div class="card card-multi card-featured" id="exam-guide" style="border-color: #93C5FD;">
+          <div class="card-top">
+            <a href="zhongkao/zhongkao-guide-V14.html" class="card-main">
+              <span class="card-icon" style="background: #EFF6FF; color: #2563EB;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H6a2 2 0 0 0-2 2v16l4-3 4 3 4-3 4 3V5a2 2 0 0 0-2-2h-2"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/><path d="M9 3h6v4H9z"/></svg>
+              </span>
+              <span class="card-text">
+                <span class="card-title">全轨升学指南 V14</span>
+                <span class="card-subtag" style="color: #1D4ED8;">美高AP · A-Level · 七宝系</span>
+              </span>
+            </a>
+            <span class="card-arrow" style="color: #2563EB;">→</span>
+          </div>
+          <div class="card-quick">
+            <a href="zhongkao/zhongkao-guide-V14.html" class="q-blue">升学路线总览</a>
+          </div>
+        </div>
+
+        <!-- 4. 中本贯通 (3+4) V6 -->
+        <div class="card card-multi card-featured" id="zhongben-guide" style="border-color: #C084FC;">
+          <div class="card-top">
+            <a href="zhongben/zhongben-guide-V6.html" class="card-main">
+              <span class="card-icon" style="background: #F3E8FF; color: #7C3AED;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </span>
+              <span class="card-text">
+                <span class="card-title">中本贯通 (3+4) V6</span>
+                <span class="card-subtag" style="color: #7C3AED;">86专业点全表 · 501控分线</span>
+              </span>
+            </a>
+            <span class="card-arrow" style="color: #7C3AED;">→</span>
+          </div>
+          <div class="card-quick">
+            <a href="zhongben/zhongben-guide-V6.html" class="q-purple">专业点与分数线</a>
+          </div>
+        </div>
+
+        <!-- 5. 上海国际高中全景图鉴 V1 -->
         <div class="card card-multi card-featured" id="shanghai-intl-highschools" style="border-color: #FCD34D;">
           <div class="card-top">
             <a href="guoji/shanghai-international-highschools-V1.html" class="card-main">
@@ -602,64 +603,20 @@
               </span>
               <span class="card-text">
                 <span class="card-title">上海国际高中全景 V1</span>
-                <span class="card-subtag" style="color: #B45309;">21所双学籍 · 民办双语 · 2026.12 更新</span>
+                <span class="card-subtag" style="color: #B45309;">21所双学籍 · 民办双语 · 12月更新</span>
               </span>
             </a>
             <span class="card-arrow" style="color: #B45309;">→</span>
           </div>
           <div class="card-quick">
-            <a href="guoji/shanghai-open-days-V1.html" style="background: #FEF2F2; color: #DC2626; border-color: #FECACA; font-weight: 700;">12月开放日排期</a>
+            <a href="guoji/shanghai-open-days-V1.html" class="q-hot">12月开放日</a>
             <a href="guoji/shanghai-international-highschools-V1.html#official21">官方21所</a>
             <a href="guoji/shanghai-international-highschools-V1.html#private">民办双语</a>
-            <a href="guoji/shanghai-international-highschools-V1.html#alevelall">A-Level全名单</a>
+            <a href="guoji/shanghai-international-highschools-V1.html#alevelall">A-Level</a>
           </div>
         </div>
 
-        <!-- 上海中考真题库 V2（本地归档） -->
-        <a href="zhongkao/shanghai-zhongkao-papers-V2.html" class="card card-featured" id="shanghai-zhongkao-papers" style="border-color: #FCD34D;">
-          <div class="card-left">
-            <div class="card-icon" style="background: #FFFBEB; color: #D97706;">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            </div>
-            <div class="card-text">
-              <span class="card-title">上海中考真题库 V2</span>
-              <span class="card-subtag" style="color: #D97706;">162 份已归档 · 10 科目 · 2008–2026</span>
-            </div>
-          </div>
-          <span class="card-arrow" style="color: #D97706;">→</span>
-        </a>
-
-        <!-- 真题库 · 科目子链接 -->
-        <div class="zsl-wrap">
-          <span class="zsl-label">真题直达</span>
-          <a href="zhongkao/shanghai-zhongkao-papers-V2.html#s-语文">语文 70</a>
-          <a href="zhongkao/shanghai-zhongkao-papers-V2.html#s-数学">数学 32</a>
-          <a href="zhongkao/shanghai-zhongkao-papers-V2.html#s-物理">物理 17</a>
-          <a href="zhongkao/shanghai-zhongkao-papers-V2.html#s-英语">英语 13</a>
-          <a href="zhongkao/shanghai-zhongkao-papers-V2.html#s-地理">地理 11</a>
-          <a href="zhongkao/shanghai-zhongkao-papers-V2.html#s-化学">化学 9</a>
-          <a href="zhongkao/shanghai-zhongkao-papers-V2.html#s-历史">历史 4</a>
-          <a href="zhongkao/shanghai-zhongkao-papers-V2.html#s-生物">生物 3</a>
-          <a href="zhongkao/shanghai-zhongkao-papers-V2.html#s-道德与法治">道法 2</a>
-          <a href="zhongkao/shanghai-zhongkao-papers-V2.html#s-综合测试 / 跨学科">综合 1</a>
-          <a href="zhongkao/shanghai-zhongkao-papers-V1.html">渠道索引 V1</a>
-        </div>
-
-        <!-- A-Level 教程 V2 -->
-        <a href="alevel/alevel-guide-V2.html" class="card card-featured" id="alevel-guide" style="border-color: #BFDBFE;">
-          <div class="card-left">
-            <div class="card-icon" style="background: #EFF6FF; color: #1D4ED8;">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <div class="card-text">
-              <span class="card-title">A-Level 教程教辅 V2</span>
-              <span class="card-subtag" style="color: #1D4ED8;">官方教材与 PMT 真题库</span>
-            </div>
-          </div>
-          <span class="card-arrow" style="color: #1D4ED8;">→</span>
-        </a>
-
-        <!-- IGCSE 寒假红标预习 V1 -->
+        <!-- 6. IGCSE 寒假红标预习 V1 -->
         <div class="card card-multi card-featured" id="igcse-winter-prep" style="border-color: #FCA5A5;">
           <div class="card-top">
             <a href="alevel/igcse-winter-prep-V1.html" class="card-main">
@@ -668,36 +625,60 @@
               </span>
               <span class="card-text">
                 <span class="card-title">IGCSE 寒假红标预习 V1</span>
-                <span class="card-subtag" style="color: #DC2626; font-weight: 700;">ESL 0510 · 数学 0580 · 物理 0625 · 100词图解卡</span>
+                <span class="card-subtag" style="color: #DC2626;">ESL 0510 · 数学 0580 · 物理 0625</span>
               </span>
             </a>
             <span class="card-arrow" style="color: #DC2626;">→</span>
           </div>
           <div class="card-quick">
-            <a href="alevel/igcse-winter-prep-V1.html#priority" style="background: #FEF2F2; color: #DC2626; border-color: #FECACA; font-weight: 700;">红标必修 3 门</a>
-            <a href="alevel/igcse-winter-prep-V1.html#inventory">目录全盘点</a>
-            <a href="alevel/igcse-winter-prep-V1.html#vocab" style="background: #ECFDF5; color: #059669; border-color: #A7F3D0;">100 词图解认读</a>
-            <a href="alevel/igcse-winter-prep-V1.html#daily">每日 50 分钟</a>
+            <a href="alevel/igcse-winter-prep-V1.html#priority" class="q-hot">必修3门</a>
+            <a href="alevel/igcse-winter-prep-V1.html#inventory">目录盘点</a>
+            <a href="alevel/igcse-winter-prep-V1.html#vocab" class="q-green">100词图解</a>
+            <a href="alevel/igcse-winter-prep-V1.html#daily">每日50分</a>
           </div>
         </div>
 
-        <!-- 小红书避坑 V3 全景库 -->
-        <a href="red-study/red-study-abroad-V3.html" class="card card-featured" id="red-study-guide" style="border-color: #FECDD3;">
-          <div class="card-left">
-            <div class="card-icon" style="background: #FFF1F2; color: #FE2C55;">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            </div>
-            <div class="card-text">
-              <span class="card-title">留学生避坑全景库 V3</span>
-              <span class="card-subtag" style="color: #E11D48;">选课红黑榜 · 90%出勤红线</span>
-            </div>
+        <!-- 7. A-Level 教程 V2 -->
+        <div class="card card-multi card-featured" id="alevel-guide" style="border-color: #BFDBFE;">
+          <div class="card-top">
+            <a href="alevel/alevel-guide-V2.html" class="card-main">
+              <span class="card-icon" style="background: #EFF6FF; color: #1D4ED8;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <span class="card-text">
+                <span class="card-title">A-Level 教程教辅 V2</span>
+                <span class="card-subtag" style="color: #1D4ED8;">官方教材与 PMT 真题库</span>
+              </span>
+            </a>
+            <span class="card-arrow" style="color: #1D4ED8;">→</span>
           </div>
-          <span class="card-arrow" style="color: #E11D48;">→</span>
-        </a>
+          <div class="card-quick">
+            <a href="alevel/alevel-guide-V2.html" class="q-blue">教材与真题资源</a>
+          </div>
+        </div>
+
+        <!-- 8. 小红书避坑 V3 全景库 -->
+        <div class="card card-multi card-featured" id="red-study-guide" style="border-color: #FECDD3;">
+          <div class="card-top">
+            <a href="red-study/red-study-abroad-V3.html" class="card-main">
+              <span class="card-icon" style="background: #FFF1F2; color: #FE2C55;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </span>
+              <span class="card-text">
+                <span class="card-title">留学生避坑全景库 V3</span>
+                <span class="card-subtag" style="color: #E11D48;">选课红黑榜 · 90%出勤红线</span>
+              </span>
+            </a>
+            <span class="card-arrow" style="color: #E11D48;">→</span>
+          </div>
+          <div class="card-quick">
+            <a href="red-study/red-study-abroad-V3.html" class="q-hot">避坑全指南</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 第三板块：家庭日程打卡与费用核算中心 (2 个紧凑格子) -->
+    <!-- 第三板块：家庭日程打卡与费用核算中心 -->
     <section class="section-block" id="section-trackers">
       <div class="section-header">
         <div class="section-title-wrap">
@@ -709,8 +690,7 @@
         <span class="section-desc">单月清晰大图标 · 一键复制排课与费用批量对账</span>
       </div>
 
-      <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
-        <!-- 模块 1：学科补课费用结算中心 V11 -->
+      <div class="grid grid-3">
         <a href="tracker/unified-tracker-V11.html" class="card card-featured" id="tutoring-fee-tracker" style="border-color: #A7F3D0;">
           <div class="card-left">
             <div class="card-icon" style="background: #ECFDF5; color: #059669;">
@@ -718,13 +698,12 @@
             </div>
             <div class="card-text">
               <span class="card-title">学科补课费用结算中心 V11</span>
-              <span class="card-subtag" style="color: #059669;">一键复制排课 · 费用结算 · Supabase云端持久化</span>
+              <span class="card-subtag" style="color: #059669;">一键复制排课 · 费用结算 · 云端持久化</span>
             </div>
           </div>
           <span class="card-arrow" style="color: #059669;">→</span>
         </a>
 
-        <!-- 模块 2：每月打针与复诊打卡中心 V11 -->
         <a href="tracker/unified-tracker-V11.html" class="card card-featured" id="health-calendar-tracker" style="border-color: #BAE6FD;">
           <div class="card-left">
             <div class="card-icon" style="background: #F0F9FF; color: #0284C7;">
@@ -732,7 +711,7 @@
             </div>
             <div class="card-text">
               <span class="card-title">每月打针与复诊打卡中心 V11</span>
-              <span class="card-subtag" style="color: #0284C7;">单月大日历 · 醒目注射器💉与小医生👨‍⚕️图标 · 云端防丢</span>
+              <span class="card-subtag" style="color: #0284C7;">单月大日历 · 注射与复诊标记 · 云端防丢</span>
             </div>
           </div>
           <span class="card-arrow" style="color: #0284C7;">→</span>
@@ -740,7 +719,7 @@
       </div>
     </section>
 
-    <!-- 第四板块：家庭财富与资产规划中心 (移至最下面独立板块) -->
+    <!-- 第四板块：家庭财富与资产规划中心 (底部独立板块) -->
     <section class="section-block" id="section-wealth">
       <div class="section-header">
         <div class="section-title-wrap">
@@ -752,8 +731,7 @@
         <span class="section-desc">家族信托 · 保险规划 · 隔离传承</span>
       </div>
 
-      <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
-        <!-- 家庭财富 V11 -->
+      <div class="grid grid-3">
         <a href="insurance/insurance-V11.html" class="card card-featured" id="subject-insurance" style="border-color: #FCD34D;">
           <div class="card-left">
             <div class="card-icon" style="background: #FFFBEB; color: #D97706;">
