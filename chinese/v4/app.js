@@ -21,7 +21,7 @@ async function busy(button, fn, text = '处理中…') { const label = button.te
 function stopVoice() { if (state.recording) state.recording.stop(); }
 function stopClock() { clearInterval(state.clock); state.clock = null; $('#timer-toggle').textContent = '继续计时'; }
 function showLogin() { stopVoice(); stopClock(); $('#login').hidden = false; $('#workspace').hidden = true; }
-function view(name) { stopVoice(); for (const v of ['catalog','lesson','test','history']) $(`#${v}-view`).hidden = v !== name; document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('selected', b.dataset.view === name)); window.scrollTo({ top: 0, behavior: 'instant' }); }
+function view(name) { stopVoice(); document.querySelectorAll('[data-method-link]').forEach(el=>el.hidden=name==='test'); for (const v of ['catalog','lesson','test','history']) $(`#${v}-view`).hidden = v !== name; document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('selected', b.dataset.view === name)); window.scrollTo({ top: 0, behavior: 'instant' }); }
 function feedback(row) {
   const r = row.result;
   return `<div class="feedback"><h4><span class="score">${r.score} / ${r.max}</span>　${row.attempt === 2 ? '二次评分' : '首次评分'}${row.assisted ? ' · 辅助练习' : ' · 独立作答'}</h4>${r.points.map(p => `<div class="point"><b>${p.earned}/${p.max}</b><div>${esc(p.text)}${p.evidence ? `<p>你的证据：“${esc(p.evidence)}”</p>` : ''}<p>${esc(p.reason)}</p></div></div>`).join('')}<p>${esc(r.feedback)}</p><p class="next">下一步：${esc(r.nextStep)}</p><p class="input-note">DeepSeek 真实评分 · 已保存到数据库 · ${esc(r.model)}</p></div>`;
@@ -47,6 +47,7 @@ async function initialiseWorkspace() {
 async function openLesson(day) {
  stopClock(); state.day = day; state.lesson = await api(`lesson&day=${day}`); await refreshHistory();
  $('#lesson-meta').textContent = `DAY ${String(day).padStart(2,'0')} · ${state.catalog[day - 1].date}`;
+ const methodAnchors={'文学阅读':'literary','说明阅读':'expository','文言阅读':'classical','古诗阅读':'poetry','非连续文本':'materials'}; $('#lesson-method-link').href='reading-methods-V4.1.html#'+(methodAnchors[state.lesson.genre]||'core');
  $('#lesson-title').textContent = state.lesson.title; $('#lesson-type').textContent = state.lesson.genre;
  $('#schedule').innerHTML = state.lesson.schedule.map(x => `<span>${esc(x.name)} ${x.minutes}分钟</span>`).join('');
  $('#questions').innerHTML = state.lesson.questions.map((q,i) => questionCard(q,i)).join('');
