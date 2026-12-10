@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>2027上海一模 · 阅读能力提升 V4.0</title>
+<link rel="stylesheet" href="v4/app.css"><script src="v4/app.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="chinese.html"><span class="brand-mark">语</span><span>语文复习中心<small>阅读能力提升 V4.0</small></span></a><a class="back" href="chinese.html">返回语文板块 ↗</a></header>
+<main>
+<section class="intro"><div><div class="eyebrow">2027 上海一模 · 30天阅读训练</div><h1>先读懂，再答到点上。</h1><p>每次找到一句证据，多拿一个采分点。文学、说明、文言、古诗、非连续文本，逐项练。</p><div class="tags"><span>12.11—01.09</span><span>每天60分钟</span><span>6题教学 + 2题独立测试</span></div></div><aside class="plan-note"><strong>先测，再练</strong><p>不知道从哪开始？先做4题诊断，找出最值得补的一项。</p><button id="diagnose" class="primary">开始入门诊断 <span>→</span></button><small>考试窗口：2027.01.13—15（家长提供）</small></aside></section>
+<div id="service" class="service" role="status">正在检查评分与成绩保存服务…</div>
+<section id="login" class="panel login" hidden><div><h2>进入自己的学习记录</h2><p>同一口令 + 同一昵称，可在不同设备继续学习。口令由家长保管。</p></div><form id="login-form"><label>固定昵称<input name="profile" required maxlength="24" autocomplete="username" placeholder="例如：小同学"></label><label>学习口令<input name="code" required type="password" autocomplete="current-password" placeholder="输入家长提供的学习口令"></label><button class="primary" type="submit">进入学习</button></form></section>
+<div id="workspace" hidden>
+<nav class="tabs" aria-label="学习板块"><button data-view="catalog" class="selected">30天课程</button><button data-view="history">成绩与薄弱项</button><button id="logout">退出学习</button></nav>
+<section id="catalog-view"><div class="section-title"><div><span class="eyebrow">课程目录</span><h2>小步训练，逐项补齐</h2></div><label>阅读类型<select id="genre"><option value="all">全部类型</option><option>文学阅读</option><option>说明阅读</option><option>文言阅读</option><option>古诗阅读</option><option>非连续文本</option></select></label></div><p class="muted">Day01—03 已包含完整新编课程。文本均为原创专项练习，非官方真题；短文集中练采分能力，不替代整卷限时模拟。</p><div id="catalog" class="catalog"></div></section>
+<section id="lesson-view" hidden><div class="lesson-heading"><button id="to-catalog" class="quiet">← 课程目录</button><span id="lesson-meta"></span></div><div class="section-title"><div><span class="eyebrow" id="lesson-type"></span><h2 id="lesson-title"></h2></div><div id="timer" class="timer"><span id="elapsed">00:00</span><button id="timer-toggle">开始计时</button></div></div><div id="schedule" class="schedule"></div><div class="lesson-tabs"><button id="teach-tab" class="selected">教学练习 · 6题</button><button id="daily-test">独立测试 · 2题</button><button id="weekly-test" hidden>本周综合测 · 8题</button></div><p class="muted">先独立作答，再看技巧。看过提示的成绩会标记为“辅助练习”，不混入独立能力分析。</p><div id="questions"></div></section>
+<section id="test-view" hidden><div class="test-top"><div><span class="eyebrow">独立作答 · 全部交卷后反馈</span><h2 id="test-title"></h2></div><button id="leave-test" class="quiet">返回课程</button></div><p class="test-warning">本次不提供技巧、答案或追问。草稿自动保存在当前浏览器。交卷后答案锁定，服务中断时可重试评分。</p><div id="test-questions"></div><button id="submit-test" class="primary wide">统一交卷并评分</button><div id="test-feedback" aria-live="polite"></div></section>
+<section id="history-view" hidden><div class="section-title"><div><span class="eyebrow">学习记录</span><h2>把丢掉的分，变成下一步</h2></div><button id="export-history">导出我的成绩</button></div><div id="skills" class="skills"></div><p class="muted">薄弱项只统计首次、未查看提示的作答；二次评分用于观察订正进步。题量少时不作稳定能力判断。</p><div id="history"></div></section>
+</div>
+<div id="notice" role="alert" tabindex="-1" hidden></div>
+<footer>训练内容 V4.0 · 学习建议与 AI 反馈需结合教师讲评。<a href="exam2-classical-V1.html">42篇古诗文资料 ↗</a></footer>
+</main>
+</body></html>

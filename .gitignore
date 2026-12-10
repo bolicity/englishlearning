@@ -1,33 +1,6 @@
-# OS files
-.DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Temp
-*.tmp
-*.log
+.env*
+!.env.example
 .vercel
-.workbuddy/
-__pycache__/
-*.pyc
-
-# 资料索引：仅跟踪 导出 与 public 静态资源
-/资料索引/8shang_yuwen_jichu/*
-!/资料索引/8shang_yuwen_jichu/导出
-!/资料索引/8shang_yuwen_jichu/public
-/test-results/
-
-# Large PDF files exceeding GitHub 50MB/100MB limit
-/math/docs/26秋九上数学练习册答案（新）_扫描版.pdf
-/学科材料/02_数学/26秋九上数学练习册答案（新）_扫描版.pdf
-/学科材料/04_物理/26秋上海九年级物理练习册答案_扫描版.pdf
-/学科材料/03_英语/【英语】26秋上海九年级上英语练习册答案_扫描版.pdf
-/学科材料/01_语文/教材/
-/physics/docs/26秋上海九年级物理练习册答案_扫描版.pdf
-
-# Note: 资料索引/上海中考真题-夸克下载/ (162 PDFs, max 39MB) is tracked so shanghai-zhongkao-papers-V2.html works online
+.v4-public
+work
+node_modules

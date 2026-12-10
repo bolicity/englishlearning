@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { curriculum,extraTests,bank,publicQuestion,createCookie,readCookie,validateGrade,analyse } from '../server/core.mjs';
+import { handle } from '../server/handler.mjs';
+process.env.CHINESE_V4_STUDY_ACCESS_CODE='unit-test-family';process.env.CHINESE_V4_SESSION_SECRET='unit-test-session-secret';
+process.env.LOCAL_DB_PATH='work/unit-tests.sqlite';delete process.env.CHINESE_V4_SUPABASE_URL;delete process.env.VERCEL;
+const cookie=`chinese_v4=${createCookie('test-student')}`;
+function req(action,body,auth=true){return new Request('http://localhost/api/chinese-v4?action='+action,{method:body?'POST':'GET',headers:{...(auth?{cookie}:{}),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});}
+test('30天连续日期、6+2结构、题号唯一',()=>{assert.equal(curriculum.length,30);assert.equal(curriculum[0].date,'2026-12-11');assert.equal(curriculum[29].date,'2027-01-09');for(const d of curriculum){assert.equal(d.questions.length,6);assert.equal(d.tests.length,2);assert.equal(d.schedule.reduce((n,s)=>n+s.minutes,0),60);}assert.equal(bank.size,276);assert.equal(new Set([...bank.values()].map(q=>q.id)).size,276);});
+test('诊断和周测使用单独题池',()=>{const daily=new Set(curriculum.flatMap(d=>d.tests.map(q=>q.id)));assert.ok(extraTests.weekly.every(q=>!daily.has(q.id)));assert.ok(extraTests.diagnostic.every(q=>!daily.has(q.id)));assert.equal(extraTests.weekly.length,32);});
+test('公开题目不泄露答案、提示或采分点',()=>{for(const q of bank.values()){const safe=publicQuestion(q);for(const prop of ['points','answer','tip','followup'])assert.equal(prop in safe,false);}});
+test('签名cookie不可篡改',()=>{assert.ok(readCookie(cookie));assert.equal(readCookie(cookie+'tamper'),null);assert.equal(readCookie(''),null);});
+test('AI越界分数、虚构作答证据均不接受',()=>{const q=curriculum[0].questions[0];const raw={points:q.points.map(p=>({id:p.id,earned:1,evidence:'我写了',reason:'有证据'})),feedback:'ok'};assert.equal(validateGrade(raw,q,'我写了').score,q.points.length);raw.points[0].earned=999;assert.throws(()=>validateGrade(raw,q,'我写了'));raw.points[0].earned=1;raw.points[0].evidence='不存在的答案';assert.throws(()=>validateGrade(raw,q,'我写了'));});
+test('能力分析排除提示后练习与二次作答',()=>{const rows=[{attempt:1,assisted:false,skill:'翻译',result:{score:1,max:2}},{attempt:2,assisted:true,skill:'翻译',result:{score:2,max:2}},{attempt:1,assisted:true,skill:'翻译',result:{score:2,max:2}}];assert.equal(analyse(rows)[0].percent,50);assert.equal(analyse(rows)[0].count,1);});
+test('鉴权、测试提示隔离、全卷交卷约束',async()=>{assert.equal((await handle(req('catalog',null,false))).status,401);const start=await handle(req('start-test',{kind:'daily',day:30}));assert.equal(start.status,200);const session=await start.json();assert.equal(session.questions.length,2);assert.equal((await handle(req('help',{questionId:session.ids[0],kind:'answer'}))).status,403);assert.equal((await handle(req('grade',{questionId:session.ids[0],answer:'x',attempt:1,inputMode:'typed'}))).status,400);assert.equal((await handle(req('submit-test',{sessionId:session.id,answers:[{id:session.ids[0],answer:'x'}]}))).status,400);});
+test('跨来源写入阻止',async()=>{const r=req('login',{code:'unit-test-family',profile:'p'},false);r.headers.set('origin','https://evil.example');assert.equal((await handle(r)).status,403);});

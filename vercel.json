@@ -8,5 +8,13 @@
       "source": "/:path*%E8%83%8C%E8%AF%B5%E7%89%88.html",
       "destination": "/chinese/recitation-bank-V2.html"
     }
-  ]
+  ],
+  "buildCommand": "node scripts/build-chinese-v4.mjs",
+  "outputDirectory": ".v4-public",
+  "functions": {
+    "api/chinese-v4.mjs": {
+      "maxDuration": 120,
+      "includeFiles": "server/**"
+    }
+  }
 }

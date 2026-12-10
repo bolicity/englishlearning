@@ -1,0 +1,12 @@
+{
+  "name": "shanghai-chinese-sprint-v4",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=../../work/secrets/deepseek.env scripts/dev.mjs",
+    "build": "node scripts/build-chinese-v4.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": { "node": "24.x" }
+}
