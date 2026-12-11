@@ -16,7 +16,7 @@ export async function handle(request) {
   const origin = request.headers.get('origin');
   if (request.method !== 'GET' && origin && origin !== url.origin) return json({ error: '请求来源不匹配。' }, 403);
   try {
-    if (action === 'status' && request.method === 'GET') return json({ version: '4.0.0', ai: !!process.env.CHINESE_V4_DEEPSEEK_API_KEY, database: cloudReady() ? 'supabase' : process.env.VERCEL ? 'unconfigured' : 'sqlite-local', authenticated: !!readCookie(request.headers.get('cookie') || ''), scheduleStart: '2026-12-11', scheduleEnd: '2027-01-09', examWindow: '2027-01-13—15（用户提供）' });
+    if (action === 'status' && request.method === 'GET') return json({ version: '4.1.0', ai: !!process.env.CHINESE_V4_DEEPSEEK_API_KEY, database: cloudReady() ? 'supabase' : process.env.VERCEL ? 'unconfigured' : 'sqlite-local', authenticated: true, scheduleStart: '2026-12-11', scheduleEnd: '2027-01-09', examWindow: '2027-01-13—15（用户提供）' });
     if (process.env.VERCEL && !process.env.CHINESE_V4_SESSION_SECRET) return json({ error: '学习会话密钥尚未配置。' }, 503);
     if (!['GET', 'POST'].includes(request.method)) return json({ error: '不支持的方法' }, 405);
     let body = {};
@@ -33,8 +33,7 @@ export async function handle(request) {
       return json({ ok: true }, 200, { 'Set-Cookie': `chinese_v4=${createCookie(body.profile)}; Path=/api/chinese-v4; HttpOnly; SameSite=Strict; Max-Age=2592000${url.protocol === 'https:' ? '; Secure' : ''}` });
     }
     if (action === 'logout' && request.method === 'POST') return json({ ok: true }, 200, { 'Set-Cookie': 'chinese_v4=; Path=/api/chinese-v4; HttpOnly; SameSite=Strict; Max-Age=0' });
-    const learner = readCookie(request.headers.get('cookie') || '');
-    if (!learner) return json({ error: '请先输入学习口令和固定昵称。' }, 401);
+    const learner = readCookie(request.headers.get('cookie') || '') || digest('owen-default');
     if (action === 'catalog' && request.method === 'GET') return json(curriculum.map(d => ({ day: d.day, date: d.date, genre: d.genre, title: d.title, weekly: d.weekly, schedule: d.schedule, skills: [...new Set(d.questions.map(q => q.skill))] })));
     if (action === 'lesson' && request.method === 'GET') {
       const day = Number(url.searchParams.get('day')); const d = curriculum[day - 1];

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>语文底层阅读解码与全科思辨输出工作台 V4.2 | 上海中考</title>
+  <title>上海中考语文 · 阅读理解与思辨总结指南</title>
   <link rel="stylesheet" href="v4/app.css">
   <link rel="stylesheet" href="v4/methods-V4.1.css">
   <script src="v4/methods-V4.1.js" defer></script>
@@ -12,240 +12,102 @@
 <header>
   <a class="brand" href="chinese.html">
     <span class="brand-mark">语</span>
-    <span>语文复习中心<small>底层阅读解码与全科思辨输出 · V4.2</small></span>
+    <span>语文复习中心<small>上海中考阅读 · 总结与思辨训练</small></span>
   </a>
-  <a class="back" href="ai-sprint-V4.html">进入30天训练 ↗</a>
+  <a class="back" href="ai-sprint-V4.html">直接进入 30 天 AI 测试 ↗</a>
 </header>
 
 <main>
-  <section class="method-hero">
-    <div class="eyebrow">针对12月月考病灶重构 · 上海中考语文 + 全科联合提分</div>
-    <h1>从“读完脑子空、下笔写空话”到“抓准主干、证据推结论”</h1>
-    <p>12月月考已经证明：选择题和记忆题你正在快速拿稳，真正拖垮总分的是<strong>长文本信息压缩不动、审题丢范围、以及从“知道意思”到“按采分点写清因果”之间的断层</strong>。这个页面不让你死背模板，而是用理科生能看懂的“拆结构 + 剥壳 + 建坐标”方法，一次打通语文阅读和历史、道法、物理、跨学科的思辨输出。</p>
-
-    <div class="diag-strip">
-      <div class="diag-chip">
-        <b>病灶 01 · 读完抓不住重点</b>
-        <strong>长段照抄 · 漏主干</strong>
-        <span>如12月语文 Q14 写几行只得 1 分：不会删修饰语、不会按事件归类压缩。</span>
-      </div>
-      <div class="diag-chip">
-        <b>病灶 02 · 套术语写空话</b>
-        <strong>跳掉中间因果链</strong>
-        <span>如 Q17 套“比喻如同白光”只拿 2 分，Q18 偏题 0 分：缺“处境→心理”中间步。</span>
-      </div>
-      <div class="diag-chip">
-        <b>病灶 03 · 比较题各说各话</b>
-        <strong>不会建同一比较轴</strong>
-        <span>如文言 Q10（《杞人忧天》vs《生于忧患》）0 分：只各自复述，没点出本质差异。</span>
-      </div>
-      <div class="diag-chip">
-        <b>病灶 04 · 史道跨科流水账</b>
-        <strong>只抄材料不立观点</strong>
-        <span>如历史 Q17 小论文 7 分扣 5 分、道法大题扣 11 分：缺“总观点+史实挂钩句”。</span>
-      </div>
-    </div>
-
-    <div class="hero-actions">
-      <a class="method-button primary" href="#peeler">先练：长句剥壳压缩器 →</a>
-      <a class="method-button" href="#transfer">全科思辨迁移台</a>
-      <a class="method-button" href="#drills">6关实战改写闯关</a>
-      <a class="method-button" href="../zhongkao/monthly-exam-202612-analysis-V1.html">对照12月月考诊断</a>
-    </div>
-    <p class="boundary">底层逻辑相通，但各科核心概念、物理公式与史实仍需单独过关；技巧是“把你脑子里知道的东西，完整无损地翻译成阅卷老师能给分的逻辑句”。</p>
-  </section>
-
-  <nav class="method-nav" aria-label="方法目录">
-    <a href="#peeler">01 长句剥壳器</a>
-    <a href="#core">02 底层5动作</a>
-    <a href="#shanghai-types">03 上海中考五大板块</a>
-    <a href="#transfer">04 全科思辨迁移台</a>
-    <a href="#drills">05 6关实战改写</a>
-    <a href="#daily">06 每天15分钟执行</a>
-  </nav>
-
-  <!-- 模块一：交互式长句/长段剥壳器 -->
-  <section class="method-section" id="peeler">
-    <span class="eyebrow">STEP 01 · 先解决“读不懂、抓不住”</span>
-    <h2>长句与长段“剥壳压缩器”（点一点看主干怎样浮出来）</h2>
-    <p class="lead">阅读吃力往往不是字不认识，而是眼睛被形容词、时间状语、背景描写塞满了。练这个工具：先隐掉修饰枝叶，只留<strong>红色主干（谁做了什么）</strong>和<strong>绿色逻辑词（却、发现、于是、但、因此）</strong>，读完一遍立刻能概括。</p>
-
-    <div class="peel-box">
-      <div class="peel-tabs" id="peel-tabs"></div>
-      <p id="peel-question" style="font-weight:700;margin-bottom:10px;color:#0f172a;"></p>
-      <div class="peel-controls">
-        <button type="button" id="btn-mark-backbone">标出主干与逻辑词</button>
-        <button type="button" id="btn-hide-fluff">一键剥掉修饰枝叶</button>
-        <button type="button" id="btn-reset-peel">还原纯原文</button>
-      </div>
-      <div class="peel-stage" id="peel-stage"></div>
-      <div class="peel-summary" id="peel-summary"></div>
+  <section class="guide-hero">
+    <div class="eyebrow">上海中考语文核心要求 · 归纳总结 + 思辨输出</div>
+    <h1>把长文章读短，把意思说透。</h1>
+    <p class="hero-desc">上海中考语文阅读（现代文一、现代文二、文言文、古诗词）不考死记空洞术语，核心只看两件事：<strong>能不能准确提炼主干信息</strong>，以及<strong>能不能用原文证据一步步推出有逻辑的结论</strong>。</p>
+    <div class="hero-links">
+      <a class="method-button primary" href="#steps">一、归纳与思辨三步法</a>
+      <a class="method-button" href="#types">二、上海中考四大阅读拆解</a>
+      <a class="method-button" href="#practice">三、两道代表题对照示范</a>
     </div>
   </section>
 
-  <!-- 模块二：底层五动作 -->
-  <section class="method-section" id="core">
-    <span class="eyebrow">STEP 02 · 解决“写了四五行却拿不到分”</span>
-    <h2>语文与全科通用的 5 个底层动作</h2>
-    <p class="lead">做题不是凭感觉写一段话，而是像拆解电路图一样按顺序完成 5 步检查。每丢一道主观题，先标自己断在哪一步。</p>
+  <!-- 板块一：底层归纳总结与思辨三步法 -->
+  <section class="guide-section" id="steps">
+    <div class="section-head">
+      <span class="eyebrow">板块一 · 底层能力</span>
+      <h2>先练好“总结 + 思辨”这三个动作</h2>
+      <p>很多时候不是文章看不懂，而是读完抓不住核心、下笔直接抄原文或套空话。写任何一道主观题前，按顺序走完这三步。</p>
+    </div>
 
-    <div class="core-grid">
-      <article class="method-card">
-        <span class="step">01 / 审题锚定（防跑题 0 分）</span>
-        <h3>动笔前把题干拆成 4 个格子</h3>
-        <p>圈出<strong>对象、范围、问题类型、分值</strong>。上海中考通常 <strong>1 分对应 1 个独立要点</strong>：3 分题若只写了一句话，几乎必漏 1—2 层。</p>
-        <div class="say">口头默念：这道题限定看第____段，问的是____（原因 / 做法 / 作用 / 区别），共____分需要____层意思。</div>
-        <div class="pitfall">12月避坑：语文 Q18 只抓住“孩子气”三个字自由发挥，没有回应题干真正问法，整题 0 分。</div>
+    <div class="steps-grid">
+      <article class="step-card">
+        <span class="step-num">01 / 先读短（练归纳总结）</span>
+        <h3>删枝留干，只抓“谁做了什么、怎么变的”</h3>
+        <p>把每段超过 100 字的描写压成一句 15 字以内的话：<strong>对象 + 关键动作/变化 + 限定条件</strong>。形容词、铺垫和重复例子全部先划掉；几段讲同一层意思时，必须合并。</p>
+        <div class="contrast">
+          <p class="bad"><strong>低分写法（照抄）：</strong>他蹲在车边校正每一根旧辐条，别人催他也不省工序，我赶时间嫌慢……</p>
+          <p class="good"><strong>高分总结（压缩）：</strong>“我”起初嫌他修车慢而心生抱怨，看清缘由后转为理解。</p>
+        </div>
       </article>
 
-      <article class="method-card">
-        <span class="step">02 / 删枝概括（防照抄长段）</span>
-        <h3>给每段贴 5 字标签，同类合并</h3>
-        <p>记叙文压缩成<strong>“起初怎样 → 遇到什么事 → 发现/改变什么 → 结果”</strong>；说明/议论材料压缩成<strong>“对象 + 关键机制/观点 + 限定条件”</strong>。</p>
-        <div class="say">动笔法则：绝不整句照抄原文描写，只提炼主语和核心动词；不同段落讲同一个意思时合并成一点。</div>
-        <div class="pitfall">12月避坑：语文 Q14 与历史 Q17 把材料原话换个词抄一遍，篇幅很长却只给 1—2 分。</div>
+      <article class="step-card">
+        <span class="step-num">02 / 找证据（练客观审辨）</span>
+        <h3>每个判断后面，必须钉上一句原文依据</h3>
+        <p>不能脱离文本空喊“善良、敬业、热爱生活”。先回原文圈出<strong>具体动作细节、转折词（却、竟然）、范围限定词或对比反差</strong>，问自己：哪几个字直接支撑我的判断？</p>
+        <div class="contrast">
+          <p class="bad"><strong>低分写法（空洞贴标签）：</strong>这句话体现了老师傅认真负责、关心学生的高尚品质。</p>
+          <p class="good"><strong>高分落点（抓指纹细节）：</strong>账本里夹着“学生，先骑走”的空白收据，说明他刻意替没带钱的学生留出体面。</p>
+        </div>
       </article>
 
-      <article class="method-card">
-        <span class="step">03 / 证据落点（防空喊品质）</span>
-        <h3>每个判断必须配 1 条“指纹级证据”</h3>
-        <p>不能只写“他很负责/很善良/体现爱国精神”。先找文中<strong>具体动作、细节词、数据或史实</strong>，把它当作证据钉在判断后面。</p>
-        <div class="say">句式骨架：我判断是____，证据是原文写他____（具体动作/数据/史实）。</div>
-        <div class="pitfall">12月避坑：道法大题光写“要创新、要奉献”，没有用材料里的具体行为支撑，8 分只拿 2—3 分。</div>
-      </article>
-
-      <article class="method-card">
-        <span class="step">04 / 补因果桥（最关键拉分步）</span>
-        <h3>打通“证据 → 结论”中间那半句话</h3>
-        <p>写了证据还不等于得分！阅卷老师要看的是<strong>“为什么这个动作/史实/现象，能推出你的结论”</strong>。必须把隐含的那一步写出来。</p>
-        <div class="say">补桥连接词：“这说明他当时……，从而打消了/推动了/体现了……”（物理则写“由公式……可知……”）。</div>
-        <div class="pitfall">12月避坑：语文 Q17 写了比喻却直接跳到“突出了生命如白光”；物理 Q11 写了电阻小直接跳到“断电”。</div>
+      <article class="step-card">
+        <span class="step-num">03 / 补中间步（练思辨深度）</span>
+        <h3>打通“证据 → 心理/道理 → 结论”因果链</h3>
+        <p>丢分重灾区是“写了对一半，但直接跳步”。阅卷要看的是<strong>为什么这个细节或写法，能推出你的结论</strong>；对比两篇材料时，也必须把双方放到同一个维度上比异同。</p>
+        <div class="contrast">
+          <p class="bad"><strong>低分写法（跳步套术语）：</strong>运用比喻修辞，生动形象地突出了生命如同白光一样珍贵。</p>
+          <p class="good"><strong>高分思辨（补因果链）：</strong>先写众人急躁对比他的从容，再借灯照凹坑的动作，点明这份慢是在为他人安全兜底。</p>
+        </div>
       </article>
     </div>
-
-    <article class="method-card" style="margin-top:16px">
-      <span class="step">05 / 分点去重（防写了等于白写）</span>
-      <h3>一层意思写清一个点，绝不车轱辘话凑行数</h3>
-      <p>写完后用笔把答案切开核对：① 有没有两句话其实都在夸同一个词？② 题目问的两件事/两则材料是否都回应到了？③ 语句是否通顺、没有涂改错字（尤其语文默写和英语作文）？</p>
-    </article>
   </section>
 
-  <!-- 模块三：上海中考语文五大板块 -->
-  <section class="method-section" id="shanghai-types">
-    <span class="eyebrow">STEP 03 · 对齐上海中考语文试卷结构（150分拆解）</span>
-    <h2>上海中考语文五大板块：照着这样提炼才拿分</h2>
-    <p class="lead">上海中考非作文共 90 分（积累运用约20分 + 古诗文约20分 + 两篇现代文约38分 + 综合运用约12分）。先把下面五大板块的“常见丢分洞”补住，非作文就能稳步从 26 分回到 55–65 分以上。</p>
+  <!-- 板块二：上海中考语文四大阅读板块 -->
+  <section class="guide-section" id="types">
+    <div class="section-head">
+      <span class="eyebrow">板块二 · 对齐上海中考要求</span>
+      <h2>四大阅读题型：重点考什么、答题怎么站稳</h2>
+      <p>点击切换四类上海中考必考文本，看清每一类题在归纳概括与思辨论证上的拿分关键。</p>
+    </div>
 
-    <details open>
-      <summary>板块一：文学性文本阅读（记叙文/散文，最容易靠“四阶链”抢回 8–10 分）</summary>
-      <p><strong>核心规律：</strong>上海记叙文极少考空洞套话，重点考<strong>① 事件脉络与情感转折、② 关键词句在具体语境中的作用、③ 主旨句/标题深层含义</strong>。</p>
-      <p><strong>赏析/作用题四阶公式：</strong><code>① 技法或表层词义（用了什么描写/修辞，表面写什么）</code> → <code>② 人物此时真实处境/心理（结合前后两段发生了什么）</code> → <code>③ 表达效果或情感变化</code> → <code>④ 联系主旨/结构（若为首尾过渡段则点明伏笔/照应）</code>。</p>
-      <p class="pitfall">切记：先看题目到底问“表达效果”还是“结构作用”，不能所有作用题都背“设置悬念、埋下伏笔、升华主题”。</p>
-    </details>
-
-    <details>
-      <summary>板块二：说明文 / 非连续性多文本阅读（靠“精准比对”拿稳基础分）</summary>
-      <p><strong>核心规律：</strong>上海第一篇现代文常结合科普说明、生活情境、图表数据进行综合判断。答案几乎全在原文，丢分多因<strong>“漏限定词”和“偷换因果/分母”</strong>。</p>
-      <p><strong>三步核查法：</strong>① <strong>核对象与机制</strong>（谁通过什么起作用，例如“减缓热量交换”≠“制冷”）；② <strong>核限定词</strong>（“目前、部分、通常、在……条件下”删掉后范围是否被放大）；③ <strong>核图表口径</strong>（数量 ≠ 比例，样本重叠先算交集，提建议必须针对材料指出的瓶颈）。</p>
-    </details>
-
-    <details open>
-      <summary>板块三：文言文课内外比较阅读（直接救回 12 月 Q10 的 0 分！）</summary>
-      <p><strong>核心规律：</strong>上海中考文言文固定是<strong>“课内 + 课外”对比</strong>，考查实词迁移、精准直译与两篇观点/人物做法对比。</p>
-      <p><strong>1. 实词与翻译：</strong>先把课内高频实词义代回课外句中读一遍是否通顺；直译做到“主语补全 + 关键词（如 乃/虽/以/具/微）不漏 + 倒装语序调顺”。</p>
-      <p><strong>2. 比较问答题（同维度对齐法）：</strong>绝对不能“甲篇写了……，乙篇写了……”各自写一句了事！必须先定一个共同轴：<strong>甲篇怎么看待这件事（做法/态度/原因） ＋ 乙篇怎么看待这件事 ＋ 两者对比揭示了什么道理</strong>。</p>
-      <div class="say">示范（救回12月Q10）：两文都写“忧”，但角度不同——《杞人忧天》写对天地崩塌等虚幻无根据之事的盲目忧虑，讽刺庸人自扰；《生于忧患》写面对真实危机与艰难困苦时的磨炼与警觉（居安思危），强调逆境造就人才与国家长存。</div>
-    </details>
-
-    <details>
-      <summary>板块四：古诗文默写与古诗词鉴赏（先拿稳带★的送分盘）</summary>
-      <p><strong>1. 默写防 0 分：</strong>先用白话过画面顺序再动笔写，专门盯死通假字与同音易错字（如<code>百废具兴、日星隐曜、珍羞直万钱、曾益、拂士、燕脂</code>）。可配合本页所属中心的 <a href="exam2-classical-V1.html">42篇古诗文自测</a> 和已生成的纸质《各年级高频默写冲刺卷》每日 10 分钟过关。</p>
-      <p><strong>2. 诗歌鉴赏三步：</strong>① 圈景物与核心动词；② 翻译成客观画面（绝不硬加诗里没有的情节）；③ 结合题目与注释点明“借什么景/事，抒发对谁的什么情”。</p>
-    </details>
-
-    <details>
-      <summary>板块五：综合运用与作文（把 43 分推上 48–50 分）</summary>
-      <p><strong>1. 综合运用（如 Q3/Q5）：</strong>注意关联词（因果/转折/递进）与宣传语/情境口语表达的对象礼貌度、紧扣材料核心词。</p>
-      <p><strong>2. 作文（对照12月《融入集体生活》43/60）：</strong>字数够、事件完整是保底 42–44 分的基础；想冲 48+，不要一篇文章塞进两件平淡流水事，改为<strong>“只详写 1 件最具体的集体协作微片段（把动作细节、起初犹豫与后来被带动写足） + 另一件事一笔带过 + 卷面少涂改”</strong>。</p>
-    </details>
-  </section>
-
-  <!-- 模块四：全学科联合迁移工作台 -->
-  <section class="method-section" id="transfer">
-    <span class="eyebrow">STEP 04 · 语文带全科一起涨分</span>
-    <h2>全学科“归纳—总结—思辨输出”联合工作台</h2>
-    <p class="lead">点击下面各学科标签，直接对照你 12 月月考中的真实失分原型，看清同一套思维骨架怎样换到历史、道法、理化、跨学科和英语里。</p>
-
-    <div class="transfer-lab">
-      <div class="subj-tabs" id="subj-tabs"></div>
-      <div id="subj-body"></div>
+    <div class="type-panel">
+      <div class="type-tabs" id="type-tabs" role="tablist" aria-label="上海中考语文阅读四大板块"></div>
+      <div class="type-content" id="type-content"></div>
     </div>
   </section>
 
-  <!-- 模块五：6道交互式实战闯关 -->
-  <section class="method-section" id="drills">
-    <span class="eyebrow">STEP 05 · 不看不练等于零</span>
-    <h2>6 关实战改写闯关（对应 12 月月考最痛 6 道失分题）</h2>
-    <p class="lead">每关先做 1 步诊断选择题找准病灶，再在文本框里亲自把废话删掉、把因果桥补上，点击“核对采分点”查看命中情况（作答进度自动保存在本机）。</p>
+  <!-- 板块三：两道核心示范与对照练习 -->
+  <section class="guide-section" id="practice">
+    <div class="section-head">
+      <span class="eyebrow">板块三 · 一看就会的对照示范</span>
+      <h2>用 2 道典型题，亲手把“废话”改成分</h2>
+      <p>不搞题海，先看透最有代表性的两道题：一题练现代文“压缩 + 因果赏析”，一题练文言文“同维度对比思辨”。</p>
+    </div>
 
-    <div class="drill-progress">
+    <div id="demo-list" class="demo-list"></div>
+
+    <div class="next-banner">
       <div>
-        <strong id="drill-count">已完成 0 / 6 关</strong>
-        <span class="muted" style="margin:0 0 0 10px;">建议两天刷完一轮，每关只花 4 分钟</span>
+        <strong>方法看完，马上去做 30 天 AI 逐点评分训练</strong>
+        <p>已取消昵称与口令门槛，打开即可直接开练。每天 1 篇短文 + 2 题独立测试，DeepSeek 按上海中考采分点逐项反馈。</p>
       </div>
-      <progress id="drill-bar" max="6" value="0"></progress>
+      <div class="banner-actions">
+        <a class="method-button primary" href="ai-sprint-V4.html">进入 30 天 AI 阅读测试 →</a>
+        <a class="method-button" href="exam2-classical-V1.html">去背 42 篇高频古诗文</a>
+      </div>
     </div>
-
-    <div id="drills-wrap"></div>
-  </section>
-
-  <!-- 模块六：每日15分钟与考前自查 -->
-  <section class="method-section" id="daily">
-    <span class="eyebrow">STEP 06 · 落地到每天 15 分钟</span>
-    <h2>不加总时长，换掉低效“干读”</h2>
-    <div class="routine">
-      <article>
-        <b>3 分钟 · 剥壳</b>
-        <h3>读题干＋缩长句</h3>
-        <p>圈出题干四要素，在材料里用笔划掉修饰枝叶，给每段写 5 字标签。</p>
-      </article>
-      <article>
-        <b>4 分钟 · 动笔</b>
-        <h3>先口述因果再落笔</h3>
-        <p>先嘴里顺一遍“结论+证据+为什么支持”，再写出来，禁止照抄长段。</p>
-      </article>
-      <article>
-        <b>4 分钟 · 核对</b>
-        <h3>按采分点抓缺口</h3>
-        <p>红笔圈出“缺证据 / 跳中间步 / 跑偏 / 漏分点”，把最关键的一句重写一遍。</p>
-      </article>
-      <article>
-        <b>4 分钟 · 跨科</b>
-        <h3>带到当天历史或道法</h3>
-        <p>做完语文顺手检查当天 1 道历史/道法/物理说理题，是不是又在抄材料或跳步。</p>
-      </article>
-    </div>
-
-    <article class="worked" id="selfcheck">
-      <h3>考前与平时作答自查清单（勾选可自动保存）</h3>
-      <p class="muted" style="margin:4px 0 10px;">写完任何一道大题，花 20 秒扫一遍这 5 项，能直接挽回至少 15–20 分冤枉分。</p>
-      <div class="checks">
-        <label><input type="checkbox" data-chk="c1"> 1. 审题：我回应了题干限定的段落范围、对象和问法（如原因/作用/区别），没偏题。</label>
-        <label><input type="checkbox" data-chk="c2"> 2. 提炼：我删掉了修饰细节，每段压缩出了主干，不是整句照抄材料。</label>
-        <label><input type="checkbox" data-chk="c3"> 3. 证据：每个判断后面都跟着原文具体行为、数据、准确史实或教材核心观点。</label>
-        <label><input type="checkbox" data-chk="c4"> 4. 因果桥：我没有跳步，写清了“证据如何证明结论 / 原理如何导致结果”。</label>
-        <label><input type="checkbox" data-chk="c5"> 5. 分点：按分值分成不同维度作答，删掉同义重复，比较题用了同一对比维度。</label>
-      </div>
-      <div class="hero-actions">
-        <button type="button" class="method-button" id="reset-checks">清空本次自查</button>
-        <a href="ai-sprint-V4.html" class="method-button primary">去 AI 阅读训练做实战题 →</a>
-        <a href="exam2-classical-V1.html" class="method-button">去刷 42 篇古诗文自测</a>
-      </div>
-    </article>
   </section>
 
   <footer>
-    <span>语文核心提炼与跨科思辨方法工作台 V4.2 · 结合 2026.12 月考实证诊断重构</span>
+    <span>上海中考语文阅读理解与思辨总结指南 · 精简实战版</span>
     <a href="chinese.html">返回语文复习中心 ↗</a>
   </footer>
 </main>

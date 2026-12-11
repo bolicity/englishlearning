@@ -1,443 +1,245 @@
 'use strict';
 
-/* 1. 长句“剥壳压缩器”数据 */
-const PEEL_CASES = [
-  {
-    id: 'literary',
-    label: '例1 · 记叙文长句剥壳（对应12月Q14/Q17）',
-    question: '问：管理员动作很慢，“我”的态度为什么会从“嫌弃催促”变成“主动帮忙”？',
-    segments: [
-      { text: '每天放学人潮拥挤的时候，', kind: 'fluff' },
-      { text: '我', kind: 'backbone' },
-      { text: '起初很嫌', kind: 'logic' },
-      { text: '穿着灰旧工装的', kind: 'fluff' },
-      { text: '管理员擦楼梯扶手', kind: 'backbone' },
-      { text: '磨磨蹭蹭太慢，', kind: 'backbone' },
-      { text: '心里还催促着他快点走开；', kind: 'fluff' },
-      { text: '直到那天蹲下系鞋带才', kind: 'fluff' },
-      { text: '发现', kind: 'logic' },
-      { text: '他每擦完短短一截，就会掏出小扳手', kind: 'fluff' },
-      { text: '拧紧松动螺丝并在隐患处系上红布提醒检修。', kind: 'backbone' },
-      { text: '于是', kind: 'logic' },
-      { text: '我默默收起焦躁，', kind: 'fluff' },
-      { text: '明白他是在保障大家安全，主动帮他搬工具。', kind: 'backbone' }
-    ],
-    tagSummary: '【主干压缩】起初嫌慢 → 发现其逐段拧螺丝、标记隐患（实为保障安全） → 态度由催促转为理解并帮忙。',
-    takeaway: '做上海现代文概括/原因题：删掉时间、衣着、动作细枝（灰层），把“起初如何 → 发现什么 → 明白什么原因 → 最终如何”四块连成一句话，绝对不能只答“因为管理员很负责”。'
-  },
+const SHANGHAI_TYPES = [
   {
     id: 'expository',
-    label: '例2 · 说明文/多材料边界核查',
-    question: '问：某同学总结“这款保温袋能持续制冷，所有食材都能放里面长期保鲜”，哪里错？',
+    aliases: ['expository', 'materials'],
+    label: '现代文一 · 说明与非连续文本',
+    tag: '上海中考约 18–20 分 · 靠核查拿稳分',
+    examFocus: [
+      '概括说明对象的核心特征与工作机制',
+      '判断选项或表述是否“偷换范围、绝对化、混淆条件”',
+      '结合多则材料/数据提出有针对性的改进建议'
+    ],
+    methodFocus: [
+      '<strong>总结公式：</strong>对象 + 核心机制 + 生效条件（缺了条件就容易算错或答偏）。',
+      '<strong>思辨防坑：</strong>盯紧“部分、目前、主要、在……情况下”等限定词，区分“减缓变化”和“完全消除”。',
+      '<strong>多材料/图表：</strong>先看统计口径和样本是否重叠（交集必须扣除），提建议必须一一回应材料点出的瓶颈。'
+    ],
+    sample: '<strong>满分示范：</strong>有人说“保温袋能让冷饮更冰”，为什么不准确？——因为保温袋本身<strong>没有制冷功能</strong>（机制），它只能通过隔热层<strong>减缓内外热量交换</strong>（实际作用），从而延缓低温食物升温，且必须封口严密才有效（条件）。'
+  },
+  {
+    id: 'literary',
+    aliases: ['literary'],
+    label: '现代文二 · 记叙文与散文',
+    tag: '上海中考约 20–22 分 · 靠因果链拉分',
+    examFocus: [
+      '概括事件脉络或人物态度/心理的前后变化',
+      '赏析关键句段（描写/修辞）的语境表达效果',
+      '理解标题深层含义或结合全文做思辨评析'
+    ],
+    methodFocus: [
+      '<strong>概括公式：</strong>用“起初怎样 → 遇到何事触发 → 后来心态或做法怎么变”串线，不照抄细碎动作。',
+      '<strong>赏析四阶链：</strong>① 写了什么表层内容/手法 → ② <strong>人物此时真实的处境与心理变化（核心中间步，最不能省）</strong> → ③ 表达了什么情感 → ④ 照应标题或铺垫下文。',
+      '<strong>思辨题防跑偏：</strong>题目问“你怎样看”，必须先站定基于原文的立场，再用文中两处细节对比作证，不脱离文本空抒情。'
+    ],
+    sample: '<strong>满分示范：</strong>不要只写“用细节描写生动写出了他很认真”，而要写：文中描写他<strong>反复校正旧辐条却不加价</strong>（细节），结合后文发现的空白收据（语境），写出他<strong>并非执拗拖延，而是在替学生省钱并顾全对方体面</strong>（中间心理与因果），因此前文的抱怨才显得惭愧。'
+  },
+  {
+    id: 'classical',
+    aliases: ['classical'],
+    label: '文言文 · 课内外对比与思辨',
+    tag: '上海中考约 14–16 分 · 同维度比才不丢分',
+    examFocus: [
+      '课内重要实词义项准确迁移到课外短文',
+      '省略句、倒装句及关键虚词的精准直译',
+      '课内 + 课外两文人物做法、观点或寓意的比较辨析'
+    ],
+    methodFocus: [
+      '<strong>直译三动作：</strong>补出省略的主语（谁干的）→ 译准关键词与通假字（如 具/曾/衡/拂）→ 把倒装语序调顺，不硬编古人没写的话。',
+      '<strong>对比题救命法则：</strong>绝不能“甲文讲……乙文讲……”各写一句了事！必须先定<strong>同一比较维度</strong>：两篇围绕同一核心词（如“忧 / 劝 / 治”），各自具体指什么、原因有何不同、共同揭示什么道理。'
+    ],
+    sample: '<strong>满分示范：</strong>比较《杞人忧天》与《生于忧患》中“忧”的不同——两文虽都谈“忧”，但性质相反：前者讽刺对“天崩地坠”等<strong>虚妄之事的盲目空忧</strong>（无实据、纯自扰）；后者强调面对<strong>真实磨难与国家危机时的警觉担当</strong>（居安思危、逆境造就人才）。'
+  },
+  {
+    id: 'poetry',
+    aliases: ['poetry'],
+    label: '古诗词鉴赏 · 画面与情感推导',
+    tag: '上海中考约 4–6 分 · 靠客观画面落点',
+    examFocus: [
+      '用白话概括诗句描绘的画面或场景变化',
+      '赏析诗眼（某个动词或形容词）的表达效果',
+      '由景物、动作推导出诗人的真实情感与志向'
+    ],
+    methodFocus: [
+      '<strong>画面概括：</strong>老实串出“时间/地点 + 景物 + 人物动作”，不要把诗里没写的情节脑补进去。',
+      '<strong>炼字+思辨：</strong>先把字在诗里的本来画面说准，再说明这个动作或状态<strong>反衬或凸显</strong>了人物什么心情，最后结合题目、注释点明主旨。'
+    ],
+    sample: '<strong>满分示范：</strong>“归客未言行路苦，先扶邻叟过苔痕”——前句先用“未言”压住自身奔波劳顿，后句立刻接“先扶”这一动作，通过先人后己的行动反差，写出归乡游子朴实温厚的善意。'
+  }
+];
+
+const DEMO_CASES = [
+  {
+    id: 'demo1',
+    badge: '示范 01 · 现代文“压缩主干 + 赏析补因果”',
+    title: '读下面片段，回答：文段结尾“灯光照住路口凹坑”这一细节有什么表达作用？（3分）',
     segments: [
-      { text: '这款专为短途配送设计的', kind: 'fluff' },
-      { text: '新型铝箔保温袋，', kind: 'backbone' },
-      { text: '主要是', kind: 'fluff' },
-      { text: '通过低导热发泡夹层减缓内外热量交换，', kind: 'backbone' },
-      { text: '在', kind: 'fluff' },
-      { text: '配合冰袋使用的相同常温条件下，', kind: 'logic' },
-      { text: '可使部分生鲜食材的低温状态延长4小时左右，', kind: 'backbone' },
-      { text: '但它', kind: 'logic' },
-      { text: '本身', kind: 'fluff' },
-      { text: '并不具备主动制冷能力。', kind: 'backbone' }
+      { text: '①起初我赶时间，嫌门口修车摊陈师傅补胎手续太慢，认为多出的工序全是折腾。', type: 'plain' },
+      { text: '②直到看见他账本里夹着写有“学生，先骑走”的空白收据，', type: 'core' },
+      { text: '才明白', type: 'logic' },
+      { text: '那些慢动作是在为学生省钱、留体面。', type: 'core' },
+      { text: '③临走时，暮色已深，路旁的行道树影子拉得很长，街角刚好走过几个放学的中学生。', type: 'plain' },
+      { text: '④陈师傅没有急着收拾工具，而是伸手把工作灯转向路口，让光圈恰好照住我车轮前方那一块低洼凹坑。', type: 'core' }
     ],
-    tagSummary: '【限定与机制】原理：低导热减慢热交换（非主动制冷）；边界条件：需配冰袋、仅针对“部分”生鲜、时长约4小时。',
-    takeaway: '上海中考说明文与非连续阅读高频坑点：把“减缓升温”偷换成“制冷”，把“部分/约4小时/需配冰袋”偷换成“全部/长期/无条件”。读句先圈“但、部分、在……条件下”。'
+    weak: '<strong>0–1 分常见写法（只贴标签、缺因果链）：</strong><br>这里用了细节描写，生动形象地写出了陈师傅很细心、非常关心我，表达了我对他的感激之情，照应了文章标题。',
+    strong: '<strong>3 分满分思辨写法（事实 + 心理处境 + 深层作用）：</strong><br>① <strong>紧扣动作细节：</strong>结尾写他临别特地把灯转向路口凹坑，不言自明地替骑车人消除隐患（1分）；<br>② <strong>补出前后心境反差：</strong>与前文“我嫌他慢”形成对照，印证他一向的细致与替他人着想，并非做表面功夫（1分）；<br>③ <strong>点明主旨升华：</strong>使“我”从怨怪转为主动反思，照应标题“最后一盏灯”，凸显朴素善意的温暖力量（1分）。'
   },
   {
-    id: 'history',
-    label: '例3 · 历史/道法材料题提取（对应12月历史Q17、道法Q5）',
-    question: '问：材料一讲15世纪文艺复兴，材料二讲1689《权利法案》，材料三讲18世纪60年代工业革命，怎样防止写成流水账？',
+    id: 'demo2',
+    badge: '示范 02 · 文言文“同维度对比思辨”（救回 0 分题）',
+    title: '《杞人忧天》与《生于忧患，死于安乐》都写到“忧”，两者内涵有什么本质区别？（3分）',
     segments: [
-      { text: '15—16世纪起源于意大利的', kind: 'fluff' },
-      { text: '文艺复兴以人文主义解放了人的思想，', kind: 'backbone' },
-      { text: '为资产阶级兴起奠定思想基础；', kind: 'logic' },
-      { text: '1689年英国议会通过的', kind: 'fluff' },
-      { text: '《权利法案》以法律限制王权确立君主立宪制，', kind: 'backbone' },
-      { text: '提供制度保障；', kind: 'logic' },
-      { text: '18世纪60年代率先开始的', kind: 'fluff' },
-      { text: '工业革命以机器大生产极大提升生产力，', kind: 'backbone' },
-      { text: '最终巩固资本主义统治。', kind: 'logic' }
+      { text: '【甲】杞国有人忧天地崩坠，身亡所寄，废寝食者。', type: 'core' },
+      { text: '……晓之者曰：“天，积气耳，亡处亡气。若屈伸呼吸，终日在天中行止，奈何忧崩坠乎？”', type: 'plain' },
+      { text: '【乙】故天将降大任于是人也，必先苦其心志……', type: 'plain' },
+      { text: '然后知生于忧患而死于安乐也。', type: 'core' }
     ],
-    tagSummary: '【跨材提炼】总观点：思想解放、制度确立与技术革新共同推动资本主义制度的建立与巩固。三则材料分别从“思想—制度—经济”三个维度提供支撑。',
-    takeaway: '12月历史 Q17 扣 5 分就是因为只抄了黑字事件本身（哪年发生什么），漏掉了绿字“这事件对总观点起了什么作用”。先写一句总观点，再把每条材料压缩成“事件 + 作用”。'
+    weak: '<strong>0 分常见写法（各说各话，未建同一比较维度）：</strong><br>甲文写了杞国人整天担心天塌下来睡不着觉，别人去劝他；乙文写了人要经历很多苦难才能成才，最后说出“生于忧患而死于安乐”。<br><em>阅卷判定：只各自复述文意，没有回答“两者的本质区别”在哪里。</em>',
+    strong: '<strong>3 分满分思辨写法（先立同一把尺子，再分点对比）：</strong><br>① <strong>共同维度点题：</strong>两文虽都涉及“忧”，但所“忧”的对象、真实性与意义截然不同（1分）；<br>② <strong>析甲之“忧”：</strong>杞人之“忧”针对天地崩塌等<strong>没有现实依据的虚幻之患</strong>，是庸人自扰、消耗精力（1分）；<br>③ <strong>析乙之“忧”：</strong>《生于忧患》之“忧”针对<strong>真实的困境、苦难与国家危机</strong>，旨在警醒人们磨炼意志、居安思危，逆境方能成才与保国（1分）。'
   }
 ];
 
-/* 2. 全学科迁移工作台数据 */
-const TRANSFER_SUBJECTS = [
-  {
-    id: 'chinese',
-    tab: '语文阅读/文言',
-    formula: '【核心公式】题干问的判断（结论） + 原文具体动作/词句（证据） + 联系语境说明“为什么支持”（因果桥）',
-    badTitle: '12月月考实考典型低分（Q10 0分 / Q17 2分）',
-    badText: '【Q17低分特征】写了五大行，套“作者运用比喻修辞手法，将……比作白光，突出了生命自由如白光”。【Q10 0分特征】各自复述甲文讲杞人怕天塌、乙文讲生于忧患，没有对比点。',
-    whyBad: '① 赏析直接背套话“比喻+突出主旨”，没有联系前后文具体写“此时人物为什么被感动/为什么这样比喻”；② 比较阅读没建立“同一比较轴”。',
-    goodTitle: '上海中考采分重构写法',
-    goodText: '【赏析3步】① 词句本义/手法（把……比作……）→ ② 写出此处特定状态（在主人公经历困境后，这一幕带来希望/触动）→ ③ 联系主旨（表现坚韧/温暖）。\n【文言比较】先定共同维度“对待忧患的态度与原因”：甲文《杞人忧天》写毫无根据的瞎操心（庸人自扰）；乙文《生于忧患》写清醒认识磨难对个人和国家的砥砺价值（居安思危）。'
-  },
-  {
-    id: 'history',
-    tab: '历史小论文 (7分)',
-    formula: '【核心公式】总论点（一句点明规律/趋势） + 史实A（谁/何时/何事）＋如何证明论点 + 史实B＋如何证明论点 + 总结提升',
-    badTitle: '12月月考 Q17 实考做法（7分扣5分，仅得2分）',
-    badText: '“材料一在15、16世纪文艺复兴推动了思想解放……；材料二《权利法案》限制王权……；材料三18世纪60年代工业革命开始成为日不落帝国。”',
-    whyBad: '没有先亮明“贯穿三则材料的中心观点”，而是把三段材料拆开当简答题复述一遍；材料与材料之间没有逻辑联系，变成“抄材料流水账”。',
-    goodTitle: '7分满分思辨脚手架',
-    goodText: '【观点】思想解放、制度革新与科技进步相互促进，推动近代西方资本主义社会的确立与发展。\n【论述】首先，15—16世纪文艺复兴宣传人文主义，打破教会神权束缚，为资本主义发展提供思想条件；其次，英国通过资产阶级革命并颁布《权利法案》确立君主立宪制，为经济发展提供政治制度保障；在此基础上，18世纪60年代工业革命开展，机器生产极大提高生产力，使资本主义制度最终确立并巩固。'
-  },
-  {
-    id: 'daofa',
-    tab: '道法材料分析 (8分)',
-    formula: '【核心公式】教材核心观点（精准术语） + 材料具体事实（短句裁剪，不整段抄） + 挂钩解释（材料行为如何体现该观点/有何意义）',
-    badTitle: '12月月考 Q5/Q7 实考做法（各8分，分别扣6分、5分）',
-    badText: '“要坚定理想信念、坚持科技第一生产力、增强创新意识、提高个人素质……青年应该发扬奉献精神、为国家作贡献。”（或整句摘抄材料数据却不点出教材考点）',
-    whyBad: '两张皮：要么脱离材料把道德大词堆满，要么只抄材料里的年份和事实，没有指出“这一事实体现了教材哪一条原理”。',
-    goodTitle: '8分材料题三步挂钩写法',
-    goodText: '① 找准主体与行为（材料中科研团队/青年人做了什么具体选择）；\n② 配对教材考点（如：体现“创新是引领发展的第一动力 / 坚持科教兴国战略”或“将个人理想融入国家需要、践行敬业与爱国”）；\n③ 写连接句：“材料中‘……’的做法，正是履行/践行了……，这有利于推动国家……发展。”（不同角度分点标①②③）'
-  },
-  {
-    id: 'science',
-    tab: '物理 / 化学 / 跨学科说理',
-    formula: '【核心公式】条件与变量控制（在……不变/前提下） → 观察到的现象/数据变化 → 依据的科学原理/公式 → 必然结论',
-    badTitle: '12月月考失分原型（物理Q11扣3分 / 跨学科Q30留白扣4分）',
-    badText: '“电阻减小，电流变大，保护电路。”（省略了哪个电阻、哪部分电压不变、为什么电流大就能触发开关/保护电路）或直接留白。',
-    whyBad: '理工科心里知道大概趋势，但落笔跳掉了中间两步“控制条件”和“因果链条”，导致阅卷看不到采分关键词。',
-    goodTitle: '严密因果四步模板',
-    goodText: '【物理电路说理】① 电路结构与不变条件（电源电压 U 不变，两电阻串联/并联）；② 物理量变化链（某物理量变大→敏感电阻阻值变小→总电阻变小→由 I=U/R 知电流变大）；③ 装置结果（电磁铁磁性增强，吸下衔铁断开/接通电路）。\n【跨学科图表题】先读横纵坐标与单位 → 写出“随着 A 增大，B 先……后……”趋势 → 结合生物/地理原理说明原因。'
-  },
-  {
-    id: 'english',
-    tab: '英语任务阅读与写作',
-    formula: '【核心公式】中文先核对“题干问什么+完整逻辑” → 回英文检查“主谓一致 + 时态 + 句界（禁止Because孤立成句）”',
-    badTitle: '12月月考英语写作实考问题（作文扣8分 / 73题扣2.5分）',
-    badText: '“I think the second poster is better... Because it describes the Dragon Boat Festival. On this day, people usually held dragon boat race... I think Chinese culture meaning is attract more people...”',
-    whyBad: '想法本身能表达，但存在 3 类显性硬伤：① Because 单独成句（从句残缺）；② 一般习惯动作误用过去式 held，race 漏复数；③ is attract 系动词后直接接动词原形。且仅讲第二张好，未对比第一张为何稍逊。',
-    goodTitle: '稳妥升格改写（不硬套长难句，先把每句写对）',
-    goodText: '“I prefer the second poster because it clearly introduces the Dragon Boat Festival. On this day, people usually hold dragon boat races and eat zongzi to remember Qu Yuan. Compared with the first poster, it uses vivid pictures to show traditional culture, which helps more students understand Chinese customs.”'
-  }
-];
+function renderTypeTabs() {
+  const tabsEl = document.getElementById('type-tabs');
+  const contentEl = document.getElementById('type-content');
+  if (!tabsEl || !contentEl) return;
 
-/* 3. 交互闯关训练题（6道，针对语文+跨学科实考痛点） */
-const DRILLS = [
-  {
-    id: 'd1',
-    tag: '第1关 · 语文长段提炼',
-    title: '把 80 字叙事压缩成 25 字“转折+核心原因”',
-    prompt: '原文片段：“周末社区打扫积雪，起初我嫌寒风刺骨、同学分工又慢，手冻得直想躲进楼道；可看到原本互不相识的邻居也拿来铁锹，大家踩着齐膝深的雪互相搭把手，半小时就把主干道清通了，我心里突然觉得热乎乎的。”\n题目：结合文段，概括“我”心态转变的直接原因。（限30字内）',
-    diagQ: '如果写“因为我参加了集体活动，学会了坚持，觉得很温暖”，主要毛病是什么？',
-    options: [
-      { text: 'A. 字数太少，应该把“寒风刺骨、齐膝深的雪”都抄进去', ok: false, msg: '错。概括题不能堆砌环境描写细节，越抄越容易漏主干。' },
-      { text: 'B. 用空洞套话“学会了坚持”代替原文的具体事实（邻居加入、合力半小时清通主干道）', ok: true, msg: '判断准确！原文让“我”心里变热的直接原因，是看到邻居加入、大家合力很快清通主干道，而不是空洞的“学会坚持”。' },
-      { text: 'C. 没有使用比喻、拟人修辞手法', ok: false, msg: '错。概括原因题只需要讲清“什么事实引发了转变”，不需要加修辞。' }
-    ],
-    hint: '【答题骨架】看见……（事实1）＋ 大家合力……（事实2），体会到集体的力量（改变原因）。',
-    keywords: ['邻居', '帮忙', '合力', '合作', '清通', '力量', '温暖'],
-    model: '看到邻居主动加入、大家合力很快清通主干道，让“我”感受到了团结互助的集体力量。',
-    rubric: '采分点：① 具体事件（邻居加入/大家合力清通主干道）；② 心理触动本质（感受到互助或集体力量）；③ 删除环境铺垫，不超字数。'
-  },
-  {
-    id: 'd2',
-    tag: '第2关 · 语文赏析去空话（救回 Q17）',
-    title: '把“套修辞空话”改成“语境因果赏析”',
-    prompt: '语境片段：连续三次实验失败后，林川正想把草稿揉掉，却无意看见实验台角上师兄留下的旧便签——“数据报错时，先笑一笑再重查第三步”。林川停下动作，把纸轻轻抚平，贴在了电脑屏幕边。\n题目：赏析“林川停下动作，把纸轻轻抚平”中加点动作描写的作用。（3分）',
-    diagQ: '某同学答：“运用动作描写，写出了林川很仔细，突出了他对科学的严谨。” 这句话为什么只能拿 1 分？',
-    options: [
-      { text: 'A. 脱离“三次失败想放弃、看见师兄便签”这一具体处境，贴错了“仔细严谨”标签', ok: true, msg: '命中要害！离开上下文直接贴标签，是 12 月 Q17 只拿 2 分的根本原因。“停下、抚平”在这里不是仔细，而是被鼓励后的释然与重新振作。' },
-      { text: 'B. 没有点出“停下、抚平”属于动词', ok: false, msg: '不关键。即使点了动词，后面解释脱离语境照样拿不到分。' },
-      { text: 'C. 应该先介绍林川的生平背景', ok: false, msg: '错。赏析只紧扣本句和相邻上下文语境。' }
-    ],
-    hint: '【四阶链提示】① 动作体现当时情绪转折 → ② 为什么停下并抚平（看见便签受到鼓舞，打消放弃念头） → ③ 表现人物重拾信心与对师兄鼓励的珍视。',
-    keywords: ['放弃', '鼓励', '鼓舞', '便签', '信心', '振作', '珍视'],
-    model: '“停下”“抚平”两个动作写出了林川打消放弃念头、内心逐渐平静的过程（1分）；结合前文三次失败与师兄便签的语境，表现了他受到鼓励后重拾信心，以及对师兄指引的珍视（2分）。',
-    rubric: '采分点：① 准确还原状态变化（从想揉掉到停下抚平，心情平复）；② 紧扣上下文因果（因师兄便签受到鼓励）；③ 情感/品质落点（重拾信心、珍视鼓励）。'
-  },
-  {
-    id: 'd3',
-    tag: '第3关 · 文言同维度比较（救回 Q10）',
-    title: '建立同一比较轴：《杞人忧天》vs《生于忧患，死于安乐》',
-    prompt: '12月月考第10题重演：甲文《杞人忧天》写“忧天地崩坠”，乙文《生于忧患，死于安乐》写“生于忧患”。请用 2 句话说明两篇文章对待“忧”的本质区别。（3分）',
-    diagQ: '为什么 Owen 12月这道题拿到 0 分？',
-    options: [
-      { text: 'A. 忘记翻译“崩坠”的意思', ok: false, msg: '词义只是基础，不是 0 分主因。' },
-      { text: 'B. 只各自复述了一句“天会不会塌”和“逆境”，没有用同一把尺子指出“忧的依据是否合理、效果是好是坏”', ok: true, msg: '完全正确！比较阅读必须先定比较轴：① 忧什么（虚无空想 vs 现实危机）；② 作用如何（徒增烦恼 vs 激励成长/保国长存）。' },
-      { text: 'C. 没有背出《列子》作者名字', ok: false, msg: '错，文学常识不在此题采分点里。' }
-    ],
-    hint: '【同维度对比】甲文的“忧”是____（根据/结果）；而乙文的“忧患”是____（面对什么/起到什么作用）。',
-    keywords: ['无根据', '盲目', '庸人自扰', '现实', '磨炼', '激励', '居安思危', '生存'],
-    model: '甲文中的“忧”是没有科学根据的瞎操心（庸人自扰），只会让人徒增烦恼、废寝忘食；而乙文中的“忧患”指面对真实困境与危机时的警觉与磨炼，能够激发人振作、促使国家长治久安（居安思危）。',
-    rubric: '采分点：① 甲文定性（无根据/空想的忧虑、消极内耗）；② 乙文定性（现实困境/忧患意识、积极磨炼与居安思危）；③ 形成明确对比。'
-  },
-  {
-    id: 'd4',
-    tag: '第4关 · 历史小论文思辨（救回历史 Q17 5分）',
-    title: '从“抄三段材料”升级为“观点 + 史论结合”',
-    prompt: '给定三条史实：① 15—16世纪文艺复兴；② 1689年英国《权利法案》；③ 18世纪60年代英国工业革命。\n任务：不要照抄年份，写出【一句总观点】+【一条把史实②挂钩到总观点的论证句】。',
-    diagQ: 'Owen 12月历史第17题写了满满六行却扣 5 分，问题出在哪？',
-    options: [
-      { text: 'A. 字体太潦草导致没看清', ok: false, msg: '不是主因，试卷扫描清晰，主要是结构缺“总论点”和“论证连接”。' },
-      { text: 'B. 只写“材料一……材料二……材料三……”流水账，没有总领观点，也没说明每件史实如何证明观点', ok: true, msg: '精准命中！历史小论文第一分就是“明确的中心论点”，后面每条史实都必须接一句“……从而促进了……”。' },
-      { text: 'C. 没有把工业革命的时间写到月份', ok: false, msg: '错，中考不要求背月份，要的是史实与论点的逻辑关系。' }
-    ],
-    hint: '【思辨骨架】总观点：多种因素共同推动资本主义发展/社会进步。论证：英国颁布《权利法案》，确立了……制度，为……提供了政治保障。',
-    keywords: ['资本主义', '推动', '确立', '君主立宪', '限制王权', '保障', '制度'],
-    model: '【总观点】思想解放、制度确立与技术创新共同推动了近代资本主义的兴起与巩固。【论证示范】英国通过《权利法案》以法律形式限制王权，确立了君主立宪制，为英国资本主义发展与后来的工业革命提供了稳定的政治制度保障。',
-    rubric: '采分点：① 给出包含几大要素关系的明确总观点；② 史实准确（《权利法案》/限制王权/君主立宪）；③ 明确写出“提供制度保障/推动发展”的因果论证句。'
-  },
-  {
-    id: 'd5',
-    tag: '第5关 · 道法材料配对（救回道法 Q5/Q7）',
-    title: '甩掉空话大词，完成“材料事实 ↔ 教材观点”配对',
-    prompt: '材料情境：“青年科研团队扎根海岛十年，攻克海水淡化膜技术难题，打破国外长期垄断，使海岛居民喝上低成本淡水。”\n任务：从创新/梦想/责任任选两个角度，用“教材观点 + 材料对应 + 意义”格式写 2 点分析。',
-    diagQ: '为什么考场写“青年要努力学习、坚持创新、为国奉献”往往只给 2 分（满分 8 分）？',
-    options: [
-      { text: 'A. 因为只喊了空洞口号，既没点出精确教材原理（如自主创新/将个人理想融入国家需要），也没结合材料具体行为分析', ok: true, msg: '对！道法阅卷按“教材核心词 + 材料提取句 + 影响意义”踩点给分，光喊口号不扣材料必丢大半分。' },
-      { text: 'B. 因为没有引用习近平总书记原话', ok: false, msg: '不需要逐字背长引语，准确用教材核心观点即可。' },
-      { text: 'C. 因为字数没写满答题卡格子', ok: false, msg: '错，道法得分看要点完整度和准确度，不看堆砌字数。' }
-    ],
-    hint: '【配对公式】① 创新驱动/自立自强 + “攻克技术打破垄断” + 增强自主创新能力/惠及民生；② 敬业奉献/个人梦与国家需要结合 + “扎根十年”。',
-    keywords: ['创新', '自立自强', '垄断', '民生', '奉献', '理想', '责任', '国家'],
-    model: '① 坚持自主创新（科教兴国）：团队攻克膜技术难题打破垄断，说明提升关键核心技术自主创新能力才能把发展主动权握在自己手里，增进民生福祉；\n② 勇担时代责任、爱岗敬业：他们扎根海岛十年默默攻关，体现了将个人理想融入国家与人民需要、在奋斗中实现人生价值的担当精神。',
-    rubric: '采分点：① 分点作答；② 准确说出教材概念（自主创新/担当责任/民生）；③ 每一点都有对应材料动作支撑。'
-  },
-  {
-    id: 'd6',
-    tag: '第6关 · 物理与跨学科说理（救回物理 Q11 / 跨学科 Q30）',
-    title: '补全中间两步，写严密“条件→现象→原理→结论”',
-    prompt: '物理情境：过载保护装置中，保护电阻 R₀ 与电磁铁线圈串联接入电压不变的家庭控制电路；R₀ 为热敏电阻，温度升高时阻值急剧减小。当电流增大到一定值时，衔铁被吸下从而切断主电路。\n题目：请用严密的因果链说明线路过热时该装置如何自动断电。（3分）',
-    diagQ: '如果只写“温度升高，电阻变小，电流变大，自动断电”，考场会扣掉哪部分分？',
-    options: [
-      { text: 'A. 漏掉了“电源电压 U 不变”的前提，以及“由 I=U/R 知电流变大 → 电磁铁磁性增强吸引衔铁”的中间原理链', ok: true, msg: '非常精准！12月物理 Q11 扣 3 分正是漏了前提条件与中间电磁原理过渡。' },
-      { text: 'B. 漏掉了画出电路图', ok: false, msg: '文字说理题不要求画图，重点在逻辑步步推进。' },
-      { text: 'C. 应该写上“体现了安全用电的重要性”', ok: false, msg: '错，物理题不写情感价值观套话，只看科学逻辑链。' }
-    ],
-    hint: '【四步因果】前提（电源电压不变）→ 电阻变化（总电阻减小）→ 公式推电流（I=U/R 电流增大）→ 现象结果（电磁铁磁性增强吸下衔铁断电）。',
-    keywords: ['电压不变', '串联', '总电阻', '减小', '增大', '磁性', '衔铁'],
-    model: '线路过热时，热敏电阻 R₀ 阻值急剧减小，电路总电阻减小（1分）；在控制电路电源电压保持不变的前提下，由 I=U/R 可知电路中电流增大（1分）；电磁铁磁性随电流增大而增强，当达到阈值时吸下衔铁，从而自动切断主电路（1分）。',
-    rubric: '采分点：① 说明热敏电阻与总电阻减小；② 交代“电源电压不变”并用欧姆定律得出电流增大；③ 点明电磁铁磁性增强吸下衔铁动作。'
-  }
-];
+  let activeId = resolveInitialType();
 
-const LS_KEY = 'owen_methods_v42_state';
-let state = loadState();
+  function draw() {
+    const current = SHANGHAI_TYPES.find(t => t.id === activeId) || SHANGHAI_TYPES[0];
+    tabsEl.innerHTML = SHANGHAI_TYPES.map(t => (
+      `<button type="button" role="tab" aria-selected="${t.id === current.id}" class="type-tab ${t.id === current.id ? 'active' : ''}" data-type="${t.id}">${t.label}</button>`
+    )).join('');
 
-function loadState() {
-  try {
-    const raw = localStorage.getItem(LS_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch (_) {}
-  return { checks: {}, drillsDone: {}, answers: {} };
-}
-
-function saveState() {
-  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (_) {}
-}
-
-/* --- 1. 剥壳压缩器逻辑 --- */
-let currentPeelIdx = 0;
-let hideFluff = false;
-let markBackbone = true;
-
-function renderPeelBox() {
-  const tabsEl = document.getElementById('peel-tabs');
-  const qEl = document.getElementById('peel-question');
-  const stageEl = document.getElementById('peel-stage');
-  const sumEl = document.getElementById('peel-summary');
-  if (!tabsEl || !stageEl) return;
-
-  tabsEl.innerHTML = '';
-  PEEL_CASES.forEach((item, idx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = item.label;
-    if (idx === currentPeelIdx) btn.classList.add('active');
-    btn.addEventListener('click', () => {
-      currentPeelIdx = idx;
-      renderPeelBox();
-    });
-    tabsEl.appendChild(btn);
-  });
-
-  const c = PEEL_CASES[currentPeelIdx];
-  qEl.textContent = c.question;
-  stageEl.className = 'peel-stage' + (hideFluff ? ' hide-fluff' : '') + (markBackbone ? ' mark-backbone' : '');
-  stageEl.innerHTML = c.segments.map(s => `<span class="${s.kind}">${s.text}</span>`).join('');
-  sumEl.innerHTML = `<strong>${c.tagSummary}</strong><br><span style="color:#334155">${c.takeaway}</span>`;
-
-  const btnHide = document.getElementById('btn-hide-fluff');
-  const btnMark = document.getElementById('btn-mark-backbone');
-  if (btnHide) btnHide.classList.toggle('on', hideFluff);
-  if (btnMark) btnMark.classList.toggle('on', markBackbone);
-}
-
-const btnHide = document.getElementById('btn-hide-fluff');
-const btnMark = document.getElementById('btn-mark-backbone');
-const btnResetPeel = document.getElementById('btn-reset-peel');
-if (btnHide) btnHide.addEventListener('click', () => { hideFluff = !hideFluff; renderPeelBox(); });
-if (btnMark) btnMark.addEventListener('click', () => { markBackbone = !markBackbone; renderPeelBox(); });
-if (btnResetPeel) btnResetPeel.addEventListener('click', () => { hideFluff = false; markBackbone = false; renderPeelBox(); });
-
-/* --- 2. 全学科迁移工作台 --- */
-let currentSubjIdx = 0;
-
-function renderTransferLab() {
-  const tabsEl = document.getElementById('subj-tabs');
-  const bodyEl = document.getElementById('subj-body');
-  if (!tabsEl || !bodyEl) return;
-
-  tabsEl.innerHTML = '';
-  TRANSFER_SUBJECTS.forEach((s, idx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = s.tab;
-    if (idx === currentSubjIdx) btn.classList.add('active');
-    btn.addEventListener('click', () => {
-      currentSubjIdx = idx;
-      renderTransferLab();
-    });
-    tabsEl.appendChild(btn);
-  });
-
-  const s = TRANSFER_SUBJECTS[currentSubjIdx];
-  bodyEl.innerHTML = `
-    <div class="formula-banner">${s.formula}</div>
-    <div class="compare">
-      <div class="bad">
-        <span class="bad-label">${s.badTitle}</span>
-        <p>${s.badText.replace(/\n/g, '<br>')}</p>
-        <small><strong>失分症结：</strong>${s.whyBad}</small>
+    contentEl.innerHTML = `
+      <div class="type-head">
+        <h3>${current.label}</h3>
+        <span class="type-tag">${current.tag}</span>
       </div>
-      <div class="good">
-        <span class="good-label">${s.goodTitle}</span>
-        <p>${s.goodText.replace(/\n/g, '<br>')}</p>
+      <div class="type-grid">
+        <div class="type-box">
+          <h4>上海中考重点考什么</h4>
+          <ul>${current.examFocus.map(item => `<li>${item}</li>`).join('')}</ul>
+        </div>
+        <div class="type-box">
+          <h4>归纳总结与思辨拿分抓手</h4>
+          <ul>${current.methodFocus.map(item => `<li>${item}</li>`).join('')}</ul>
+        </div>
       </div>
-    </div>
-  `;
-}
-
-/* --- 3. 6 道实战交互闯关 --- */
-function updateDrillProgress() {
-  const doneCount = DRILLS.filter(d => state.drillsDone[d.id]).length;
-  const label = document.getElementById('drill-count');
-  const bar = document.getElementById('drill-bar');
-  if (label) label.textContent = `已完成 ${doneCount} / ${DRILLS.length} 关`;
-  if (bar) {
-    bar.max = DRILLS.length;
-    bar.value = doneCount;
-  }
-}
-
-function renderDrills() {
-  const wrap = document.getElementById('drills-wrap');
-  if (!wrap) return;
-  wrap.innerHTML = '';
-
-  DRILLS.forEach(d => {
-    const card = document.createElement('article');
-    card.className = 'drill-card';
-    const isDone = !!state.drillsDone[d.id];
-    const savedAns = state.answers[d.id] || '';
-
-    card.innerHTML = `
-      <div class="drill-meta">
-        <span>${d.tag}</span>
-        <span class="drill-badge ${isDone ? 'done' : ''}" id="badge-${d.id}">${isDone ? '已核对过关' : '待完成'}</span>
-      </div>
-      <h3>${d.title}</h3>
-      <blockquote>${d.prompt.replace(/\n/g, '<br>')}</blockquote>
-      <p style="font-weight:650;margin:10px 0 6px;">第一步 · 先选出低分答案卡在哪里：${d.diagQ}</p>
-      <div class="mc-options" id="mc-${d.id}"></div>
-      <div class="mc-feedback" id="mcf-${d.id}" hidden></div>
-      <p style="font-weight:650;margin:14px 0 4px;">第二步 · 自己用骨架改写一遍（先动笔写，再对答案）：</p>
-      <p class="muted" style="margin:0 0 6px;">${d.hint}</p>
-      <textarea class="drill-input" id="ta-${d.id}" placeholder="在这里写下你的精简/论证答案...">${savedAns}</textarea>
-      <div class="drill-actions">
-        <button type="button" class="method-button primary" id="check-${d.id}">核对采分点与满分拆解</button>
-        <button type="button" class="method-button" id="fill-${d.id}">清空重写</button>
-      </div>
-      <div class="drill-answer" id="ans-${d.id}" hidden></div>
+      <div class="type-example">${current.sample}</div>
     `;
-    wrap.appendChild(card);
+  }
 
-    // Options
-    const mcWrap = card.querySelector(`#mc-${d.id}`);
-    const mcf = card.querySelector(`#mcf-${d.id}`);
-    d.options.forEach(opt => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = opt.text;
-      b.addEventListener('click', () => {
-        mcWrap.querySelectorAll('button').forEach(x => x.classList.remove('right', 'wrong'));
-        b.classList.add(opt.ok ? 'right' : 'wrong');
-        mcf.hidden = false;
-        mcf.textContent = opt.msg;
-      });
-      mcWrap.appendChild(b);
-    });
-
-    // Textarea auto-save
-    const ta = card.querySelector(`#ta-${d.id}`);
-    ta.addEventListener('input', () => {
-      state.answers[d.id] = ta.value;
-      saveState();
-    });
-
-    // Check answer & keyword hits
-    const ansBox = card.querySelector(`#ans-${d.id}`);
-    const badge = card.querySelector(`#badge-${d.id}`);
-    card.querySelector(`#check-${d.id}`).addEventListener('click', () => {
-      const val = ta.value.trim();
-      const hits = d.keywords.filter(k => val.includes(k));
-      const pills = d.keywords.map(k => `<span class="hit-pill ${val.includes(k) ? 'ok' : ''}">${val.includes(k) ? '✓ ' : '缺 '}${k}</span>`).join('');
-      ansBox.hidden = false;
-      ansBox.innerHTML = `
-        <p style="margin-bottom:8px;"><strong>核心关键词覆盖：</strong>${val ? `命中 ${hits.length} / ${d.keywords.length} 个核心维度词` : '你还未输入作答，建议遮住下面范例自己写一遍再核对。'}</p>
-        <div class="hit-bar">${pills}</div>
-        <p style="margin:10px 0 6px;"><strong>满分参考改写：</strong>${d.model.replace(/\n/g, '<br>')}</p>
-        <p class="muted" style="margin:0;"><strong>${d.rubric}</strong></p>
-      `;
-      state.drillsDone[d.id] = true;
-      saveState();
-      badge.textContent = '已核对过关';
-      badge.classList.add('done');
-      updateDrillProgress();
-    });
-
-    card.querySelector(`#fill-${d.id}`).addEventListener('click', () => {
-      ta.value = '';
-      state.answers[d.id] = '';
-      state.drillsDone[d.id] = false;
-      saveState();
-      ansBox.hidden = true;
-      badge.textContent = '待完成';
-      badge.classList.remove('done');
-      updateDrillProgress();
-    });
+  tabsEl.addEventListener('click', event => {
+    const btn = event.target.closest('[data-type]');
+    if (!btn) return;
+    activeId = btn.dataset.type;
+    draw();
   });
 
-  updateDrillProgress();
+  window.addEventListener('hashchange', () => {
+    const next = resolveInitialType();
+    if (next !== activeId) {
+      activeId = next;
+      draw();
+    }
+  });
+
+  draw();
 }
 
-/* --- 4. 自查清单持久化 --- */
-const checkInputs = document.querySelectorAll('.checks input[data-chk]');
-checkInputs.forEach(inp => {
-  const key = inp.getAttribute('data-chk');
-  if (state.checks[key]) inp.checked = true;
-  inp.addEventListener('change', () => {
-    state.checks[key] = inp.checked;
-    saveState();
-  });
-});
-
-const resetBtn = document.querySelector('#reset-checks');
-if (resetBtn) {
-  resetBtn.addEventListener('click', () => {
-    checkInputs.forEach(inp => { inp.checked = false; });
-    state.checks = {};
-    saveState();
-  });
+function resolveInitialType() {
+  const hash = window.location.hash.replace('#', '');
+  const matched = SHANGHAI_TYPES.find(t => t.aliases.includes(hash));
+  return matched ? matched.id : SHANGHAI_TYPES[0].id;
 }
 
-renderPeelBox();
-renderTransferLab();
-renderDrills();
+function renderDemos() {
+  const listEl = document.getElementById('demo-list');
+  if (!listEl) return;
+
+  const state = {};
+  DEMO_CASES.forEach(item => {
+    state[item.id] = { highlight: false, compare: false, draft: '' };
+  });
+
+  function renderOne(item) {
+    const st = state[item.id];
+    const passageHtml = item.segments.map(seg => {
+      if (!st.highlight) return seg.text;
+      if (seg.type === 'core') return `<mark class="core">${seg.text}</mark>`;
+      if (seg.type === 'logic') return `<mark class="logic">${seg.text}</mark>`;
+      return `<span style="opacity:.45">${seg.text}</span>`;
+    }).join('');
+
+    return `
+      <article class="demo-card" data-demo="${item.id}">
+        <div class="demo-top">
+          <span class="demo-badge">${item.badge}</span>
+        </div>
+        <h3>${item.title}</h3>
+        <div class="demo-passage">${passageHtml}</div>
+        <div class="demo-controls">
+          <button type="button" class="demo-btn ${st.highlight ? 'active' : ''}" data-act="highlight">
+            ${st.highlight ? '✓ 已标出核心主干（点此还原）' : '第1步：标出主干与因果词，淡化废话'}
+          </button>
+          <button type="button" class="demo-btn ${st.compare ? 'active' : ''}" data-act="compare">
+            ${st.compare ? '收起低分 vs 满分对比' : '第2步：看低分写法 vs 满分思辨对照'}
+          </button>
+        </div>
+        <textarea class="demo-input" data-act="draft" placeholder="可选：自己先用 1—2 句话写下核心判断与依据，再点上面第2步核对…">${escapeHtml(st.draft)}</textarea>
+        ${st.compare ? `
+          <div class="demo-compare">
+            <div class="weak-box">${item.weak}</div>
+            <div class="strong-box">${item.strong}</div>
+          </div>
+        ` : ''}
+      </article>
+    `;
+  }
+
+  function drawAll() {
+    listEl.innerHTML = DEMO_CASES.map(renderOne).join('');
+  }
+
+  listEl.addEventListener('click', event => {
+    const btn = event.target.closest('[data-act]');
+    if (!btn) return;
+    const card = btn.closest('[data-demo]');
+    if (!card) return;
+    const id = card.dataset.demo;
+    const act = btn.dataset.act;
+    if (act === 'highlight') state[id].highlight = !state[id].highlight;
+    if (act === 'compare') state[id].compare = !state[id].compare;
+    drawAll();
+  });
+
+  listEl.addEventListener('input', event => {
+    const ta = event.target.closest('textarea[data-act="draft"]');
+    if (!ta) return;
+    const card = ta.closest('[data-demo]');
+    if (card) state[card.dataset.demo].draft = ta.value;
+  });
+
+  drawAll();
+}
+
+function escapeHtml(text) {
+  return String(text || '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[ch]));
+}
+
+renderTypeTabs();
+renderDemos();
+
+if (['#literary', '#expository', '#classical', '#poetry', '#materials'].includes(window.location.hash)) {
+  const typesEl = document.getElementById('types');
+  if (typesEl) typesEl.scrollIntoView({ behavior: 'smooth' });
+}

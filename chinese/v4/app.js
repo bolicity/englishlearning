@@ -6,13 +6,13 @@ let noticeTimer;
 function notice(text) { $('#notice').textContent = text; $('#notice').hidden = false; clearTimeout(noticeTimer); noticeTimer = setTimeout(() => { $('#notice').hidden = true; }, 12000); }
 function storageGet(key, fallback = null) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } }
 function storageSet(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { notice('本机草稿保存失败。请先复制答案，避免刷新后丢失。'); return false; } }
-const key = id => `chinese-v4:${state.profile}:${id}`;
+const key = id => `chinese-v4:${state.profile || 'owen'}:${id}`;
 async function api(action, data) {
   const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), action === 'submit-test' ? 180000 : 70000);
   try {
     const response = await fetch(`/api/chinese-v4?action=${action}`, { method: data ? 'POST' : 'GET', credentials: 'same-origin', headers: data ? { 'Content-Type': 'application/json' } : {}, body: data ? JSON.stringify(data) : undefined, signal: controller.signal });
     let result; try { result = await response.json(); } catch { throw new Error('服务未返回有效结果，请稍后重试。'); }
-    if (!response.ok) { if (response.status === 401) showLogin(); throw new Error(result.error || '请求未完成'); }
+    if (!response.ok) throw new Error(result.error || '请求未完成');
     return result;
   } catch (e) { if (e.name === 'AbortError') throw new Error('等待评分超时。答案草稿仍在，可以重试；已保存的评分不会重复写入。'); throw e; }
   finally { clearTimeout(timeout); }
@@ -20,7 +20,6 @@ async function api(action, data) {
 async function busy(button, fn, text = '处理中…') { const label = button.textContent; button.disabled = true; button.textContent = text; try { await fn(); } catch (e) { notice(e.message || '网络不可用，请稍后重试。'); } finally { button.disabled = false; button.textContent = label; } }
 function stopVoice() { if (state.recording) state.recording.stop(); }
 function stopClock() { clearInterval(state.clock); state.clock = null; $('#timer-toggle').textContent = '继续计时'; }
-function showLogin() { stopVoice(); stopClock(); $('#login').hidden = false; $('#workspace').hidden = true; }
 function view(name) { stopVoice(); document.querySelectorAll('[data-method-link]').forEach(el=>el.hidden=name==='test'); for (const v of ['catalog','lesson','test','history']) $(`#${v}-view`).hidden = v !== name; document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('selected', b.dataset.view === name)); window.scrollTo({ top: 0, behavior: 'instant' }); }
 function feedback(row) {
   const r = row.result;
@@ -32,17 +31,36 @@ function questionCard(q, index, test = false) {
   const done = !test && rows.length >= 2;
   return `<article class="question" data-id="${q.id}" data-mode="${test ? 'test' : 'teach'}"><div class="question-header"><span>题 ${String(index + 1).padStart(2,'0')} · ${esc(q.skill)}</span><span>${q.max}分${test ? ' · 独立测试' : ''}</span></div><h3>${esc(q.prompt)}</h3><div class="question-grid"><div class="passage-box"><div class="passage-title">${esc(q.title)}<small>原文可上下滚动</small></div><div class="passage" tabindex="0" aria-label="${esc(q.title)}原文">${esc(q.text)}</div></div><div class="answer-area"><label for="answer-${q.id}">你的答案</label><textarea id="answer-${q.id}" maxlength="4000" placeholder="先找原文证据，再分点写出判断。也可以点击语音输入，转成文字后修改。" ${done ? 'disabled' : ''}>${esc(draft.answer)}</textarea><span class="input-note" data-draft>草稿自动保存到当前浏览器；未交卷不计成绩。</span><div class="actions"><button class="voice" data-action="voice" ${done ? 'disabled' : ''}>语音输入</button>${test ? '' : `<button class="primary" data-action="grade" ${done ? 'disabled' : ''}>${done ? '已完成两次评分' : rows.length ? '提交二次评分' : '提交AI评分'}</button>${rows.length === 1 ? '<button data-action="retry">重新口述 / 重写</button>' : ''}`}</div><span class="input-note">若浏览器不支持语音，请使用键盘麦克风听写。语音文字可编辑。</span>${test ? '' : `<div class="help-controls"><button data-help="tip">隐藏的技巧</button><button data-help="answer">隐藏的参考答案</button><button data-help="followup">隐藏的追问</button></div><div data-help-content hidden></div><div data-feedback>${rows.map(feedback).join('')}</div>`}</div></div></article>`;
 }
+const STAGES = [
+ { id: 'w1', days: [1, 7], label: '第1周 · Day 01–07', title: '读短抓干', focus: '删枝归纳主干、圈限定词，消灭照抄长段' },
+ { id: 'w2', days: [8, 14], label: '第2周 · Day 08–14', title: '证据搭桥', focus: '抓原文指纹细节，补齐“证据→结论”因果链' },
+ { id: 'w3', days: [15, 21], label: '第3周 · Day 15–21', title: '对比思辨', focus: '攻克文言同轴比较、数据边界与反驳辨析' },
+ { id: 'w4', days: [22, 30], label: '第4周 · Day 22–30', title: '中考综合', focus: '跨段主旨提炼与上海中考五类文本限时输出' }
+];
+const dayStage = day => STAGES.find(s => day >= s.days[0] && day <= s.days[1]) || STAGES[3];
+function renderRoadmap() {
+ const cur = $('#stage').value;
+ $('#roadmap').innerHTML = STAGES.map(s => {
+   const done = state.catalog.filter(d => d.day >= s.days[0] && d.day <= s.days[1] && state.history.some(r => r.day === d.day)).length;
+   const total = s.days[1] - s.days[0] + 1;
+   return `<button type="button" class="roadmap-card ${cur === s.id ? 'active' : ''}" data-stage="${s.id}"><small>${s.label} · ${done}/${total}天有记录</small><strong>${s.title}</strong><span>${s.focus}</span></button>`;
+ }).join('');
+}
 function renderCatalog() {
- const selected = $('#genre').value;
- $('#catalog').innerHTML = state.catalog.filter(d => selected === 'all' || selected === d.genre).map(d => {
+ const selectedGenre = $('#genre').value;
+ const selectedStage = $('#stage').value;
+ renderRoadmap();
+ $('#catalog').innerHTML = state.catalog.filter(d => (selectedGenre === 'all' || selectedGenre === d.genre) && (selectedStage === 'all' || dayStage(d.day).id === selectedStage)).map(d => {
+   const st = dayStage(d.day);
    const scored = new Set(state.history.filter(r => r.day === d.day && r.mode === 'teach').map(r => r.questionId)).size;
-   return `<article class="course"><div class="course-top"><span class="day">DAY ${String(d.day).padStart(2,'0')}</span><time>${d.date}</time></div><div class="course-meta">${esc(d.genre)}${d.weekly ? ' · 周综合测' : ''}</div><h3>${esc(d.title)}</h3><p class="course-meta">读文8′ · 教学34′ · 独测15′ · 复盘3′</p><div class="course-bottom"><span>${scored ? `已练 ${scored} / 6 题` : '6道教学 + 2道独测'}</span><button data-day="${d.day}">${scored ? '继续学习' : '开始学习'} →</button></div></article>`;
+   const tested = new Set(state.history.filter(r => r.day === d.day && r.mode === 'daily').map(r => r.questionId)).size;
+   return `<article class="course"><div class="course-top"><span class="day">DAY ${String(d.day).padStart(2,'0')} · ${st.title}</span><time>${d.date}</time></div><div class="course-meta">${esc(d.genre)}${d.weekly ? ' · 周综合测' : ''}</div><h3>${esc(d.title)}</h3><p class="course-meta">读文8′ · 教学34′ · 独测15′ · 复盘3′</p><div class="course-bottom"><span>${scored || tested ? `已练教学 ${scored}/6 · 独测 ${tested}/2` : '6道教学 + 2道独测'}</span><button data-day="${d.day}">${scored ? '继续学习' : '开始学习'} →</button></div></article>`;
  }).join('');
 }
 async function refreshHistory() { const result = await api('history'); state.history = result.rows; return result; }
 async function initialiseWorkspace() {
  state.catalog = await api('catalog'); await refreshHistory();
- $('#login').hidden = true; $('#workspace').hidden = false; renderCatalog(); view('catalog');
+ $('#workspace').hidden = false; renderCatalog(); view('catalog');
 }
 async function openLesson(day) {
  stopClock(); state.day = day; state.lesson = await api(`lesson&day=${day}`); await refreshHistory();
@@ -91,17 +109,17 @@ function voice(card) {
  recognition.onend = () => { button.textContent = '语音输入'; button.classList.remove('active'); state.recording = null; state.recordingId = null; };
  try { recognition.start(); } catch { state.recording = null; notice('未能启动语音，请使用键盘听写。'); }
 }
-$('#login-form').addEventListener('submit', event => { event.preventDefault(); const data = new FormData(event.target); busy(event.submitter, async () => { await api('login',{profile:data.get('profile'),code:data.get('code')}); state.profile=data.get('profile').trim();storageSet('chinese-v4-profile',state.profile);event.target.elements.code.value='';await initialiseWorkspace();await updateStatus(); },'正在连接…'); });
 $('#genre').addEventListener('change',renderCatalog);
+$('#stage').addEventListener('change',renderCatalog);
+$('#roadmap').addEventListener('click',event=>{const card=event.target.closest('[data-stage]');if(!card)return;$('#stage').value=$('#stage').value===card.dataset.stage?'all':card.dataset.stage;renderCatalog();});
 $('#catalog').addEventListener('click',event=>{const button=event.target.closest('[data-day]');if(button)busy(button,()=>openLesson(Number(button.dataset.day)));});
 $('#to-catalog').onclick = () => { stopClock(); renderCatalog(); view('catalog'); };
-$('#diagnose').onclick = event => { if($('#workspace').hidden){notice('先输入学习口令和固定昵称，再开始诊断。');$('#login input').focus();return;}busy(event.currentTarget,()=>startTest('diagnostic')); };
+$('#diagnose').onclick = event => busy(event.currentTarget,()=>startTest('diagnostic'));
 $('#daily-test').onclick = event => busy(event.currentTarget,()=>startTest('daily'));
 $('#weekly-test').onclick = event => busy(event.currentTarget,()=>startTest('weekly'));
 $('#teach-tab').onclick = () => view('lesson');
 $('#leave-test').onclick = () => { stopVoice(); if(state.lesson)view('lesson');else view('catalog'); };
 $('#timer-toggle').onclick = () => { if(state.clock){stopClock();return;}$('#timer-toggle').textContent='暂停';state.clock=setInterval(()=>{state.seconds++;renderClock();storageSet(key(`timer:${state.day}`),state.seconds);},1000); };
-$('#logout').onclick = event => busy(event.currentTarget,async()=>{await api('logout',{});state.history=[];state.profile='';showLogin();});
 document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>button.dataset.view==='history'?busy(button,showHistory):view('catalog'));
 $('#questions').addEventListener('click',async event => {
  const button = event.target.closest('button'); if(!button)return; const card=button.closest('.question');if(!card)return;
@@ -121,6 +139,6 @@ document.addEventListener('input',event=>{if(event.target.matches('.question tex
 $('#submit-test').onclick = event => { stopVoice();busy(event.currentTarget,async()=>{const cards=[...$('#test-questions').querySelectorAll('.question')];const answers=cards.map(c=>({id:c.dataset.id,answer:c.querySelector('textarea').value}));const empty=answers.find(a=>!a.answer.trim());if(empty){notice('请完成全部测试题后交卷。');$(`#answer-${empty.id}`).focus();return;}cards.forEach(c=>c.querySelectorAll('button,textarea').forEach(el=>el.disabled=true));try{const result=await api('submit-test',{sessionId:state.test.id,answers});renderTestResult(result);await refreshHistory();}catch(e){notice(e.message+' 已交卷的答案已锁定；再次点击交卷会使用首次提交内容。');} },'正在统一评分，请保持页面打开…'); };
 $('#export-history').onclick = () => {const blob=new Blob([JSON.stringify({version:'4.0.0',exportedAt:new Date().toISOString(),rows:state.history},null,2)],{type:'application/json'});const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=`语文成绩_V4_${new Date().toISOString().slice(0,10)}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);};
 async function updateStatus() { const s=await api('status');$('#service').classList.toggle('warn',!s.ai||s.database==='unconfigured');$('#service').textContent=`${s.ai?'DeepSeek 评分接口已配置':'DeepSeek 尚未配置，不能评分'} · ${s.database==='supabase'?'Supabase 数据库已配置':s.database==='sqlite-local'?'本地 SQLite 数据库':'数据库尚未配置'} · 原创专项训练，不等同官方阅卷`;return s; }
-(async()=>{try{state.profile=storageGet('chinese-v4-profile','');const s=await updateStatus();if(s.authenticated)await initialiseWorkspace();else showLogin();}catch(e){showLogin();$('#service').textContent='学习服务暂时不可用。原站其他功能仍可从顶部返回。';notice(e.message);}})();
+(async()=>{try{state.profile=storageGet('chinese-v4-profile','owen')||'owen';await Promise.all([updateStatus(),initialiseWorkspace()]);}catch(e){$('#service').textContent='学习服务暂时不可用。原站其他功能仍可从顶部返回。';notice(e.message);}})();
 
 $('#skills').addEventListener('click',event=>{const button=event.target.closest('[data-recommend]');if(button)busy(button,()=>openLesson(Number(button.dataset.recommend)));});
