@@ -49,6 +49,50 @@ function renderPassageClues(rawText, clues) {
     }).join('');
   }).join('\n');
 }
+function scrollPassageToFirstClue(box, pEl, pulse = false) {
+  const firstMark = pEl.querySelector('mark.clue-core') || pEl.querySelector('mark.clue-logic');
+  if (!firstMark) return;
+  const targetTop = Math.max(0, firstMark.offsetTop - pEl.offsetTop - Math.max(40, pEl.clientHeight * 0.28));
+  pEl.scrollTo({ top: targetTop, behavior: 'smooth' });
+  if (pulse) {
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    pEl.querySelectorAll('mark.clue-core').forEach(m => {
+      m.classList.remove('clue-pulse');
+      void m.offsetWidth;
+      m.classList.add('clue-pulse');
+    });
+  }
+}
+function applyPassageClues(card, clues, { autoScroll = false, pulse = false } = {}) {
+  const box = card.querySelector('.passage-box');
+  const pEl = box?.querySelector('.passage');
+  const clueBtn = box?.querySelector('.passage-clue');
+  if (!box || !pEl || !clues) return;
+  const raw = passageTexts.get(card.dataset.id) || pEl.textContent;
+  pEl.innerHTML = renderPassageClues(raw, clues);
+  pEl.dataset.clueOn = '1';
+  box.classList.add('has-clues');
+  if (clueBtn) {
+    clueBtn.classList.add('active');
+    clueBtn.textContent = '✓ 已标出核心线索（点此还原）';
+  }
+  helpCache.set(`${card.dataset.id}:clues`, { clues });
+  if (autoScroll) requestAnimationFrame(() => scrollPassageToFirstClue(box, pEl, pulse));
+}
+function clearPassageClues(card) {
+  const box = card.querySelector('.passage-box');
+  const pEl = box?.querySelector('.passage');
+  const clueBtn = box?.querySelector('.passage-clue');
+  if (!box || !pEl) return;
+  const raw = passageTexts.get(card.dataset.id) || pEl.textContent;
+  pEl.textContent = raw;
+  pEl.dataset.clueOn = '';
+  box.classList.remove('has-clues');
+  if (clueBtn) {
+    clueBtn.classList.remove('active');
+    clueBtn.textContent = '🔎 标出原文线索';
+  }
+}
 function renderRichHelpBox(kind, result) {
   if (kind === 'tip' && result.skillGuide) {
     const g = result.skillGuide;
@@ -56,10 +100,18 @@ function renderRichHelpBox(kind, result) {
   }
   if (kind === 'answer' && result.compare) {
     const c = result.compare;
-    return `<div class="help-card"><div class="help-compare"><div class="help-weak"><h4>⚠️ 0–1 分常见失分写法（避坑提示）</h4><p>${esc(c.weakTrap)}</p></div><div class="help-strong"><h4>✅ 满分思辨拆解（${c.points.length} 个采分点）</h4><ul>${c.points.map((p, i) => `<li><strong>要点 ${i + 1}（${p.max}分）：</strong>${esc(p.text)}</li>`).join('')}</ul><div class="help-model"><strong>满分参考作答：</strong><p>${esc(c.modelAnswer)}</p></div></div></div></div>`;
+    const sentences = result.clues?.sentences || [];
+    const logicWords = result.clues?.logicWords || [];
+    const evidenceHtml = sentences.length
+      ? `<div class="help-evidence"><div class="help-evidence-head"><strong>📍 原文高亮依据（已在原文标红 ${sentences.length} 处）</strong><button type="button" class="help-locate" data-action="locate-clues">🔍 在原文定位高亮</button></div><div class="help-evidence-items">${sentences.map((s, idx) => `<p><span>${idx + 1}.</span> <mark class="clue-core">${highlightLogic(esc(s), logicWords)}</mark></p>`).join('')}</div></div>`
+      : '';
+    return `<div class="help-card">${evidenceHtml}<div class="help-compare"><div class="help-weak"><h4>⚠️ 0–1 分常见失分写法（避坑提示）</h4><p>${esc(c.weakTrap)}</p></div><div class="help-strong"><h4>✅ 满分思辨拆解（${c.points.length} 个采分点）</h4><ul>${c.points.map((p, i) => `<li><strong>要点 ${i + 1}（${p.max}分）：</strong>${esc(p.text)}</li>`).join('')}</ul><div class="help-model"><strong>满分参考作答：</strong><p>${esc(c.modelAnswer)}</p></div></div></div></div>`;
   }
-  if (kind === 'followup' && Array.isArray(result.checklist)) {
-    return `<div class="help-card"><div class="help-check"><h4>🔍 交卷前思辨自检（逐项核对）</h4><p>${esc(result.content)}</p><ul>${result.checklist.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div></div>`;
+  if (kind === 'followup' && (Array.isArray(result.checkPairs) || Array.isArray(result.checklist))) {
+    const pairs = Array.isArray(result.checkPairs)
+      ? result.checkPairs
+      : result.checklist.map(c => ({ q: c, a: '' }));
+    return `<div class="help-card"><div class="help-check"><div class="help-evidence-head"><h4>🔍 思辨自检追问与核对答案（已在原文标红对应依据）</h4><button type="button" class="help-locate" data-action="locate-clues">🔍 在原文定位高亮</button></div><p>${esc(result.content)}</p><div class="help-qa-list">${pairs.map((item, i) => `<div class="help-qa-item"><div class="help-qa-q"><strong>❓ 追问 ${i + 1}：</strong>${esc(item.q)}</div>${item.a ? `<div class="help-qa-a"><strong>✅ 核对答案：</strong>${esc(item.a)}</div>` : ''}</div>`).join('')}</div></div></div>`;
   }
   return `<div class="help-text">${esc(result.content)}</div>`;
 }
@@ -163,11 +215,12 @@ document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>butt
 $('#questions').addEventListener('click',async event => {
  const button = event.target.closest('button'); if(!button)return; const card=button.closest('.question');if(!card)return;
  if(button.dataset.action==='expand'){const box=button.closest('.passage-box');const open=box.classList.toggle('expanded');button.textContent=open?'收起高度':'展开全文';return;}
- if(button.dataset.action==='clues'){const box=button.closest('.passage-box');const pEl=box.querySelector('.passage');const raw=passageTexts.get(card.dataset.id)||pEl.textContent;if(pEl.dataset.clueOn==='1'){pEl.textContent=raw;pEl.dataset.clueOn='';button.classList.remove('active');button.textContent='🔎 标出原文线索';return;}await busy(button,async()=>{const ck=`${card.dataset.id}:clues`;const res=helpCache.get(ck)||await api('help',{questionId:card.dataset.id,kind:'clues'});helpCache.set(ck,res);pEl.innerHTML=renderPassageClues(raw,res.clues);pEl.dataset.clueOn='1';button.classList.add('active');});button.textContent='✓ 已标出核心线索（点此还原）';return;}
+ if(button.dataset.action==='clues'){const pEl=card.querySelector('.passage');if(pEl?.dataset.clueOn==='1'){clearPassageClues(card);return;}await busy(button,async()=>{const ck=`${card.dataset.id}:clues`;const res=helpCache.get(ck)||await api('help',{questionId:card.dataset.id,kind:'clues'});applyPassageClues(card,res.clues,{autoScroll:true});});if(pEl?.dataset.clueOn==='1')button.textContent='✓ 已标出核心线索（点此还原）';return;}
+ if(button.dataset.action==='locate-clues'){const ck=`${card.dataset.id}:clues`;const res=helpCache.get(ck)||await api('help',{questionId:card.dataset.id,kind:'clues'});applyPassageClues(card,res.clues,{autoScroll:true,pulse:true});return;}
  if(button.dataset.action==='apply-scaffold'){const ta=card.querySelector('textarea');const pre=card.querySelector('.help-scaffold pre');if(!ta||!pre||ta.disabled)return;ta.value=ta.value.trim()?`${ta.value.trim()}\n\n${pre.textContent}`:pre.textContent;saveDraft(card);ta.focus();notice('已将答题骨架填入文本框，请替换省略号内容！');return;}
  if(button.dataset.action==='voice'){voice(card);return;}
  if(button.dataset.action==='retry'){stopVoice();card.querySelector('textarea').value='';card.querySelector('textarea').disabled=false;saveDraft(card);card.querySelector('textarea').focus();notice('请重新组织答案或再次口述。首次评分会保留。');return;}
- if(button.dataset.help){const box=card.querySelector('[data-help-content]');if(!box.hidden && box.dataset.kind===button.dataset.help){box.hidden=true;return;}await busy(button,async()=>{const ck=`${card.dataset.id}:${button.dataset.help}`;const result=helpCache.get(ck)||await api('help',{questionId:card.dataset.id,kind:button.dataset.help});helpCache.set(ck,result);box.innerHTML=renderRichHelpBox(button.dataset.help,result);box.className='';box.dataset.kind=button.dataset.help;box.hidden=false;});return;}
+ if(button.dataset.help){const box=card.querySelector('[data-help-content]');if(!box.hidden && box.dataset.kind===button.dataset.help){box.hidden=true;return;}await busy(button,async()=>{const ck=`${card.dataset.id}:${button.dataset.help}`;const result=helpCache.get(ck)||await api('help',{questionId:card.dataset.id,kind:button.dataset.help});helpCache.set(ck,result);box.innerHTML=renderRichHelpBox(button.dataset.help,result);box.className='';box.dataset.kind=button.dataset.help;box.hidden=false;if((button.dataset.help==='answer'||button.dataset.help==='followup')&&result.clues){applyPassageClues(card,result.clues,{autoScroll:true});}});return;}
  if(button.dataset.action==='grade') {
   if(state.loading)return;stopVoice();const textarea=card.querySelector('textarea');if(!textarea.value.trim()){notice('先说出或写出你的答案。');textarea.focus();return;}
   const previous=state.history.filter(r=>r.questionId===card.dataset.id&&r.mode==='teach');const attempt=previous.length+1;

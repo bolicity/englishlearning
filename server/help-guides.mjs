@@ -32,13 +32,16 @@ export function extractQuestionClues(q) {
   const queryText = `${q.prompt} ${q.points.map(p => p.text).join(' ')} ${q.answer || ''}`;
   const queryBigrams = extractBigrams(queryText);
   const paraMarkers = parseMentionedParaMarkers(q.prompt || '');
+  const quotedTerms = [...queryText.matchAll(/[“「]([^”」]{2,24})[”」]/g)].map(m => m[1]);
 
   const candidates = [];
+  let seq = 0;
   for (let li = 0; li < lines.length; li++) {
     const line = lines[li];
     if (line.startsWith('【注释】') || line.startsWith('【来源】')) continue;
+    if (/^材料[一二三四五六七八九十0-9]+【/.test(line) && line.length < 40) continue;
     const lineHasMarker = paraMarkers.some(m => line.includes(m) || (li > 0 && lines[li - 1].includes(m)));
-    const parts = line.split(/(?<=[。！？；])/).map(s => s.trim()).filter(s => s.length >= 6);
+    const parts = line.split(/(?<=[。！？；])/).map(s => s.trim()).filter(s => s.length >= 4);
     for (const s of parts) {
       const bi = extractBigrams(s);
       let overlap = 0;
@@ -46,14 +49,19 @@ export function extractQuestionClues(q) {
         if (queryBigrams.has(b)) overlap++;
       }
       const norm = overlap / Math.max(4, Math.sqrt(s.length));
-      const bonus = lineHasMarker ? 1.8 : 0;
-      candidates.push({ sentence: s, score: norm + bonus });
+      const markerBonus = lineHasMarker ? 1.8 : 0;
+      const quoteBonus = quotedTerms.some(t => s.includes(t)) ? 2.2 : 0;
+      candidates.push({ sentence: s, score: norm + markerBonus + quoteBonus, seq: seq++ });
     }
   }
 
   candidates.sort((a, b) => b.score - a.score);
   const pickCount = Math.min(4, Math.max(2, Math.ceil(candidates.length * 0.25)));
-  const sentences = candidates.slice(0, pickCount).filter(c => c.score > 0.35).map(c => c.sentence);
+  const sentences = candidates
+    .slice(0, pickCount)
+    .filter(c => c.score > 0.35)
+    .sort((a, b) => a.seq - b.seq)
+    .map(c => c.sentence);
   const foundLogic = LOGIC_WORDS.filter(w => String(q.text || '').includes(w));
 
   return {
@@ -258,6 +266,7 @@ export function buildRichHelp(q, kind) {
   if (kind === 'answer') {
     return {
       content: q.answer,
+      clues: extractQuestionClues(q),
       compare: {
         weakTrap: tpl.weakTrap,
         points: q.points,
@@ -266,8 +275,32 @@ export function buildRichHelp(q, kind) {
     };
   }
 
+  const clues = extractQuestionClues(q);
+  const evidenceAnswer = clues.sentences.length
+    ? clues.sentences.slice(0, 2).map((s, idx) => `（${idx + 1}）${s}`).join(' ')
+    : (q.tip || '紧扣题干指定段落中的动作、数字或对比句子提取证据。');
+  const pointsAnswer = (q.points || [])
+    .map((p, idx) => `要点 ${idx + 1}（${p.max}分）：${p.text}`)
+    .join('；');
+  const checkPairs = [
+    {
+      q: tpl.checks[0] || '判断后面是否紧跟着原文具体事实或细节？',
+      a: evidenceAnswer
+    },
+    {
+      q: tpl.checks[1] || '“事实 → 结论”之间那半句因果解释或采分点写完整了吗？',
+      a: pointsAnswer || q.answer
+    },
+    {
+      q: tpl.checks[2] || '对照题干设定的具体问法，完整合格答案应包含什么？',
+      a: `参考作答（共 ${maxPts} 分，建议分 ${q.points.length} 点）：${q.answer}`
+    }
+  ];
+
   return {
     content: q.followup || '回看原文，先标出对应段落事实，再检查“证据→结论”中间因果是否完整。',
+    clues,
+    checkPairs,
     checklist: tpl.checks
   };
 }
