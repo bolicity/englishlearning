@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>九上语文一模 · 默写最小必背清单 V1</title>
+<style>
+:root{--red:#dc2626;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--soft:#f8fafc}
+*{box-sizing:border-box}
+body{margin:0;background:#f8fafc;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+a{color:var(--red)}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+.crumb{font-size:13px;color:var(--muted)}
+.crumb a{color:var(--muted);text-decoration:none}
+h1{font-size:26px;margin:10px 0 6px}
+.lead{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.fact{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.fact b{display:block;font-size:22px;color:var(--red)}
+.fact span{font-size:12.5px;color:var(--muted)}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.box h2{font-size:18px;margin:0 0 10px}
+.box p{margin:6px 0;font-size:14.5px}
+.toolbar{position:sticky;top:0;z-index:5;background:#f8fafcee;backdrop-filter:blur(6px);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line)}
+.toolbar button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer;min-height:40px}
+.toolbar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toolbar .count{margin-left:auto;align-self:center;font-size:13px;color:var(--muted)}
+.grade{margin-top:22px}
+.grade>h2{font-size:19px;border-left:4px solid var(--red);padding-left:10px;margin:0 0 10px}
+.piece{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;break-inside:avoid}
+.piece h3{font-size:16px;margin:0 0 6px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.piece h3 small{font-weight:400;color:var(--muted);font-size:13px}
+.tag{font-size:11.5px;border-radius:4px;padding:1px 6px;font-weight:600}
+.tag.only{background:#fef3c7;color:#92400e}
+.line{display:grid;grid-template-columns:22px 52px 1fr;gap:6px;align-items:start;padding:7px 0;border-top:1px dashed var(--line)}
+.line:first-of-type{border-top:0}
+.line input{margin-top:6px;width:16px;height:16px}
+.lv{font-size:11.5px;font-weight:700;border-radius:4px;text-align:center;padding:2px 0;margin-top:3px}
+.lv1{background:#fee2e2;color:#991b1b}
+.lv2{background:#e2e8f0;color:#334155}
+.txt{font-family:"Songti SC",SimSun,serif;font-size:17.5px;line-height:1.8}
+.txt .e{color:var(--red);font-weight:700;border-bottom:2px solid #fca5a5}
+.hint{font-size:12.5px;color:var(--muted);font-family:inherit;display:block;margin-top:1px}
+.line.done .txt{color:#64748b}
+.hide2 .line[data-lv="2"]{display:none}
+.quiz .ans{filter:blur(7px);cursor:pointer;user-select:none}
+.quiz .ans.show{filter:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#fff5f5;border:1px solid #fecaca;border-radius:6px;padding:3px 8px;font-size:14px}
+.chip b{color:var(--red)}
+.chip i{font-style:normal;color:var(--muted);font-size:12px;margin-left:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid #cbd5e1;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#e7e6e6}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.book{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;break-inside:avoid}
+.book h3{margin:0 0 4px;font-size:16px}
+.book .who{font-size:13px;color:var(--muted);margin-bottom:6px}
+.book ul{margin:0;padding-left:18px;font-size:14px}
+.pri{font-size:11.5px;background:#fee2e2;color:#991b1b;border-radius:4px;padding:1px 6px;margin-left:6px}
+@media(max-width:700px){.facts{grid-template-columns:1fr 1fr}.books{grid-template-columns:1fr}.line{grid-template-columns:20px 46px 1fr}.txt{font-size:17px}h1{font-size:22px}}
+@media print{
+  body{background:#fff}
+  .toolbar,.crumb,.noprint{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .piece,.book,.box,.fact{border-color:#999}
+  .quiz .ans{filter:none}
+  .line input{display:none}
+  .line{grid-template-columns:46px 1fr}
+  .grade{break-before:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">学习中心</a> · <a href="chinese.html">初中语文</a> · <b>一模默写最小必背清单</b></div>
+  <h1>九上语文一模 · 默写最小必背清单</h1>
+  <p class="lead">依据学校《九上语文一模范围》整理。只收打★篇目里最常考的句子，不要求背全文。红字是容易写错的字。</p>
+
+  <div class="facts">
+    <div class="fact"><b id="nPieces">42</b><span>篇★要求默写</span></div>
+    <div class="fact"><b id="nLv1">-</b><span>句第一档（每篇 1 句，必须会）</span></div>
+    <div class="fact"><b id="nLv2">-</b><span>句第二档（时间够再背）</span></div>
+    <div class="fact"><b id="nChars">-</b><span>个易错字（单独过两遍）</span></div>
+  </div>
+
+  <div class="box">
+    <h2>怎么用</h2>
+    <p>1. 先只背<b>第一档</b>：每篇 1 句，共 42 句，每天 8–9 句，5 天背完。</p>
+    <p>2. 第一档能默写对，再加<b>第二档</b>。第二档不要求全部会，能多会一句是一句。</p>
+    <p>3. 背的时候重点看红字。上海默写错一个字整空不得分，写对比背多更重要。</p>
+    <p>4. 点上方“遮住后半句”，看前半句默写后半句，点模糊处核对。会了就打勾，进度保存在本机。</p>
+    <p>5. 课内古诗文阅读题试卷会印原文，不需要背原文，只要看得懂句子意思（每句下方灰字就是大意）。</p>
+  </div>
+
+  <div class="toolbar noprint">
+    <button id="btnLv1">只看第一档</button>
+    <button id="btnQuiz">遮住后半句（自测）</button>
+    <button id="btnPrint">打印</button>
+    <button id="btnReset">清空打勾</button>
+    <span class="count" id="progress"></span>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="box" id="chars">
+    <h2>易错字汇总（从上面红字自动汇总）</h2>
+    <p style="color:#475569;font-size:13px">每个字在本子上写两遍，连同前后的字一起写。灰色小字是常见写错的样子。</p>
+    <div class="chips" id="charChips"></div>
+  </div>
+
+  <div class="box">
+    <h2>不考默写、只需读懂的篇目</h2>
+    <p><b>古诗（没有★）：</b>《野望》王绩、《渡荆门送别》李白。可能考赏析，读懂诗意和情感即可。</p>
+    <p><b>古文（没有★）：</b>《咏雪》《陈太丘与友期行》《诫子书》《狼》《穿井得一人》《杞人忧天》《富贵不能淫》《愚公移山》《庄子与惠子游于濠梁之上》《大道之行也》。考试会给原文，读懂意思、认识重点实词即可。</p>
+    <p><b>只默写：</b>《湖心亭看雪》《邹忌讽齐王纳谏》只考默写，不用准备这两篇的文言阅读大题。</p>
+  </div>
+
+  <div class="box">
+    <h2>整本书 8 本 · 一本只记四件事</h2>
+    <p style="color:#475569;font-size:13px">不用重读整本书。每本记住：作者、体裁、主要人物和情节、主题。标“优先”的先看。</p>
+    <div class="books">
+      <div class="book"><h3>《简·爱》<span class="pri">优先</span></h3><div class="who">英国 · 夏洛蒂·勃朗特 · 长篇小说</div><ul>
+        <li>简·爱幼年是孤儿，寄养在舅妈里德太太家受欺负；后进洛伍德学校，好友海伦·彭斯病逝。</li>
+        <li>到桑菲尔德庄园做家庭教师，与罗切斯特相爱；婚礼上得知他已有妻子（疯女人伯莎），简·爱离开。</li>
+        <li>拒绝表兄圣约翰的求婚，得到遗产后回到失明、残疾的罗切斯特身边。</li>
+        <li>主题：追求独立、平等和人格尊严。名句：“我们的精神是同等的。”</li></ul></div>
+      <div class="book"><h3>《唐诗三百首》<span class="pri">优先</span></h3><div class="who">清代 · 蘅塘退士（孙洙）编选 · 唐诗选本</div><ul>
+        <li>按诗体编排：五言古诗、七言古诗、五律、七律、五绝、七绝、乐府等。</li>
+        <li>代表诗人：李白（豪放飘逸）、杜甫（沉郁顿挫）、王维（诗中有画）。</li>
+        <li>课内《黄鹤楼》《使至塞上》《春望》《行路难》《白雪歌送武判官归京》都可作答题例子。</li>
+        <li>答题方法：说出诗题和作者 + 一句诗 + 写了什么景、表达什么情。</li></ul></div>
+      <div class="book"><h3>《红岩》<span class="pri">优先</span></h3><div class="who">罗广斌、杨益言 · 长篇小说</div><ul>
+        <li>背景：解放前夕，重庆渣滓洞、白公馆监狱里共产党员的斗争。</li>
+        <li>江姐（江雪琴）：受竹签钉手指酷刑仍不屈服；许云峰：从容就义。</li>
+        <li>成岗：写下《我的“自白”书》；华子良：装疯多年，为狱中传递消息；小萝卜头：狱中长大的孩子。</li>
+        <li>叛徒甫志高出卖同志。主题：革命者坚贞不屈的信念。</li></ul></div>
+      <div class="book"><h3>《红星照耀中国》<span class="pri">优先</span></h3><div class="who">美国记者 · 埃德加·斯诺 · 纪实作品（又名《西行漫记》）</div><ul>
+        <li>1936 年作者进入陕甘宁边区采访，是第一个采访红区的西方记者。</li>
+        <li>记录毛泽东、周恩来、彭德怀等人的经历，以及长征（飞夺泸定桥、过草地）。</li>
+        <li>写了红军战士、“红小鬼”和边区百姓的普通生活。</li>
+        <li>意义：向世界真实介绍了中国共产党和红军。</li></ul></div>
+      <div class="book"><h3>《朝花夕拾》</h3><div class="who">鲁迅 · 回忆性散文集（原名《旧事重提》，共 10 篇）</div><ul>
+        <li>《阿长与〈山海经〉》：长妈妈为“我”买来《山海经》。</li>
+        <li>《从百草园到三味书屋》：童年乐园与私塾先生寿镜吾。</li>
+        <li>《藤野先生》：日本老师认真批改讲义，没有民族偏见。</li>
+        <li>主题：回忆童年和青年往事，有温情，也有对旧社会的批判。</li></ul></div>
+      <div class="book"><h3>《西游记》</h3><div class="who">明代 · 吴承恩 · 长篇章回体神魔小说（100 回）</div><ul>
+        <li>唐僧师徒四人西天取经，经历九九八十一难。</li>
+        <li>孙悟空：大闹天宫、三打白骨精、三借芭蕉扇。</li>
+        <li>猪八戒贪吃懒惰但憨厚，沙僧忠厚踏实，唐僧意志坚定但有时人妖不分。</li>
+        <li>主题：坚持信念、克服困难。</li></ul></div>
+      <div class="book"><h3>《昆虫记》</h3><div class="who">法国 · 法布尔 · 科普作品</div><ul>
+        <li>作者长期观察昆虫，记录它们的习性。</li>
+        <li>蝉：地下生活四年，地上歌唱约一个月；圣甲虫推粪球；还有螳螂、蜘蛛、松毛虫等。</li>
+        <li>特点：把科学知识和文学描写结合起来，语言生动。</li>
+        <li>被称为“昆虫的史诗”。</li></ul></div>
+      <div class="book"><h3>《经典常谈》</h3><div class="who">朱自清 · 学术普及读物（13 篇）</div><ul>
+        <li>介绍《说文解字》《周易》《尚书》《诗经》、三礼、《春秋》三传、四书、《战国策》、《史记》《汉书》、诸子、辞赋、诗、文。</li>
+        <li>作用：了解中国古代经典的入门向导。</li>
+        <li>语言通俗，深入浅出。</li>
+        <li>答题时可说明：读某部经典前，可先读书中对应篇目了解来历和价值。</li></ul></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>到一模前的安排（每天 10–15 分钟）</h2>
+    <table>
+      <tr><th style="width:22%">时间</th><th>内容</th></tr>
+      <tr><td>第 1 周</td><td>第一档 42 句，每天 8–9 句；每天先默写前一天的句子再背新的。</td></tr>
+      <tr><td>第 2 周</td><td>第二档九年级上册部分（篇目最新，出题比例高），再补八年级。</td></tr>
+      <tr><td>第 3 周</td><td>易错字汇总每字写两遍；名著四本“优先”各看一遍卡片。</td></tr>
+      <tr><td>考前 1 周</td><td>用“遮住后半句”把打过勾的句子全部重测一遍，错的回到本子上重写。</td></tr>
+    </table>
+  </div>
+  <p class="noprint" style="font-size:12.5px;color:#475569">相关：<a href="exam2-classical-V1.html">阶段练习二古诗文全文（含拼音）</a> · <a href="recitation-drill-V1.html">理解性默写自测</a></p>
+</div>
+
+<script>
+'use strict';
+// [篇名, 作者/出处, 年级, 是否只默写, [[句子, 档次, 大意], ...]]，{字} 为易错字
+const DATA = [
+ ['伯牙鼓琴','《吕氏春秋》','六年级',0,[
+  ['善哉乎鼓琴，{巍}{巍}乎若太山。',1,'钟子期听出琴声里的高山'],
+  ['善哉乎鼓琴，汤汤乎若流水。',2,'听出琴声里的流水（汤汤 shāng shāng）'],
+  ['钟子期死，伯牙破琴绝{弦}，终身不复鼓琴。',2,'知音去世，伯牙不再弹琴']]],
+ ['观沧海','曹操','七年级上',0,[
+  ['日月之行，若出其中；星汉{灿}{烂}，若出其里。',1,'想象大海吞吐日月星辰，显出诗人胸怀'],
+  ['水何{澹}{澹}，山岛{竦}{峙}。',2,'海水荡漾，山岛高耸'],
+  ['秋风萧{瑟}，洪波涌起。',2,'秋风中巨浪翻腾']]],
+ ['次北固山下','王湾','七年级上',0,[
+  ['海日生残夜，江春入旧年。',1,'夜未尽日已出，旧年未过春已到，含新旧交替的道理'],
+  ['潮平两岸阔，风正一帆{悬}。',2,'江面开阔，顺风行船'],
+  ['乡书何处达？归雁洛阳边。',2,'托大雁捎家书，表达思乡']]],
+ ['闻王昌龄左迁龙标遥有此寄','李白','七年级上',0,[
+  ['我寄愁心与明月，随君直到夜郎西。',1,'把对友人的牵挂托付给明月'],
+  ['杨花落尽子{规}啼，闻道龙标过五溪。',2,'暮春时节听说友人被贬远方']]],
+ ['天净沙·秋思','马致远','七年级上',0,[
+  ['夕阳西下，断肠人在天涯。',1,'点明漂泊天涯的游子之悲'],
+  ['枯{藤}老树昏{鸦}，小桥流水人家，古道西风{瘦}马。',2,'一连串秋景，烘托凄凉']]],
+ ['《论语》十二章','《论语》','七年级上',0,[
+  ['学而不思则{罔}，思而不学则{殆}。',1,'学习和思考要结合'],
+  ['学而时习之，不亦说乎？',2,'学了按时温习，是快乐的事（说同“悦”）'],
+  ['温故而知新，可以为师矣。',2,'温习旧知能有新体会'],
+  ['三人行，必有我师焉。择其善者而从之，其不善者而改之。',2,'虚心向别人学习'],
+  ['岁寒，然后知松柏之后{凋}也。',2,'比喻人在困境中显出品格'],
+  ['三军可夺帅也，匹夫不可夺志也。',2,'人要有坚定的志向'],
+  ['博学而{笃}志，切问而近思，仁在其中矣。',2,'广泛学习、坚守志向、多问多想']]],
+ ['黄鹤楼','崔颢','八年级上',0,[
+  ['日暮乡关何处是？烟波江上使人愁。',1,'黄昏望江，引出思乡之愁'],
+  ['晴川历历汉阳树，芳草{萋}{萋}{鹦}{鹉}洲。',2,'登楼所见晴日江景'],
+  ['昔人已乘黄鹤去，此地空余黄鹤楼。',2,'由传说写起，有物是人非之感']]],
+ ['使至塞上','王维','八年级上',0,[
+  ['大漠孤烟直，长河落日圆。',1,'塞外雄浑壮阔的景象'],
+  ['征{蓬}出汉塞，归雁入胡天。',2,'以飞蓬、归雁自比，写漂泊之感']]],
+ ['钱塘湖春行','白居易','八年级上',0,[
+  ['乱花渐欲迷人眼，浅草才能{没}马蹄。',1,'早春花草，写出春意渐浓'],
+  ['几处早{莺}争暖树，谁家新燕{啄}春泥。',2,'莺燕活动，早春生机']]],
+ ['饮酒（其五）','陶渊明','八年级上',0,[
+  ['采菊东{篱}下，悠然见南山。',1,'闲适自在，与自然相融'],
+  ['问君何能尔？心远地自偏。',2,'心境远离世俗，住处自然清静'],
+  ['此中有真意，欲辨已忘言。',2,'领悟到人生真谛，却难以言说']]],
+ ['春望','杜甫','八年级上',0,[
+  ['感时花{溅}泪，恨别鸟惊心。',1,'忧国伤时、思念亲人'],
+  ['国破山河在，城春草木深。',2,'国都沦陷后的荒凉'],
+  ['{烽}火连三月，家书{抵}万金。',2,'战乱中家书珍贵'],
+  ['白头{搔}更短，浑欲不胜{簪}。',2,'愁得白发稀少']]],
+ ['雁门太守行','李贺','八年级上',0,[
+  ['报君黄金台上意，提{携}玉龙为君死。',1,'将士誓死报效国家'],
+  ['黑云压城城欲{摧}，甲光向日金{鳞}开。',2,'敌军压境，守军严阵以待']]],
+ ['赤壁','杜牧','八年级上',0,[
+  ['东风不与周郎便，铜雀春深{锁}二乔。',1,'假设东风不帮周瑜，借史抒怀'],
+  ['折{戟}沉沙铁未{销}，自将磨洗认前朝。',2,'由一件古兵器引出怀古']]],
+ ['渔家傲','李清照','八年级上',0,[
+  ['九万里风鹏正举。风休住，蓬舟吹取三山去！',1,'借大鹏高飞，表达对自由理想的追求'],
+  ['天接云涛连晓雾，星河欲转千帆舞。',2,'梦中天河壮阔的景象'],
+  ['我报路长{嗟}日暮，学诗{谩}有惊人句。',2,'感叹路远时晚、才华无处施展']]],
+ ['三峡','郦道元','八年级上',0,[
+  ['自三峡七百里中，两岸连山，略无{阙}处。',1,'写三峡山的连绵（阙同“缺”）'],
+  ['虽乘奔御风，不以疾也。',2,'夏季江水流速极快'],
+  ['素{湍}绿潭，回清倒影。',2,'春冬水清景美'],
+  ['巴东三峡巫峡长，猿鸣三声泪沾裳。',2,'秋季凄凉的渔歌']]],
+ ['答谢中书书','陶弘景','八年级上',0,[
+  ['山川之美，古来共谈。',1,'总写山川之美，全文中心句'],
+  ['晓雾将歇，猿鸟乱鸣；夕日欲{颓}，沉{鳞}竞跃。',2,'早晚山川的动态美景'],
+  ['实是欲界之仙都。',2,'赞美这里是人间仙境']]],
+ ['记承天寺夜游','苏轼','八年级上',0,[
+  ['何夜无月？何处无竹柏？但少闲人如吾两人者耳。',1,'“闲人”含贬谪的悲凉和自我排遣'],
+  ['庭下如积水空明，水中藻、{荇}交横，盖竹柏影也。',2,'把月光比作积水，竹柏影比作水草']]],
+ ['得道多助，失道寡助','《孟子》','八年级上',0,[
+  ['得道者多助，失道者寡助。',1,'施行仁政的人得到多方支持，全文中心'],
+  ['天时不如地利，地利不如人和。',2,'人心团结最重要'],
+  ['寡助之至，亲戚{畔}之；多助之至，天下顺之。',2,'两种极端结果对比（畔同“叛”）']]],
+ ['生于忧患，死于安乐','《孟子》','八年级上',0,[
+  ['然后知生于忧患而死于安乐也。',1,'忧患使人生存发展，安乐使人走向灭亡'],
+  ['故天将降大任于是人也，必先苦其心志，劳其筋骨，饿其体肤，空乏其身，行{拂}乱其所为，所以动心忍性，曾益其所不能。',2,'成大事前要经受磨炼（此处拂 fú）'],
+  ['入则无法家{拂}士，出则无敌国外患者，国恒亡。',2,'国家也需要忧患（拂 bì）']]],
+ ['关雎','《诗经》','八年级下',0,[
+  ['关关{雎}{鸠}，在河之洲。{窈}{窕}淑女，君子好{逑}。',1,'以鸟鸣起兴，写对美好女子的爱慕']]],
+ ['蒹葭','《诗经》','八年级下',0,[
+  ['{蒹}{葭}苍苍，白露为霜。所谓伊人，在水一方。',1,'秋景中追寻心上人'],
+  ['{溯}{洄}从之，道阻且长。{溯}游从之，宛在水中央。',2,'追寻艰难，人似近还远']]],
+ ['石壕吏','杜甫','八年级下',0,[
+  ['吏呼一何怒！妇啼一何苦！',1,'差役凶狠与老妇悲苦的对比'],
+  ['暮投石壕村，有吏夜捉人。',2,'交代事件起因'],
+  ['天明登前途，独与老翁别。',2,'老妇被抓走，暗示结局']]],
+ ['茅屋为秋风所破歌','杜甫','八年级下',0,[
+  ['安得广厦千万间，大{庇}天下寒士俱欢颜，风雨不动安如山！',1,'推己及人，心系天下寒士'],
+  ['呜呼！何时眼前突{兀}见此屋，吾庐独破受冻死亦足！',2,'宁愿自己受苦也希望别人安居'],
+  ['床头屋漏无干处，雨脚如麻未断绝。',2,'屋漏雨夜的困苦']]],
+ ['卖炭翁','白居易','八年级下',0,[
+  ['可怜身上衣正单，心忧炭贱愿天寒。',1,'衣单却盼天冷，写出老人的矛盾和辛酸'],
+  ['满面尘灰烟火色，两{鬓}苍苍十指黑。',2,'卖炭翁外貌'],
+  ['半匹红{绡}一丈{绫}，系向牛头充炭直。',2,'宫使掠夺，揭露“宫市”']]],
+ ['桃花源记','陶渊明','八年级下',0,[
+  ['土地平旷，屋舍{俨}然，有良田美池桑竹之属。{阡}{陌}交通，鸡犬相闻。',1,'桃花源安宁美好的环境'],
+  ['芳草鲜美，落英{缤}纷。',2,'桃花林美景'],
+  ['黄发垂{髫}，并怡然自乐。',2,'老人小孩都安乐'],
+  ['乃不知有汉，无论魏晋。',2,'与世隔绝']]],
+ ['小石潭记','柳宗元','八年级下',0,[
+  ['潭中鱼可百许头，皆若空游无所依。',1,'侧面写潭水清澈'],
+  ['隔{篁}竹，闻水声，如鸣{珮}环，心乐之。',2,'未见其潭先闻其声'],
+  ['斗折蛇行，明灭可见。',2,'溪流曲折'],
+  ['其岸势犬牙差互，不可知其源。',2,'溪岸交错'],
+  ['以其境过清，不可久居，乃记之而去。',2,'环境冷清，映出作者被贬的心境']]],
+ ['北冥有鱼','《庄子》','八年级下',0,[
+  ['北冥有鱼，其名为{鲲}。{鲲}之大，不知其几千里也。',1,'想象中的巨鱼'],
+  ['怒而飞，其翼若垂天之云。',2,'大鹏奋飞'],
+  ['鹏之{徙}于南冥也，水击三千里，{抟}扶摇而上者九万里。',2,'大鹏南飞的气势']]],
+ ['虽有嘉肴','《礼记》','八年级下',0,[
+  ['学然后知不足，教然后知困。',1,'学和教都能发现自身不足'],
+  ['故曰：教学相长也。',2,'教与学互相促进'],
+  ['虽有至道，弗学，不知其善也。',2,'不学就不知道好处']]],
+ ['行路难（其一）','李白','九年级上',0,[
+  ['长风破浪会有时，直挂云帆济沧海。',1,'相信理想终会实现，乐观自信'],
+  ['欲渡黄河冰塞川，将登太行雪满山。',2,'比喻人生道路艰难'],
+  ['行路难！行路难！多{歧}路，今安在？',2,'仕途迷茫'],
+  ['停杯投{箸}不能食，拔剑四顾心茫然。',2,'苦闷茫然']]],
+ ['酬乐天扬州初逢席上见赠','刘禹锡','九年级上',0,[
+  ['沉舟侧畔千帆过，病树前头万木春。',1,'新事物必将取代旧事物，乐观豁达'],
+  ['怀旧空吟闻笛赋，到乡翻似烂{柯}人。',2,'久贬归来，物是人非'],
+  ['今日听君歌一曲，暂凭杯酒长精神。',2,'答谢友人，振作精神']]],
+ ['水调歌头','苏轼','九年级上',0,[
+  ['但愿人长久，千里共{婵}{娟}。',1,'对亲人的美好祝愿'],
+  ['人有悲欢离合，月有阴晴圆缺，此事古难全。',2,'人生聚散如月圆缺，自我宽慰'],
+  ['我欲乘风归去，又恐{琼}楼玉宇，高处不胜寒。',2,'出世与入世的矛盾'],
+  ['明月几时有？把酒问青天。',2,'开篇问月']]],
+ ['十五从军征','汉乐府（佚名）','九年级上',0,[
+  ['十五从军征，八十始得归。',1,'从军六十五年，控诉兵役'],
+  ['{羹}饭一时熟，不知{贻}阿谁。',2,'无亲人可分享，孤苦'],
+  ['出门东向看，泪落沾我衣。',2,'老兵的悲伤']]],
+ ['白雪歌送武判官归京','岑参','九年级上',0,[
+  ['忽如一夜春风来，千树万树梨花开。',1,'把雪花比作梨花，奇丽'],
+  ['山回路转不见君，雪上空留马行处。',2,'送别后的惆怅'],
+  ['北风卷地白草折，胡天八月即飞雪。',2,'塞外八月飞雪']]],
+ ['南乡子·登京口北固亭有怀','辛弃疾','九年级上',0,[
+  ['天下英雄谁敌手？曹刘。生子当如孙仲谋。',1,'赞孙权，讽南宋朝廷无能'],
+  ['千古兴亡多少事？悠悠。不尽长江滚滚流。',2,'感叹历史兴亡'],
+  ['何处望神州？满眼风光北固楼。',2,'登楼远望，忧念中原']]],
+ ['过零丁洋','文天祥','九年级上',0,[
+  ['人生自古谁无死？留取丹心照汗青。',1,'以死明志，民族气节'],
+  ['山河破碎风飘{絮}，身世浮沉雨打{萍}。',2,'国家与个人命运相连'],
+  ['惶恐滩头说惶恐，零丁洋里叹零丁。',2,'借地名写心境']]],
+ ['山坡羊·潼关怀古','张养浩','九年级上',0,[
+  ['兴，百姓苦；亡，百姓苦。',1,'王朝兴亡受苦的都是百姓'],
+  ['峰{峦}如聚，波涛如怒，山河表里潼关路。',2,'潼关险要'],
+  ['伤心秦汉经行处，宫{阙}万间都做了土。',2,'繁华化为尘土']]],
+ ['岳阳楼记','范仲淹','九年级上',0,[
+  ['先天下之忧而忧，后天下之乐而乐。',1,'全文主旨，以天下为己任'],
+  ['不以物喜，不以己悲。',2,'不因外物和个人得失而悲喜'],
+  ['居庙堂之高则忧其民；处江湖之远则忧其君。',2,'在朝在野都心怀国家'],
+  ['{衔}远山，吞长江，浩浩汤汤，横无际涯。',2,'洞庭湖的气势'],
+  ['长烟一空，{皓}月千里，浮光跃金，静影沉{璧}。',2,'月下湖景']]],
+ ['醉翁亭记','欧阳修','九年级上',0,[
+  ['醉翁之意不在酒，在乎山水之间也。',1,'真正乐趣在山水'],
+  ['山水之乐，得之心而{寓}之酒也。',2,'借酒表达游山水之乐'],
+  ['野芳发而幽香，佳木秀而繁阴，风霜高洁，水落而石出者，山间之四时也。',2,'山中四季景色'],
+  ['人知从太守游而乐，而不知太守之乐其乐也。',2,'太守以百姓之乐为乐']]],
+ ['曹刿论战','《左传》','九年级上',0,[
+  ['夫战，勇气也。一鼓作气，再而衰，三而竭。',1,'作战靠士气'],
+  ['肉食者{鄙}，未能远谋。',2,'当权者目光短浅'],
+  ['彼{竭}我盈，故克之。',2,'敌方士气耗尽我方正旺'],
+  ['夫大国，难测也，惧有伏焉。',2,'谨慎追击']]],
+ ['出师表','诸葛亮','九年级上',0,[
+  ['受任于败军之际，奉命于危难之间。',1,'临危受命'],
+  ['亲贤臣，远小人，此先汉所以兴隆也；亲小人，远贤臣，此后汉所以{倾}{颓}也。',2,'总结兴衰教训'],
+  ['臣本布衣，躬耕于南阳，苟全性命于乱世，不求闻达于诸侯。',2,'自述出身与本心'],
+  ['不宜妄自{菲}薄，引喻失义，以{塞}忠谏之路也。',2,'劝后主广开言路'],
+  ['庶竭{驽}钝，{攘}除奸凶，兴复汉室，还于旧都。',2,'北伐目标']]],
+ ['湖心亭看雪','张岱','九年级上',1,[
+  ['雾{凇}{沆}{砀}，天与云与山与水，上下一白。',1,'雪后天地一片白茫茫'],
+  ['湖上影子，惟长堤一痕、湖心亭一点、与余舟一{芥}、舟中人两三粒而已。',2,'用白描写景物之小、天地之大'],
+  ['莫说相公痴，更有痴似相公者。',2,'借舟子之口写“痴”']]],
+ ['邹忌讽齐王纳谏','《战国策》','九年级上',1,[
+  ['吾妻之美我者，私我也；妾之美我者，{畏}我也；客之美我者，欲有求于我也。',1,'邹忌明白被赞美的原因'],
+  ['群臣吏民能面刺寡人之过者，受上赏；',2,'齐王下令纳谏'],
+  ['此所谓战胜于朝廷。',2,'修明内政就能使别国归服']]]
+];
+// 常见写错的样子（只列能确定的）
+const WRONG = {'竦':'耸','罔':'惘','殆':'怠','凋':'雕','萋':'凄','蓬':'篷','篱':'离','溅':'贱','抵':'低','搔':'骚','簪':'赞','摧':'催','戟':'载','销':'消','嗟':'差','谩':'漫','阙':'缺','湍':'端','畔':'伴','拂':'佛','雎':'睢','逑':'求','溯':'朔','洄':'回','鬓':'宾','绡':'消','俨':'严','髫':'召','篁':'皇','珮':'佩','徙':'徒','抟':'搏','歧':'岐','箸':'著','柯':'坷','婵':'禅','贻':'怡','萍':'苹','峦':'恋','衔':'街','皓':'浩','璧':'壁','寓':'遇','竭':'渴','菲':'非','驽':'奴','攘':'壤','凇':'松','沆':'坑','砀':'荡','芥':'介','缤':'宾','鲲':'昆','啄':'琢','烽':'峰','鳞':'磷','锁':'琐'};
+
+const KEY = 'yimo-essentials-v1';
+const done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const markup = s => esc(s).replace(/\{(.)\}/g, '<span class="e">$1</span>');
+const plain = s => s.replace(/[{}]/g, '');
+
+function splitLine(t) {
+  // 前半句作提示，后半句遮住
+  const p = plain(t);
+  const m = p.search(/[，；？！。]/);
+  if (m < 0 || m >= p.length - 2) return [t, ''];
+  // 找到原串中对应位置
+  let count = -1, idx = 0;
+  for (; idx < t.length; idx++) { if (t[idx] !== '{' && t[idx] !== '}') count++; if (count === m) break; }
+  return [t.slice(0, idx + 1), t.slice(idx + 1)];
+}
+
+function render() {
+  const grades = [...new Set(DATA.map(d => d[2]))];
+  let html = '';
+  for (const g of grades) {
+    html += `<section class="grade"><h2>${g}</h2>`;
+    DATA.filter(d => d[2] === g).forEach(([title, author, , only, lines]) => {
+      html += `<div class="piece"><h3>${esc(title)} <small>${esc(author)}</small>${only ? '<span class="tag only">只默写</span>' : ''}</h3>`;
+      lines.forEach(([t, lv, hint], i) => {
+        const id = `${title}#${i}`;
+        const [a, b] = splitLine(t);
+        html += `<div class="line${done.has(id) ? ' done' : ''}" data-lv="${lv}"><input type="checkbox" data-id="${esc(id)}" ${done.has(id) ? 'checked' : ''} aria-label="已会"><span class="lv lv${lv}">${lv === 1 ? '第一档' : '第二档'}</span><div class="txt">${markup(a)}<span class="ans">${markup(b)}</span><span class="hint">${esc(hint)}</span></div></div>`;
+      });
+      html += `</div>`;
+    });
+    html += `</section>`;
+  }
+  document.getElementById('list').innerHTML = html;
+}
+
+function stats() {
+  const all = DATA.flatMap(d => d[4].map((l, i) => ({ id: `${d[0]}#${i}`, lv: l[1], t: l[0] })));
+  const lv1 = all.filter(x => x.lv === 1), lv2 = all.filter(x => x.lv === 2);
+  document.getElementById('nPieces').textContent = DATA.length;
+  document.getElementById('nLv1').textContent = lv1.length;
+  document.getElementById('nLv2').textContent = lv2.length;
+  const d1 = lv1.filter(x => done.has(x.id)).length, d2 = lv2.filter(x => done.has(x.id)).length;
+  document.getElementById('progress').textContent = `已会：第一档 ${d1}/${lv1.length} · 第二档 ${d2}/${lv2.length}`;
+  // 易错字（按首次出现顺序，连同所在词）
+  const seen = new Map();
+  for (const x of all) {
+    const p = x.t;
+    const re = /\{(.)\}/g; let m;
+    while ((m = re.exec(p))) {
+      const ch = m[1];
+      if (seen.has(ch)) continue;
+      const clean = plain(p); const pos = plain(p.slice(0, m.index)).length;
+      const hz = c => !!c && /[\u4e00-\u9fff]/.test(c);
+      const L = hz(clean[pos - 1]) ? clean[pos - 1] : '', R = hz(clean[pos + 1]) ? clean[pos + 1] : '';
+      const word = L + ch + R;
+      seen.set(ch, word);
+    }
+  }
+  document.getElementById('nChars').textContent = seen.size;
+  document.getElementById('charChips').innerHTML = [...seen].map(([ch, w]) =>
+    `<span class="chip">${esc(w).replace(ch, `<b>${ch}</b>`)}${WRONG[ch] && WRONG[ch] !== ch ? `<i>不是“${WRONG[ch]}”</i>` : ''}</span>`).join('');
+}
+
+render(); stats();
+document.getElementById('list').addEventListener('change', e => {
+  const cb = e.target.closest('input[data-id]'); if (!cb) return;
+  cb.checked ? done.add(cb.dataset.id) : done.delete(cb.dataset.id);
+  cb.closest('.line').classList.toggle('done', cb.checked);
+  localStorage.setItem(KEY, JSON.stringify([...done])); stats();
+});
+document.getElementById('list').addEventListener('click', e => {
+  const a = e.target.closest('.ans'); if (a && document.body.classList.contains('quiz')) a.classList.toggle('show');
+});
+const tog = (btn, cls, on, off) => { const b = document.getElementById(btn); b.onclick = () => { const v = document.body.classList.toggle(cls); b.classList.toggle('on', v); b.textContent = v ? on : off; document.querySelectorAll('.ans.show').forEach(x => x.classList.remove('show')); }; };
+tog('btnLv1', 'hide2', '显示全部（含第二档）', '只看第一档');
+tog('btnQuiz', 'quiz', '显示全文', '遮住后半句（自测）');
+document.getElementById('btnPrint').onclick = () => window.print();
+document.getElementById('btnReset').onclick = () => { if (!confirm('清空全部打勾记录？')) return; done.clear(); localStorage.removeItem(KEY); render(); stats(); };
+</script>
+</body>
+</html>
