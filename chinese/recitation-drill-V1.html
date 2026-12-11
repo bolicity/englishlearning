@@ -176,7 +176,7 @@ td.c{text-align:center;font-variant-numeric:tabular-nums}
 <main>
   <header>
     <div class="hrow">
-      <div class="crumb"><a href="../index.html">学习中心</a> · <a href="chinese.html">初中语文</a> · <b>理解性默写自测</b> · <a class="pl" href="chinese-repair-plan-V1.html">8 个月补习计划 ↗</a></div>
+      <div class="crumb"><a href="../index.html">学习中心</a> · <a href="chinese.html">初中语文</a> · <b>理解性默写自测</b> · <a class="pl" href="ai-sprint-V4.html">30 天阅读冲刺 ↗</a></div>
       <div class="hbtns">
         <button class="btn on" id="mHide">填空默写</button>
         <button class="btn" id="mRecite">背诵模式</button>
@@ -552,7 +552,7 @@ function renderStat(){
   const byv = DATA.map((v,vi)=>({v, done:v.items.filter((_,ii)=>streak(vi,ii)>=3).length, n:v.items.length}));
   const hzTotal = new Set(); FLAT.forEach(({it})=>it.hardList.forEach(h=>hzTotal.add(h.zi)));
   document.getElementById('view').innerHTML=`
-    <div class="warn"><b>为什么只盯默写不够：</b>27 届上海中考语文已改三大板块——积累与运用约 20 分（默写仅 6 分）、阅读 70 分、作文 60 分。默写从旧卷约 12 分缩到 6 分，光背诗最多值 6 分。默写要「零错字」保住这 6 分，但提分主力在阅读和作文，见 <a href="chinese-repair-plan-V1.html">8个月补习计划</a>。</div>
+    <div class="warn"><b>为什么只盯默写不够：</b>27 届上海中考语文已改三大板块——积累与运用约 20 分（默写仅 6 分）、阅读 70 分、作文 60 分。默写从旧卷约 12 分缩到 6 分，光背诗最多值 6 分。默写要「零错字」保住这 6 分，但提分主力在阅读和作文，见 <a href="ai-sprint-V4.html">30天AI阅读冲刺</a>。</div>
     <div class="card">
       <div class="overview">
         <div class="ov"><b>${done}</b><span>篇连续 3 次无错（过关）</span></div>

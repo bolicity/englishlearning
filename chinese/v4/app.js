@@ -2,6 +2,8 @@
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const state = { catalog: [], day: 1, lesson: null, history: [], test: null, profile: '', recording: null, recordingId: null, loading: false, clock: null, seconds: 0 };
+const passageTexts = new Map();
+const helpCache = new Map();
 let noticeTimer;
 function notice(text) { $('#notice').textContent = text; $('#notice').hidden = false; clearTimeout(noticeTimer); noticeTimer = setTimeout(() => { $('#notice').hidden = true; }, 12000); }
 function storageGet(key, fallback = null) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } }
@@ -25,11 +27,48 @@ function feedback(row) {
   const r = row.result;
   return `<div class="feedback"><h4><span class="score">${r.score} / ${r.max}</span>　${row.attempt === 2 ? '二次评分' : '首次评分'}${row.assisted ? ' · 辅助练习' : ' · 独立作答'}</h4>${r.points.map(p => `<div class="point"><b>${p.earned}/${p.max}</b><div>${esc(p.text)}${p.evidence ? `<p>你的证据：“${esc(p.evidence)}”</p>` : ''}<p>${esc(p.reason)}</p></div></div>`).join('')}<p>${esc(r.feedback)}</p><p class="next">下一步：${esc(r.nextStep)}</p><p class="input-note">DeepSeek 真实评分 · 已保存到数据库 · ${esc(r.model)}</p></div>`;
 }
+function highlightLogic(escapedHtml, logicWords) {
+  let out = escapedHtml;
+  const sorted = [...(logicWords || [])].sort((a, b) => b.length - a.length);
+  if (!sorted.length) return out;
+  const rx = new RegExp(sorted.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+  return out.replace(rx, m => `<mark class="clue-logic">${m}</mark>`);
+}
+function renderPassageClues(rawText, clues) {
+  const sentences = clues?.sentences || [];
+  const logicWords = clues?.logicWords || [];
+  return String(rawText || '').split('\n').map(line => {
+    if (line.startsWith('【注释】') || line.startsWith('【来源】')) return esc(line);
+    const parts = line.split(/(?<=[。！？；])/);
+    return parts.map(part => {
+      const trimmed = part.trim();
+      if (!trimmed) return esc(part);
+      const isCore = sentences.some(s => trimmed.includes(s) || s.includes(trimmed));
+      const safe = highlightLogic(esc(part), logicWords);
+      return isCore ? `<mark class="clue-core">${safe}</mark>` : `<span class="clue-dim">${safe}</span>`;
+    }).join('');
+  }).join('\n');
+}
+function renderRichHelpBox(kind, result) {
+  if (kind === 'tip' && result.skillGuide) {
+    const g = result.skillGuide;
+    return `<div class="help-card"><div class="help-scaffold"><h4>💡 ${esc(g.skill)} · 思路拆解（共 ${g.maxScore} 分 / 建议分 ${g.pointCount} 点作答）</h4>${g.tip ? `<p><strong>核心点拨：</strong>${esc(g.tip)}</p>` : ''}<ul>${g.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ul><h4 style="margin-top:10px">📋 可直接套用的答题骨架</h4><pre>${esc(g.scaffold)}</pre><button type="button" class="help-apply" data-action="apply-scaffold">✨ 一键套用骨架到作答框</button></div></div>`;
+  }
+  if (kind === 'answer' && result.compare) {
+    const c = result.compare;
+    return `<div class="help-card"><div class="help-compare"><div class="help-weak"><h4>⚠️ 0–1 分常见失分写法（避坑提示）</h4><p>${esc(c.weakTrap)}</p></div><div class="help-strong"><h4>✅ 满分思辨拆解（${c.points.length} 个采分点）</h4><ul>${c.points.map((p, i) => `<li><strong>要点 ${i + 1}（${p.max}分）：</strong>${esc(p.text)}</li>`).join('')}</ul><div class="help-model"><strong>满分参考作答：</strong><p>${esc(c.modelAnswer)}</p></div></div></div></div>`;
+  }
+  if (kind === 'followup' && Array.isArray(result.checklist)) {
+    return `<div class="help-card"><div class="help-check"><h4>🔍 交卷前思辨自检（逐项核对）</h4><p>${esc(result.content)}</p><ul>${result.checklist.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div></div>`;
+  }
+  return `<div class="help-text">${esc(result.content)}</div>`;
+}
 function questionCard(q, index, test = false) {
+  passageTexts.set(q.id, q.text);
   const draft = storageGet(key(q.id), { answer: '', inputMode: 'typed' });
   const rows = state.history.filter(r => r.questionId === q.id && r.mode === 'teach').sort((a,b) => a.attempt - b.attempt);
   const done = !test && rows.length >= 2;
-  return `<article class="question" data-id="${q.id}" data-mode="${test ? 'test' : 'teach'}"><div class="question-header"><span>题 ${String(index + 1).padStart(2,'0')} · ${esc(q.skill)}</span><span>${q.max}分${test ? ' · 独立测试' : ''}</span></div><h3>${esc(q.prompt)}</h3><div class="question-grid"><div class="passage-box"><div class="passage-title"><span>${esc(q.title)}</span><button type="button" class="passage-expand" data-action="expand">展开全文</button></div><div class="passage" tabindex="0" aria-label="${esc(q.title)}原文">${esc(q.text)}</div></div><div class="answer-area"><label for="answer-${q.id}">你的答案</label><textarea id="answer-${q.id}" maxlength="4000" placeholder="先找原文证据，再分点写出判断。也可以点击语音输入，转成文字后修改。" ${done ? 'disabled' : ''}>${esc(draft.answer)}</textarea><span class="input-note" data-draft>草稿自动保存到当前浏览器；未交卷不计成绩。</span><div class="actions"><button class="voice" data-action="voice" ${done ? 'disabled' : ''}>语音输入</button>${test ? '' : `<button class="primary" data-action="grade" ${done ? 'disabled' : ''}>${done ? '已完成两次评分' : rows.length ? '提交二次评分' : '提交AI评分'}</button>${rows.length === 1 ? '<button data-action="retry">重新口述 / 重写</button>' : ''}`}</div><span class="input-note">若浏览器不支持语音，请使用键盘麦克风听写。语音文字可编辑。</span>${test ? '' : `<div class="help-controls"><button data-help="tip">隐藏的技巧</button><button data-help="answer">隐藏的参考答案</button><button data-help="followup">隐藏的追问</button></div><div data-help-content hidden></div><div data-feedback>${rows.map(feedback).join('')}</div>`}</div></div></article>`;
+  return `<article class="question" data-id="${q.id}" data-mode="${test ? 'test' : 'teach'}"><div class="question-header"><span>题 ${String(index + 1).padStart(2,'0')} · ${esc(q.skill)}</span><span>${q.max}分${test ? ' · 独立测试' : ''}</span></div><h3>${esc(q.prompt)}</h3><div class="question-grid"><div class="passage-box"><div class="passage-title"><span>${esc(q.title)}</span><div class="passage-tools">${test ? '' : '<button type="button" class="passage-clue" data-action="clues">🔎 标出原文线索</button>'}<button type="button" class="passage-expand" data-action="expand">展开全文</button></div></div><div class="passage" tabindex="0" aria-label="${esc(q.title)}原文">${esc(q.text)}</div></div><div class="answer-area"><label for="answer-${q.id}">你的答案</label><textarea id="answer-${q.id}" maxlength="4000" placeholder="先找原文证据，再分点写出判断。也可以点击语音输入，转成文字后修改。" ${done ? 'disabled' : ''}>${esc(draft.answer)}</textarea><span class="input-note" data-draft>草稿自动保存到当前浏览器；未交卷不计成绩。</span><div class="actions"><button class="voice" data-action="voice" ${done ? 'disabled' : ''}>语音输入</button>${test ? '' : `<button class="primary" data-action="grade" ${done ? 'disabled' : ''}>${done ? '已完成两次评分' : rows.length ? '提交二次评分' : '提交AI评分'}</button>${rows.length === 1 ? '<button data-action="retry">重新口述 / 重写</button>' : ''}`}</div><span class="input-note">若浏览器不支持语音，请使用键盘麦克风听写。语音文字可编辑。</span>${test ? '' : `<div class="help-controls"><button data-help="tip">💡 技巧与答题骨架</button><button data-help="answer">📊 低分 vs 满分拆解</button><button data-help="followup">🔍 思辨自检追问</button></div><div data-help-content hidden></div><div data-feedback>${rows.map(feedback).join('')}</div>`}</div></div></article>`;
 }
 const STAGES = [
  { id: 'w1', days: [1, 7], label: '第1周 · Day 01–07', title: '读短抓干', focus: '删枝归纳主干、圈限定词，消灭照抄长段' },
@@ -124,9 +163,11 @@ document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>butt
 $('#questions').addEventListener('click',async event => {
  const button = event.target.closest('button'); if(!button)return; const card=button.closest('.question');if(!card)return;
  if(button.dataset.action==='expand'){const box=button.closest('.passage-box');const open=box.classList.toggle('expanded');button.textContent=open?'收起高度':'展开全文';return;}
+ if(button.dataset.action==='clues'){const box=button.closest('.passage-box');const pEl=box.querySelector('.passage');const raw=passageTexts.get(card.dataset.id)||pEl.textContent;if(pEl.dataset.clueOn==='1'){pEl.textContent=raw;pEl.dataset.clueOn='';button.classList.remove('active');button.textContent='🔎 标出原文线索';return;}await busy(button,async()=>{const ck=`${card.dataset.id}:clues`;const res=helpCache.get(ck)||await api('help',{questionId:card.dataset.id,kind:'clues'});helpCache.set(ck,res);pEl.innerHTML=renderPassageClues(raw,res.clues);pEl.dataset.clueOn='1';button.classList.add('active');});button.textContent='✓ 已标出核心线索（点此还原）';return;}
+ if(button.dataset.action==='apply-scaffold'){const ta=card.querySelector('textarea');const pre=card.querySelector('.help-scaffold pre');if(!ta||!pre||ta.disabled)return;ta.value=ta.value.trim()?`${ta.value.trim()}\n\n${pre.textContent}`:pre.textContent;saveDraft(card);ta.focus();notice('已将答题骨架填入文本框，请替换省略号内容！');return;}
  if(button.dataset.action==='voice'){voice(card);return;}
  if(button.dataset.action==='retry'){stopVoice();card.querySelector('textarea').value='';card.querySelector('textarea').disabled=false;saveDraft(card);card.querySelector('textarea').focus();notice('请重新组织答案或再次口述。首次评分会保留。');return;}
- if(button.dataset.help){const box=card.querySelector('[data-help-content]');if(!box.hidden && box.dataset.kind===button.dataset.help){box.hidden=true;return;}await busy(button,async()=>{const result=await api('help',{questionId:card.dataset.id,kind:button.dataset.help});box.textContent=result.content;box.className='help-text';box.dataset.kind=button.dataset.help;box.hidden=false;});return;}
+ if(button.dataset.help){const box=card.querySelector('[data-help-content]');if(!box.hidden && box.dataset.kind===button.dataset.help){box.hidden=true;return;}await busy(button,async()=>{const ck=`${card.dataset.id}:${button.dataset.help}`;const result=helpCache.get(ck)||await api('help',{questionId:card.dataset.id,kind:button.dataset.help});helpCache.set(ck,result);box.innerHTML=renderRichHelpBox(button.dataset.help,result);box.className='';box.dataset.kind=button.dataset.help;box.hidden=false;});return;}
  if(button.dataset.action==='grade') {
   if(state.loading)return;stopVoice();const textarea=card.querySelector('textarea');if(!textarea.value.trim()){notice('先说出或写出你的答案。');textarea.focus();return;}
   const previous=state.history.filter(r=>r.questionId===card.dataset.id&&r.mode==='teach');const attempt=previous.length+1;

@@ -41,7 +41,7 @@ python3 -m http.server 8899 --bind 127.0.0.1
 | 初中历史 | `history/history.html` |
 | 跨学科案例分析 V3 | `interdisciplinary/interdisciplinary-V3.html` |
 
-语文卡片另有快捷入口：`chinese/chinese-repair-plan-V1.html`（8 个月补习计划）、`chinese/recitation-drill-V1.html`（86 篇默写自测）。
+语文卡片另有快捷入口：`chinese/ai-sprint-V4.html`（30 天阅读冲刺）、`chinese/recitation-drill-V1.html`（86 篇默写自测）。
 跨学科卡片另有快捷入口：`#sec-formula`（因果链公式）、`#sec-read-charts`（读图三步法）、`#sec-cases`（10篇真题拆解）。
 
 ### 二、升学规划与专项拓展（7）

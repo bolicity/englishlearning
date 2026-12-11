@@ -1,4 +1,5 @@
 import { curriculum, extraTests, bank, publicQuestion, digest, secureEqual, createCookie, readCookie, grade, analyse, uid } from './core.mjs';
+import { buildRichHelp } from './help-guides.mjs';
 import { store, cloudReady } from './store.mjs';
 const messages = { AI_NOT_CONFIGURED: '服务端尚未配置 DeepSeek，答案已保存在本机草稿，未评分。', AI_BALANCE: 'DeepSeek 账户余额不足，未生成评分。', AI_OUTPUT_INVALID: 'AI 返回的采分结果未通过校验，未计入成绩，请重试。', AI_OUTPUT_INCOMPLETE: 'AI 反馈未完整返回，未计入成绩，请重试。', DATABASE_NOT_CONFIGURED: '服务端数据库尚未配置，不能保存成绩，暂不启动评分。', DATABASE_UNAVAILABLE: '数据库暂时不可用，请稍后重试。', RATE_LIMIT: '本小时请求较多，请稍后继续。' };
 const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff', ...headers } });
@@ -46,9 +47,9 @@ export async function handle(request) {
     }
     if (action === 'help' && request.method === 'POST') {
       const q = bank.get(body.questionId);
-      if (!q || q.mode !== 'teach' || !['tip', 'answer', 'followup'].includes(body.kind)) return json({ error: '独立测试不提供提示或答案接口。' }, 403);
+      if (!q || q.mode !== 'teach' || !['tip', 'answer', 'followup', 'clues'].includes(body.kind)) return json({ error: '独立测试不提供提示或答案接口。' }, 403);
       await store('save', learner, { kind: 'assistance', id: q.id, value: { at: new Date().toISOString() } });
-      return json({ content: q[body.kind] });
+      return json(buildRichHelp(q, body.kind));
     }
     if (action === 'start-test' && request.method === 'POST') {
       if (!['daily','weekly','diagnostic'].includes(body.kind) || !Number.isInteger(body.day) || body.day < 1 || body.day > 30) return json({ error: '测试参数有误。' }, 400);
