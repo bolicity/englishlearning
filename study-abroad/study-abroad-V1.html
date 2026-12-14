@@ -15,9 +15,62 @@
       line-height: 1.65;
     }
     .container {
-      max-width: 1080px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 28px 20px 64px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      margin: 0 0 10px;
+      padding-left: 10px;
+    }
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .side-nav a {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #334155;
+      text-decoration: none;
+    }
+    .side-nav a:hover {
+      background: #f0fdfa;
+      color: #0f766e;
+    }
+    .main-content {
+      min-width: 0;
+    }
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+      .side-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
     }
     .topbar {
       display: flex;
@@ -292,12 +345,29 @@
       <a href="../index.html" class="back-link">← 返回主页</a>
     </div>
 
-    <div class="hero">
-      <h1>留学规划与申请指南</h1>
-      <p>汇集国际高中升学、主流课程体系对比、G9–G12 四年时间轴、标化语言备考及海外本科申请材料清单。</p>
-    </div>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">留学内容导航</div>
+        <nav class="side-nav">
+          <a href="#sec-1">一、目的地与申请路径</a>
+          <a href="#sec-2">二、三大国际课程体系</a>
+          <a href="#sec-3">三、G9–G12 规划时间轴</a>
+          <a href="#sec-4">四、标化与语言要求</a>
+          <a href="#sec-5">五、申请材料与红线</a>
+          <a href="#sec-6">六、申请后至入境前</a>
+          <a href="#sec-7">七、入境与入学报到</a>
+          <a href="#sec-8">八、海外生活与租房</a>
+          <a href="#sec-9">九、英国 vs 澳洲对比</a>
+        </nav>
+      </aside>
 
-    <h2 class="section-title">一、主流留学目的地与申请路径</h2>
+      <main class="main-content">
+        <div class="hero">
+          <h1>留学规划与申请指南</h1>
+          <p>汇集国际高中升学、主流课程体系对比、G9–G12 四年时间轴、标化语言备考及海外本科申请材料清单。</p>
+        </div>
+
+        <h2 id="sec-1" class="section-title">一、主流留学目的地与申请路径</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -342,7 +412,7 @@
       </table>
     </div>
 
-    <h2 class="section-title">二、三大国际课程体系对比</h2>
+    <h2 id="sec-2" class="section-title">二、三大国际课程体系对比</h2>
     <div class="grid">
       <div class="panel">
         <h3>A-Level（英联邦主流）</h3>
@@ -375,7 +445,7 @@
       </div>
     </div>
 
-    <h2 class="section-title">三、G9–G12 四年留学规划时间轴</h2>
+    <h2 id="sec-3" class="section-title">三、G9–G12 四年留学规划时间轴</h2>
     <div class="timeline">
       <div class="timeline-item">
         <div class="timeline-node">G9</div>
@@ -430,7 +500,7 @@
       </div>
     </div>
 
-    <h2 class="section-title">四、标化考试与语言要求速查</h2>
+    <h2 id="sec-4" class="section-title">四、标化考试与语言要求速查</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -485,7 +555,7 @@
       </table>
     </div>
 
-    <h2 class="section-title">五、申请材料与合规红线清单</h2>
+    <h2 id="sec-5" class="section-title">五、申请材料与合规红线清单</h2>
     <div class="checklist">
       <div class="check-item">
         <strong>1. 成绩单与预估分</strong>
@@ -505,7 +575,7 @@
       </div>
     </div>
 
-    <h2 class="section-title">六、申请后至入境前办理流程</h2>
+    <h2 id="sec-6" class="section-title">六、申请后至入境前办理流程</h2>
     <div class="grid">
       <div class="panel">
         <h3>1. 确认录取与换取签证函</h3>
@@ -535,7 +605,7 @@
       </div>
     </div>
 
-    <h2 class="section-title">七、入境与入学报到流程</h2>
+    <h2 id="sec-7" class="section-title">七、入境与入学报到流程</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -575,7 +645,7 @@
       </table>
     </div>
 
-    <h2 class="section-title">八、海外生活规划与日常管理</h2>
+    <h2 id="sec-8" class="section-title">八、海外生活规划与日常管理</h2>
     <div class="grid">
       <div class="panel">
         <h3>住宿与租房渠道（分阶段）</h3>
@@ -606,7 +676,7 @@
       </div>
     </div>
 
-    <h2 class="section-title">九、英国 vs 澳大利亚留学专项对比与实操细则</h2>
+    <h2 id="sec-9" class="section-title">九、英国 vs 澳大利亚留学专项对比与实操细则</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -649,6 +719,8 @@
           </tr>
         </tbody>
       </table>
+    </div>
+      </main>
     </div>
   </div>
 </body>
