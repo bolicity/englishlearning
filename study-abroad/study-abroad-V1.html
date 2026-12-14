@@ -255,6 +255,35 @@
     .timeline-item li + li {
       margin-top: 5px;
     }
+    .ext-link {
+      color: #1d4ed8;
+      text-decoration: none;
+      border-bottom: 1px dashed #93c5fd;
+    }
+    .ext-link:hover {
+      color: #1e40af;
+      border-bottom-color: #1d4ed8;
+    }
+    .link-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .link-pill {
+      display: inline-block;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #1d4ed8;
+      text-decoration: none;
+      border: 1px solid #e2e8f0;
+    }
+    .link-pill:hover {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
   </style>
 </head>
 <body>
@@ -290,14 +319,14 @@
           <tr>
             <td><strong>英国</strong></td>
             <td>3 年（苏格兰 4 年）</td>
-            <td>UCAS（最多选 5 个志愿）</td>
+            <td><a class="ext-link" href="https://www.ucas.com/" target="_blank" rel="noopener noreferrer">UCAS</a>（最多选 5 个志愿）</td>
             <td>A-Level / IB 预估分、PS、部分专业入学笔试与面试</td>
             <td>10 月中旬（牛剑/医学）<br />次年 1 月底（常规截止）</td>
           </tr>
           <tr>
             <td><strong>美国</strong></td>
             <td>4 年</td>
-            <td>Common App / UC 系统</td>
+            <td><a class="ext-link" href="https://www.commonapp.org/" target="_blank" rel="noopener noreferrer">Common App</a> / <a class="ext-link" href="https://apply.universityofcalifornia.edu/" target="_blank" rel="noopener noreferrer">UC 系统</a></td>
             <td>高中 4 年 GPA、课程难度、SAT/ACT、文书、课外活动</td>
             <td>11 月初（ED/EA 早申）<br />次年 1 月初（RD 常规）</td>
           </tr>
@@ -311,7 +340,7 @@
           <tr>
             <td><strong>加拿大 / 澳大利亚</strong></td>
             <td>3–4 年</td>
-            <td>OUAC / 各校网申</td>
+            <td><a class="ext-link" href="https://www.ouac.on.ca/" target="_blank" rel="noopener noreferrer">OUAC（安省）</a> / 各校网申</td>
             <td>高中平时成绩及大考成绩、雅思/托福</td>
             <td>10 月–次年 3 月</td>
           </tr>
@@ -421,19 +450,40 @@
         <tbody>
           <tr>
             <td><strong>语言能力</strong></td>
-            <td>IELTS（雅思）/ TOEFL（托福）</td>
+            <td>
+              IELTS（雅思）/ TOEFL（托福）
+              <div class="link-pills">
+                <a class="link-pill" href="https://ielts.neea.cn/" target="_blank" rel="noopener noreferrer">雅思中国报名</a>
+                <a class="link-pill" href="https://toefl.neea.cn/" target="_blank" rel="noopener noreferrer">托福中国报名</a>
+                <a class="link-pill" href="https://www.ets.org/toefl.html" target="_blank" rel="noopener noreferrer">ETS 官网</a>
+              </div>
+            </td>
             <td>雅思 6.5–7.5（单项不低于 6.0/6.5）<br />托福 95–110+</td>
             <td>G11 暑期前尽量出分，避免 G12 上学期与文书、大考冲突。</td>
           </tr>
           <tr>
             <td><strong>北美标化</strong></td>
-            <td>SAT / ACT</td>
+            <td>
+              SAT / ACT
+              <div class="link-pills">
+                <a class="link-pill" href="https://satsuite.collegeboard.org/sat" target="_blank" rel="noopener noreferrer">College Board (SAT)</a>
+                <a class="link-pill" href="https://www.act.org/" target="_blank" rel="noopener noreferrer">ACT 官网</a>
+              </div>
+            </td>
             <td>SAT 1450–1550+ / ACT 32–35</td>
             <td>目前采用机考（Digital SAT），注意模考节奏与错题复盘。</td>
           </tr>
           <tr>
             <td><strong>英国入学笔试</strong></td>
-            <td>STEP / MAT / TMUA / ESAT / UCAT</td>
+            <td>
+              STEP / MAT / TMUA / ESAT / UCAT
+              <div class="link-pills">
+                <a class="link-pill" href="https://esat-tmua.ac.uk/" target="_blank" rel="noopener noreferrer">ESAT / TMUA</a>
+                <a class="link-pill" href="https://www.maths.ox.ac.uk/study-here/undergraduate-study/maths-admissions-test" target="_blank" rel="noopener noreferrer">牛津 MAT</a>
+                <a class="link-pill" href="https://www.ocr.org.uk/qualifications/step/" target="_blank" rel="noopener noreferrer">剑桥 STEP</a>
+                <a class="link-pill" href="https://www.ucat.ac.uk/" target="_blank" rel="noopener noreferrer">医学 UCAT</a>
+              </div>
+            </td>
             <td>牛津、剑桥、帝国理工等指定专业必考</td>
             <td>多数在 10 月开考，需从 G11 暑期开始系统刷历年真题。</td>
           </tr>
@@ -475,9 +525,9 @@
       <div class="panel">
         <h3>2. 体检与签证办理</h3>
         <ul>
-          <li><strong>指定体检</strong>：提前预约指定机构完成肺结核筛查（TB Test）或疫苗接种记录核验。</li>
+          <li><strong>指定体检</strong>：提前预约指定机构完成<a class="ext-link" href="https://www.gov.uk/tb-test-visa/countries-where-you-need-a-tb-test-to-enter-the-uk" target="_blank" rel="noopener noreferrer">英国肺结核筛查（TB Test）</a>或疫苗接种记录核验。</li>
           <li><strong>资金证明</strong>：按要求准备覆盖第一年学费与生活费的存款证明并满足存期。</li>
-          <li><strong>递交签证</strong>：在线填写签证表、缴纳签证费及医疗附加费（如英国 IHS），预约录指纹。</li>
+          <li><strong>递交签证</strong>：在线填写<a class="ext-link" href="https://www.gov.uk/student-visa" target="_blank" rel="noopener noreferrer">英国学生签证</a>（含 <a class="ext-link" href="https://www.gov.uk/healthcare-immigration-application" target="_blank" rel="noopener noreferrer">IHS 医疗附加费</a>）或<a class="ext-link" href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" target="_blank" rel="noopener noreferrer">澳洲 500 学生签证</a>，预约录指纹。</li>
         </ul>
       </div>
 
@@ -520,7 +570,7 @@
           <tr>
             <td><strong>4. 医疗注册</strong></td>
             <td>GP / 校医务室注册</td>
-            <td>抵达后尽快完成学校诊所或社区医生（GP）注册，购买或激活学生医疗保险。</td>
+            <td>抵达后尽快完成学校诊所或社区医生（<a class="ext-link" href="https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/" target="_blank" rel="noopener noreferrer">英国 NHS GP 注册指南</a>）注册，购买或激活学生医疗保险（如澳洲 OSHC）。</td>
           </tr>
           <tr>
             <td><strong>5. 学术衔接</strong></td>
@@ -536,9 +586,9 @@
       <div class="panel">
         <h3>住宿与租房渠道（分阶段）</h3>
         <ul>
-          <li><strong>大一新生</strong>：优先申请学校官方宿舍（英国多数大学保证大一新生名额，澳洲八大需尽早抢位）；备选大型连锁学生公寓（英国 Unite Students / iQ，澳洲 Scape / Iglu），水电网全包、带安保。</li>
+          <li><strong>大一新生</strong>：优先申请学校官方宿舍（英国多数大学保证大一新生名额，澳洲八大需尽早抢位）；备选大型连锁学生公寓：英国 <a class="ext-link" href="https://www.unitestudents.com/" target="_blank" rel="noopener noreferrer">Unite Students</a> / <a class="ext-link" href="https://www.iqstudentaccommodation.com/" target="_blank" rel="noopener noreferrer">iQ</a>，澳洲 <a class="ext-link" href="https://www.scape.com.au/" target="_blank" rel="noopener noreferrer">Scape</a> / <a class="ext-link" href="https://www.iglu.com.au/" target="_blank" rel="noopener noreferrer">Iglu</a>，水电网全包、带安保。</li>
           <li><strong>未满 18 岁</strong>：如澳洲入学时未满 18 岁，须入住学校安排或认可的寄宿家庭（Homestay）或未成年人宿舍并配备监护人。</li>
-          <li><strong>大二及以后</strong>：可通过当地正规房产中介合租（英国 Rightmove / Zoopla，澳洲 Realestate.com.au / Domain）。</li>
+          <li><strong>大二及以后</strong>：可通过当地正规房产中介合租：英国 <a class="ext-link" href="https://www.rightmove.co.uk/" target="_blank" rel="noopener noreferrer">Rightmove</a> / <a class="ext-link" href="https://www.zoopla.co.uk/" target="_blank" rel="noopener noreferrer">Zoopla</a>，澳洲 <a class="ext-link" href="https://www.realestate.com.au/" target="_blank" rel="noopener noreferrer">Realestate.com.au</a> / <a class="ext-link" href="https://www.domain.com.au/" target="_blank" rel="noopener noreferrer">Domain</a>。</li>
           <li><strong>安全铁律</strong>：无论通过何种平台找房，合同必须直接与公寓官方签署，房租打入官方账户，切勿转给个人账户。</li>
         </ul>
       </div>
