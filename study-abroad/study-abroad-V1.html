@@ -12,18 +12,18 @@
       color: #1e293b;
       margin: 0;
       padding: 0;
-      line-height: 1.6;
+      line-height: 1.65;
     }
     .container {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 28px 20px 60px;
+      padding: 28px 20px 64px;
     }
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     .back-link {
       display: inline-flex;
@@ -58,37 +58,11 @@
       color: #475569;
       font-size: 15px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .panel {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 20px;
-    }
-    .panel h2 {
-      margin: 0 0 12px;
-      font-size: 17px;
-      color: #0f172a;
-    }
-    .panel ul {
-      margin: 0;
-      padding-left: 18px;
-      color: #334155;
-      font-size: 14px;
-    }
-    .panel li + li {
-      margin-top: 6px;
-    }
     .resource-links {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 16px;
     }
     .resource-links a {
       display: inline-block;
@@ -103,6 +77,106 @@
     .resource-links a:hover {
       background: #dbeafe;
     }
+    .section-title {
+      font-size: 19px;
+      font-weight: 600;
+      color: #0f172a;
+      margin: 28px 0 14px;
+      padding-left: 10px;
+      border-left: 4px solid #0f766e;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: #0f172a;
+    }
+    .panel ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #334155;
+      font-size: 14px;
+    }
+    .panel li + li {
+      margin-top: 6px;
+    }
+    .table-wrap {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    th, td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    th {
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .tag-teal {
+      background: #f0fdfa;
+      color: #0f766e;
+    }
+    .tag-amber {
+      background: #fffbeb;
+      color: #b45309;
+    }
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .check-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .check-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #0f172a;
+      font-size: 15px;
+    }
+    .check-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #475569;
+    }
   </style>
 </head>
 <body>
@@ -113,7 +187,7 @@
 
     <div class="hero">
       <h1>留学规划与申请指南</h1>
-      <p>汇集国际高中升学、课程体系选择、标化语言备考及海外本科申请的核心信息与站内专题入口。</p>
+      <p>汇集国际高中升学、主流课程体系对比、G9–G12 四年时间轴、标化语言备考及海外本科申请材料清单。</p>
       <div class="resource-links">
         <a href="../guoji/shanghai-international-highschools-V1.html">上海国际高中全景</a>
         <a href="../alevel/igcse-winter-prep-V1.html">IGCSE 寒假预习</a>
@@ -122,31 +196,273 @@
       </div>
     </div>
 
+    <h2 class="section-title">一、主流留学目的地与申请路径</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>目的地</th>
+            <th>本科常见学制</th>
+            <th>申请系统</th>
+            <th>核心考核指标</th>
+            <th>申请窗口期</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>英国</strong></td>
+            <td>3 年（苏格兰 4 年）</td>
+            <td>UCAS（最多选 5 个志愿）</td>
+            <td>A-Level / IB 预估分、PS、部分专业入学笔试与面试</td>
+            <td>10 月中旬（牛剑/医学）<br />次年 1 月底（常规截止）</td>
+          </tr>
+          <tr>
+            <td><strong>美国</strong></td>
+            <td>4 年</td>
+            <td>Common App / UC 系统</td>
+            <td>高中 4 年 GPA、课程难度、SAT/ACT、文书、课外活动</td>
+            <td>11 月初（ED/EA 早申）<br />次年 1 月初（RD 常规）</td>
+          </tr>
+          <tr>
+            <td><strong>中国香港 / 新加坡</strong></td>
+            <td>4 年</td>
+            <td>各校独立网申系统</td>
+            <td>大考实考/预估分、语言成绩、面试表现</td>
+            <td>10 月–次年 1 月（滚动录取为主）</td>
+          </tr>
+          <tr>
+            <td><strong>加拿大 / 澳大利亚</strong></td>
+            <td>3–4 年</td>
+            <td>OUAC / 各校网申</td>
+            <td>高中平时成绩及大考成绩、雅思/托福</td>
+            <td>10 月–次年 3 月</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">二、三大国际课程体系对比</h2>
     <div class="grid">
       <div class="panel">
-        <h2>一、主流课程体系</h2>
+        <h3>A-Level（英联邦主流）</h3>
         <ul>
-          <li><strong>A-Level（英联邦方向）</strong>：选科灵活，通常选修 3–4 门，适合偏科或目标明确的学生。</li>
-          <li><strong>IBDP（全球通用）</strong>：6 门学科 + TOK/EE/CAS，强调综合学术与写作能力。</li>
-          <li><strong>AP / 美高（北美方向）</strong>：GPA 与多门 AP 成绩并重，需配合标化与课外活动。</li>
+          <li><span class="tag tag-teal">选科数量</span> 通常选修 3–4 门，不强制文理兼修。</li>
+          <li><span class="tag">评估方式</span> 以模块化或线性大考为主，容错率相对较高。</li>
+          <li><span class="tag">适合学生</span> 学科偏向明显、目标英国/港新/澳加方向的学生。</li>
+          <li><span class="tag tag-amber">注意点</span> 选科需提前对照目标大学专业的必修科目要求（如高数、物理、化学）。</li>
         </ul>
       </div>
 
       <div class="panel">
-        <h2>二、关键时间节点</h2>
+        <h3>IBDP（全球通用）</h3>
         <ul>
-          <li><strong>G9 / 10 年级</strong>：确定课程体系，打好英语阅读与数学基础，准备 IGCSE。</li>
-          <li><strong>G11 年级</strong>：完成核心学科大考（AS / AP），考出雅思或托福目标分。</li>
-          <li><strong>G12 年级上学期</strong>：提交 UCAS、Common App 等网申，准备面试与预估分。</li>
+          <li><span class="tag tag-teal">课程结构</span> 6 门学科（3 门 HL + 3 门 SL）+ TOK / EE / CAS。</li>
+          <li><span class="tag">评估方式</span> 校内评估（IA）与全球统考结合，写作与研究占比高。</li>
+          <li><span class="tag">适合学生</span> 英语读写能力强、各科均衡、时间管理较好的学生。</li>
+          <li><span class="tag tag-amber">注意点</span> 课业负荷较大，G11 下学期至 G12 上学期论文与申请易重叠。</li>
         </ul>
       </div>
 
       <div class="panel">
-        <h2>三、标化与语言准备</h2>
+        <h3>AP / 美高（北美方向）</h3>
         <ul>
-          <li><strong>语言考试</strong>：雅思（IELTS）或托福（TOEFL），建议尽早达标以减轻申请季压力。</li>
-          <li><strong>学术标化</strong>：目标美国方向可准备 SAT / ACT；英国部分专业需参加入学笔试（如 STEP、MAT、TMUA）。</li>
-          <li><strong>出勤与日常成绩</strong>：保持高出勤率与稳定的平时成绩，避免影响预估分与签证合规。</li>
+          <li><span class="tag tag-teal">课程结构</span> 美高必修学分 + 根据能力选修 AP 大学先修课程。</li>
+          <li><span class="tag">评估方式</span> 平时 GPA 为核心，AP 5 月全球统考成绩作为学术能力佐证。</li>
+          <li><span class="tag">适合学生</span> 目标美国本科、希望灵活搭配课程难度的学生。</li>
+          <li><span class="tag tag-amber">注意点</span> 切勿盲目堆砌 AP 门数而拉低平时 GPA。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section-title">三、G9–G12 四年留学规划时间轴</h2>
+    <div class="grid">
+      <div class="panel">
+        <h3>G9：适应与打底</h3>
+        <ul>
+          <li>适应全英文或双语授课环境，积累学科专业词汇。</li>
+          <li>确定未来大致留学方向与课程体系，保持良好平时成绩。</li>
+          <li>尝试 1–2 项长期可持续的课外兴趣或社团活动。</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>G10：衔接与试水</h3>
+        <ul>
+          <li>完成 IGCSE 课程学习与大考（如 ESL 0510、数学 0580、物理 0625）。</li>
+          <li>启动雅思或托福基础备考，明确语言薄弱项。</li>
+          <li>根据 G10 成绩敲定 G11 正式选科组合。</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>G11：核心冲刺年</h3>
+        <ul>
+          <li>全力应对 AS / IB 第一年 / AP 大考，成绩直接决定预估分上限。</li>
+          <li>力争在 G11 结束前考出目标语言成绩（雅思 6.5–7.5 / 托福 100+）。</li>
+          <li>美本方向完成 SAT/ACT 首考；英本方向准备学科竞赛或入学笔试。</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>G12：网申与收官</h3>
+        <ul>
+          <li>9–10 月：定稿个人陈述/文书、核对推荐信与预估分、提交早申。</li>
+          <li>11 月–次年 1 月：参加牛剑/港校等面试，完成常规批次递交。</li>
+          <li>3–6 月：确认最终录取（Firm/Insurance）、换取无条件 Offer 并办理签证。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section-title">四、标化考试与语言要求速查</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>考试类别</th>
+            <th>常见考试</th>
+            <th>主流院校参考线</th>
+            <th>备考建议</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>语言能力</strong></td>
+            <td>IELTS（雅思）/ TOEFL（托福）</td>
+            <td>雅思 6.5–7.5（单项不低于 6.0/6.5）<br />托福 95–110+</td>
+            <td>G11 暑期前尽量出分，避免 G12 上学期与文书、大考冲突。</td>
+          </tr>
+          <tr>
+            <td><strong>北美标化</strong></td>
+            <td>SAT / ACT</td>
+            <td>SAT 1450–1550+ / ACT 32–35</td>
+            <td>目前采用机考（Digital SAT），注意模考节奏与错题复盘。</td>
+          </tr>
+          <tr>
+            <td><strong>英国入学笔试</strong></td>
+            <td>STEP / MAT / TMUA / ESAT / UCAT</td>
+            <td>牛津、剑桥、帝国理工等指定专业必考</td>
+            <td>多数在 10 月开考，需从 G11 暑期开始系统刷历年真题。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">五、申请材料与合规红线清单</h2>
+    <div class="checklist">
+      <div class="check-item">
+        <strong>1. 成绩单与预估分</strong>
+        <p>确保 G9–G12 校内成绩单完整盖章；A-Level/IB 预估分由学校老师根据模考与平时表现出具。</p>
+      </div>
+      <div class="check-item">
+        <strong>2. 个人陈述与文书</strong>
+        <p>英国 PS 侧重学术兴趣与专业延伸阅读；美国文书侧重个人成长、价值观与学校匹配度。</p>
+      </div>
+      <div class="check-item">
+        <strong>3. 推荐信</strong>
+        <p>通常需要 1 封升学指导（Counselor）推荐信 + 1–2 封任课教师推荐信，提前 1–2 个月沟通。</p>
+      </div>
+      <div class="check-item">
+        <strong>4. 出勤率与学术诚信</strong>
+        <p>严守学校出勤红线（通常不低于 90%），杜绝作业抄袭或代写，避免影响签证与录取资格。</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">六、申请后至入境前办理流程</h2>
+    <div class="grid">
+      <div class="panel">
+        <h3>1. 确认录取与换取签证函</h3>
+        <ul>
+          <li><strong>确定最终院校</strong>：在系统截止前确认 Firm（第一志愿）与 Insurance（保底志愿）。</li>
+          <li><strong>满足录取条件</strong>：大考出分后上传最终成绩单与语言成绩，换取无条件 Offer。</li>
+          <li><strong>申请签证函</strong>：按学校要求缴纳押金，核对个人信息并获取 CAS（英国）或 I-20（美国）等文件。</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>2. 体检与签证办理</h3>
+        <ul>
+          <li><strong>指定体检</strong>：提前预约指定机构完成肺结核筛查（TB Test）或疫苗接种记录核验。</li>
+          <li><strong>资金证明</strong>：按要求准备覆盖第一年学费与生活费的存款证明并满足存期。</li>
+          <li><strong>递交签证</strong>：在线填写签证表、缴纳签证费及医疗附加费（如英国 IHS），预约录指纹。</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>3. 住宿预订与行前准备</h3>
+        <ul>
+          <li><strong>锁定住宿</strong>：优先申请学校宿舍（留意截止日期），或通过正规渠道预订校外学生公寓。</li>
+          <li><strong>机票与接机</strong>：出签后购买机票，预约学校官方接机或正规接机服务。</li>
+          <li><strong>随身文件袋</strong>：护照、签证页、Offer、CAS/I-20、体检证明、成绩单原件及证件照随身携带。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section-title">七、入境与入学报到流程</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>阶段</th>
+            <th>核心事项</th>
+            <th>关键动作与注意事项</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 海关入境</strong></td>
+            <td>边检核验</td>
+            <td>随身携带护照、有效签证、CAS/I-20、Offer 及住宿证明，如实回答入境目的与住址。</td>
+          </tr>
+          <tr>
+            <td><strong>2. 报到注册</strong></td>
+            <td>学校注册（Enrolment）</td>
+            <td>按迎新周（Orientation / Freshers' Week）安排完成身份核验、领取学生卡与电子签证/BRP。</td>
+          </tr>
+          <tr>
+            <td><strong>3. 通信与银行</strong></td>
+            <td>手机卡与本地银行卡</td>
+            <td>先办理本地手机卡，再凭学校开具的在读证明（Bank Letter）与住址证明预约银行开户。</td>
+          </tr>
+          <tr>
+            <td><strong>4. 医疗注册</strong></td>
+            <td>GP / 校医务室注册</td>
+            <td>抵达后尽快完成学校诊所或社区医生（GP）注册，购买或激活学生医疗保险。</td>
+          </tr>
+          <tr>
+            <td><strong>5. 学术衔接</strong></td>
+            <td>选课与导师见面</td>
+            <td>核对课表、确认选修课学分要求，参加学院迎新会并熟悉图书馆与在线学习系统。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">八、海外生活规划与日常管理</h2>
+    <div class="grid">
+      <div class="panel">
+        <h3>住宿与生活安全</h3>
+        <ul>
+          <li>熟悉宿舍门禁、消防通道与应急联络方式，保管好个人证件与贵重物品。</li>
+          <li>校外租房需核实合同条款、押金托管方式及水电网账单归属，保留书面凭证。</li>
+          <li>记录中国驻当地使领馆领保电话、学校 24 小时安保电话及当地报警急救号码。</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>财务与日常预算</h3>
+        <ul>
+          <li>按月拆分住宿、餐饮、交通、教材与应急备用金，养成记账习惯。</li>
+          <li>合理使用银行卡（借记卡日常消费，双币信用卡备用），警惕各类电信与换汇诈骗。</li>
+          <li>办理学生交通卡与各类学生优惠认证，降低日常通勤与采购成本。</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>学习节奏与心理调适</h3>
+        <ul>
+          <li>严格遵守出勤要求，提前预习课件并按时提交作业，避免拖延导致期末集中承压。</li>
+          <li>善用学校写作中心（Writing Center）、学术导师（Personal Tutor）与心理咨询服务。</li>
+          <li>保持规律作息与适度运动，定期与家人沟通近况。</li>
         </ul>
       </div>
     </div>
