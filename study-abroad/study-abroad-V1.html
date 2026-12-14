@@ -177,6 +177,84 @@
       font-size: 13.5px;
       color: #475569;
     }
+    .timeline {
+      position: relative;
+      margin: 12px 0 24px;
+      padding-left: 36px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      background: linear-gradient(180deg, #0f766e 0%, #2563eb 50%, #d97706 100%);
+      border-radius: 3px;
+    }
+    .timeline-item {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+    .timeline-node {
+      position: absolute;
+      left: -36px;
+      top: 18px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #0f766e;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #f8fafc;
+      box-shadow: 0 0 0 1px #cbd5e1;
+    }
+    .timeline-item:nth-child(2) .timeline-node { background: #0284c7; }
+    .timeline-item:nth-child(3) .timeline-node { background: #2563eb; }
+    .timeline-item:nth-child(4) .timeline-node { background: #d97706; }
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .timeline-header h3 {
+      margin: 0;
+      font-size: 16px;
+      color: #0f172a;
+    }
+    .timeline-badge {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f0fdfa;
+      color: #0f766e;
+      font-weight: 500;
+    }
+    .timeline-item:nth-child(2) .timeline-badge { background: #e0f2fe; color: #0369a1; }
+    .timeline-item:nth-child(3) .timeline-badge { background: #eff6ff; color: #1d4ed8; }
+    .timeline-item:nth-child(4) .timeline-badge { background: #fef3c7; color: #b45309; }
+    .timeline-item ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #334155;
+      font-size: 14px;
+    }
+    .timeline-item li + li {
+      margin-top: 5px;
+    }
   </style>
 </head>
 <body>
@@ -275,9 +353,13 @@
     </div>
 
     <h2 class="section-title">三、G9–G12 四年留学规划时间轴</h2>
-    <div class="grid">
-      <div class="panel">
-        <h3>G9：适应与打底</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-node">G9</div>
+        <div class="timeline-header">
+          <h3>适应与打底</h3>
+          <span class="timeline-badge">语言过渡 · 习惯养成</span>
+        </div>
         <ul>
           <li>适应全英文或双语授课环境，积累学科专业词汇。</li>
           <li>确定未来大致留学方向与课程体系，保持良好平时成绩。</li>
@@ -285,8 +367,12 @@
         </ul>
       </div>
 
-      <div class="panel">
-        <h3>G10：衔接与试水</h3>
+      <div class="timeline-item">
+        <div class="timeline-node">G10</div>
+        <div class="timeline-header">
+          <h3>衔接与试水</h3>
+          <span class="timeline-badge">IGCSE 大考 · 确定选科</span>
+        </div>
         <ul>
           <li>完成 IGCSE 课程学习与大考（如 ESL 0510、数学 0580、物理 0625）。</li>
           <li>启动雅思或托福基础备考，明确语言薄弱项。</li>
@@ -294,8 +380,12 @@
         </ul>
       </div>
 
-      <div class="panel">
-        <h3>G11：核心冲刺年</h3>
+      <div class="timeline-item">
+        <div class="timeline-node">G11</div>
+        <div class="timeline-header">
+          <h3>核心冲刺年</h3>
+          <span class="timeline-badge">AS/AP 大考 · 语言出分</span>
+        </div>
         <ul>
           <li>全力应对 AS / IB 第一年 / AP 大考，成绩直接决定预估分上限。</li>
           <li>力争在 G11 结束前考出目标语言成绩（雅思 6.5–7.5 / 托福 100+）。</li>
@@ -303,8 +393,12 @@
         </ul>
       </div>
 
-      <div class="panel">
-        <h3>G12：网申与收官</h3>
+      <div class="timeline-item">
+        <div class="timeline-node">G12</div>
+        <div class="timeline-header">
+          <h3>网申与收官</h3>
+          <span class="timeline-badge">递交申请 · 换 Offer 签证</span>
+        </div>
         <ul>
           <li>9–10 月：定稿个人陈述/文书、核对推荐信与预估分、提交早申。</li>
           <li>11 月–次年 1 月：参加牛剑/港校等面试，完成常规批次递交。</li>
