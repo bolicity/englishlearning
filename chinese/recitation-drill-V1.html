@@ -207,6 +207,13 @@ function save(){ try{ localStorage.setItem(KEY, JSON.stringify(STATE)); }catch(e
 function k(vi,ii){ return vi+'-'+ii; }
 function streak(vi,ii){ return (STATE[k(vi,ii)]||{}).n||0; }
 
+const YIMO_SET = new Set([
+  '伯牙鼓琴',
+  '观沧海','次北固山下','闻王昌龄左迁龙标遥有此寄','天净沙·秋思','咏雪','陈太丘与友期行','《论语》十二章','诫子书','狼','穿井得一人','杞人忧天',
+  '野望','黄鹤楼','使至塞上','渡荆门送别','钱塘湖春行','饮酒（其五）','春望','雁门太守行','赤壁','渔家傲','三峡','答谢中书书','记承天寺夜游','得道多助，失道寡助','富贵不能淫','生于忧患，死于安乐','愚公移山',
+  '关雎','蒹葭','石壕吏','茅屋为秋风所破歌','卖炭翁','桃花源记','小石潭记','北冥有鱼','庄子与惠子游于濠梁之上','虽有嘉肴','大道之行也',
+  '行路难（其一）','酬乐天扬州初逢席上见赠','水调歌头（明月几时有）','十五从军征','白雪歌送武判官归京','南乡子·登京口北固亭有怀','过零丁洋','山坡羊·潼关怀古','岳阳楼记','醉翁亭记','曹刿论战','出师表','湖心亭看雪','邹忌讽齐王纳谏'
+]);
 /* ---------------- 侧栏 ---------------- */
 function buildSide(){
   const el=document.getElementById('sec-list');
@@ -220,9 +227,10 @@ function buildSide(){
         const s=streak(vi,ii);
         const ok = s>=3 ? '<span class="pi-ok">✓</span>' : (s>0?`<span class="pi-no">${s}</span>`:'');
         const t = it.type==='文言文'?'wy':'';
+        const ym = YIMO_SET.has(it.title) ? '<span style="font-size:10px;padding:1px 5px;border-radius:4px;background:#fef2f2;color:#dc2626;border:1px solid #fecaca;font-weight:700;flex-shrink:0;">一模</span>' : '';
         return `<div class="pi" data-v="${vi}" data-i="${ii}">
           <span class="pi-t">${it.no}. ${it.title}</span>
-          <span class="pi-type ${t}">${it.type}</span>${ok}</div>`;
+          ${ym}<span class="pi-type ${t}">${it.type}</span>${ok}</div>`;
       }).join('')}</div></div>`;
   }).join('');
   el.querySelectorAll('.vol-head').forEach(h=>{
