@@ -1752,7 +1752,7 @@
         }
         const shortType = t.includes('小品文') ? '小品' : t;
         html += `<a href="#p-${id}" class="side-item ${star ? 'has-star' : ''}" data-id="${id}" data-grade="${g}" data-type="${t}" data-star="${card.dataset.star}" data-sup="${card.dataset.sup}">` +
-          `<span class="side-item-left"><span class="side-num">${String(id).padStart(2, '0')}</span><span class="side-title">${title}</span><span style="font-size:10px;padding:1px 4px;border-radius:4px;background:#fef2f2;color:#dc2626;border:1px solid #fecaca;font-weight:700;flex-shrink:0;">一模</span></span>` +
+          `<span class="side-item-left"><span class="side-num">${String(id).padStart(2, '0')}</span><span class="side-title">${title}</span><span style="font-size:10px;padding:1px 4px;border-radius:4px;background:#fff1f2;color:#f43f5e;border:1px solid #ffe4e6;font-weight:600;flex-shrink:0;">一模</span></span>` +
           `<span class="side-meta">${sup ? '<span class="side-tag new">新</span>' : `<span class="side-tag">${shortType}</span>`}<span class="side-chk" data-side-chk="${id}">0/3</span></span>` +
         `</a>`;
       });
