@@ -251,7 +251,7 @@
     <div class="page-layout">
       <aside class="sidebar" id="sidebarNav" aria-label="42篇古诗文快速导航">
         <div class="side-head">
-          <h2>📑 42 篇目录导航</h2>
+          <h2>📑 54 篇目录导航（全含一模范围）</h2>
           <div style="display:flex;align-items:center;gap:6px;">
             <span class="side-count" id="sideVisibleCount">42/42</span>
             <button type="button" class="side-close" onclick="toggleMobileNav(false)">✕</button>
@@ -1752,7 +1752,7 @@
         }
         const shortType = t.includes('小品文') ? '小品' : t;
         html += `<a href="#p-${id}" class="side-item ${star ? 'has-star' : ''}" data-id="${id}" data-grade="${g}" data-type="${t}" data-star="${card.dataset.star}" data-sup="${card.dataset.sup}">` +
-          `<span class="side-item-left"><span class="side-num">${String(id).padStart(2, '0')}</span><span class="side-title">${title}</span></span>` +
+          `<span class="side-item-left"><span class="side-num">${String(id).padStart(2, '0')}</span><span class="side-title">${title}</span><span style="font-size:10px;padding:1px 4px;border-radius:4px;background:#fef2f2;color:#dc2626;border:1px solid #fecaca;font-weight:700;flex-shrink:0;">一模</span></span>` +
           `<span class="side-meta">${sup ? '<span class="side-tag new">新</span>' : `<span class="side-tag">${shortType}</span>`}<span class="side-chk" data-side-chk="${id}">0/3</span></span>` +
         `</a>`;
       });
