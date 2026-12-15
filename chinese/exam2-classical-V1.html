@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>九上语文阶段练习二 · 古诗文全集 42 篇（红字答案与挖空自测版）</title>
+  <title>九上语文阶段练习二 · 古诗文全集 54 篇（含一模范围）</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -233,10 +233,10 @@
   <header>
     <div class="nav">
       <div class="nav-left">
-        <button type="button" id="mobileNavBtn" class="btn-nav mobile-nav-btn" onclick="toggleMobileNav(true)">📑 42篇目录导航</button>
+        <button type="button" id="mobileNavBtn" class="btn-nav mobile-nav-btn" onclick="toggleMobileNav(true)">📑 54篇目录导航</button>
         <a href="chinese.html" class="btn-nav">← 返回语文中心</a>
         <a href="../index.html" class="btn-nav">🏠 返回总看板</a>
-        <span style="font-weight: 800; font-size: 14px; color: #991B1B;">九上语文阶段练习二 · 古诗文全集（42篇）</span>
+        <span style="font-weight: 800; font-size: 14px; color: #991B1B;">九上语文阶段练习二 · 古诗文全集（54篇·含一模）</span>
       </div>
       <div class="nav-left">
         <button type="button" id="pinyinToggleBtn" class="btn-nav" onclick="togglePinyin()">🔊 隐藏易错音</button>
@@ -253,7 +253,7 @@
         <div class="side-head">
           <h2>📑 54 篇目录导航（全含一模范围）</h2>
           <div style="display:flex;align-items:center;gap:6px;">
-            <span class="side-count" id="sideVisibleCount">42/42</span>
+            <span class="side-count" id="sideVisibleCount">54/54</span>
             <button type="button" class="side-close" onclick="toggleMobileNav(false)">✕</button>
           </div>
         </div>
@@ -272,7 +272,7 @@
       <h1>九上语文阶段练习二 · 古诗文全集（红字答案版）</h1>
       <p>完整收录《九上语文阶段练习二范围》六至九年级上册全部 42 篇（原文注释 + 文学常识 + 重点译句）。支持红字全显批改、一键挖空自测与逐篇「背/注/译」打卡进度云端防丢本地保存。</p>
       <div class="hero-stats">
-        <span class="stat-chip">共 42 篇古诗文</span>
+        <span class="stat-chip">共 54 篇古诗文</span>
         <span class="stat-chip">六年级 1 篇 · 七上 11 篇 · 八上 17 篇 · 九上 13 篇</span>
         <span class="stat-chip">红字 = 标准答案 / 重点释义</span>
         <span class="stat-chip" id="progressChip">打卡进度加载中...</span>
@@ -295,7 +295,7 @@
       </div>
       <div class="filter-row">
         <input type="text" class="search-box" id="searchInput" placeholder="🔍 搜索篇目、作者、字词解释、名句或译文..." oninput="applyFilters()">
-        <span id="visibleCount" style="font-size: 12.5px; color: var(--muted); font-weight: 600;">显示 42 / 42 篇</span>
+        <span id="visibleCount" style="font-size: 12.5px; color: var(--muted); font-weight: 600;">显示 54 / 54 篇</span>
       </div>
     </section>
 
@@ -1781,7 +1781,7 @@
     }
 
     function syncGradeFromSide(g) {
-      const btnMap = { all: '全部 (42)', g6: '六年级 (1)', g7: '七上 (11)', g8: '八上 (17)', g9: '九上 (13)' };
+      const btnMap = { all: '全部 (54)', g6: '六年级 (1)', g7: '七上 (11)', g8: '八上 (17)', g8b: '八下 (11)', g9: '九上 (14)' };
       const targetText = btnMap[g];
       const toolbarBtn = [...document.querySelectorAll('.toolbar .chip-btn')].find(b => b.innerText === targetText);
       if (toolbarBtn) setGrade(g, toolbarBtn);
@@ -1789,7 +1789,7 @@
 
     function updateProgress() {
       let done = 0;
-      for (let i = 1; i <= 42; i++) {
+      for (let i = 1; i <= 54; i++) {
         const count = (checks[`p${i}-b`] ? 1 : 0) + (checks[`p${i}-z`] ? 1 : 0) + (checks[`p${i}-y`] ? 1 : 0);
         if (count === 3) done++;
         const badge = document.querySelector(`[data-side-chk="${i}"]`);
@@ -1799,7 +1799,7 @@
         }
       }
       const totalChecked = Object.values(checks).filter(Boolean).length;
-      document.getElementById('progressChip').innerText = `已全项过关 ${done} / 42 篇（累计打卡 ${totalChecked} / 126 项）`;
+      document.getElementById('progressChip').innerText = `已全项过关 ${done} / 54 篇（累计打卡 ${totalChecked} / 162 项）`;
     }
 
     function togglePinyin() {
@@ -1828,7 +1828,7 @@
     function setGrade(g, btn) {
       curGrade = g;
       document.querySelectorAll('.toolbar .chip-btn').forEach(b => {
-        if (['全部 (42)', '六年级 (1)', '七上 (11)', '八上 (17)', '九上 (13)'].includes(b.innerText)) b.classList.remove('active');
+        if (['全部 (54)', '六年级 (1)', '七上 (11)', '八上 (17)', '八下 (11)', '九上 (14)'].includes(b.innerText)) b.classList.remove('active');
       });
       btn.classList.add('active');
       document.querySelectorAll('.side-qbtn').forEach(b => b.classList.toggle('active', b.dataset.sg === g));
