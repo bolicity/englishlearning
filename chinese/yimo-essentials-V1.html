@@ -34,6 +34,8 @@ h1{font-size:26px;margin:10px 0 6px}
 .piece h3 small{font-weight:400;color:var(--muted);font-size:13px}
 .tag{font-size:11.5px;border-radius:4px;padding:1px 6px;font-weight:600}
 .tag.only{background:#fef3c7;color:#92400e}
+.full-link{margin-left:auto;font-size:12px;font-weight:600;color:var(--red);background:#fff1f2;border:1px solid #fecdd3;border-radius:6px;padding:2px 8px;text-decoration:none}
+.full-link:hover{background:#ffe4e6;border-color:#fda4af}
 .line{display:grid;grid-template-columns:22px 52px 1fr;gap:6px;align-items:start;padding:7px 0;border-top:1px dashed var(--line)}
 .line:first-of-type{border-top:0}
 .line input{margin-top:6px;width:16px;height:16px}
@@ -417,6 +419,17 @@ const WRONG = {'竦':'耸','罔':'惘','殆':'怠','凋':'雕','萋':'凄','蓬'
 const KEY = 'yimo-essentials-v1';
 const done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EX2_MAP = {
+  '伯牙鼓琴':'p-1','观沧海':'p-2','次北固山下':'p-3','闻王昌龄左迁龙标遥有此寄':'p-4','天净沙·秋思':'p-5',
+  '《论语》十二章':'p-8','黄鹤楼':'p-14','使至塞上':'p-15','钱塘湖春行':'p-17','饮酒（其五）':'p-18',
+  '春望':'p-19','雁门太守行':'p-20','赤壁':'p-21','渔家傲':'p-22','三峡':'p-23',
+  '答谢中书书':'p-24','记承天寺夜游':'p-25','得道多助，失道寡助':'p-26','生于忧患，死于安乐':'p-28',
+  '关雎':'p-43','蒹葭':'p-44','石壕吏':'p-45','茅屋为秋风所破歌':'p-46','卖炭翁':'p-47',
+  '桃花源记':'p-48','小石潭记':'p-49','北冥有鱼':'p-50','虽有嘉肴':'p-52',
+  '行路难（其一）':'p-30','酬乐天扬州初逢席上见赠':'p-31','水调歌头':'p-32','十五从军征':'p-33',
+  '白雪歌送武判官归京':'p-34','南乡子·登京口北固亭有怀':'p-35','过零丁洋':'p-36','山坡羊·潼关怀古':'p-37',
+  '岳阳楼记':'p-39','醉翁亭记':'p-40','曹刿论战':'p-41','出师表':'p-42','湖心亭看雪':'p-38','邹忌讽齐王纳谏':'p-54'
+};
 const PINYIN = {
   '巍':'wēi','弦':'xián','灿':'càn','烂':'làn','澹':'dàn','竦':'sǒng','峙':'zhì','瑟':'sè',
   '悬':'xuán','规':'guī','藤':'téng','鸦':'yā','瘦':'shòu','罔':'wǎng','殆':'dài','凋':'diāo',
@@ -483,7 +496,7 @@ function render() {
     DATA.filter(d => d[2] === g).forEach(([title, author, , only, lines]) => {
       seq++;
       const num = String(seq).padStart(2, '0');
-      html += `<div class="piece" id="p-${seq}"><h3><span class="p-num">${num}</span><span>${esc(title)}</span> <small>${esc(author)}</small>${only ? '<span class="tag only">只默写</span>' : ''}</h3>`;
+      html += `<div class="piece" id="p-${seq}"><h3><span class="p-num">${num}</span><span>${esc(title)}</span> <small>${esc(author)}</small>${only ? '<span class="tag only">只默写</span>' : ''}${EX2_MAP[title] ? `<a class="full-link noprint" href="exam2-classical-V1.html#${EX2_MAP[title]}">全文与注释 ↗</a>` : ''}</h3>`;
       sideHtml += `<a class="side-poem" href="#p-${seq}" data-piece="${esc(title)}"><span class="sn">${num}</span><span class="st">${esc(title)}</span><span class="sp" data-side-prog="${esc(title)}">0/${lines.length}</span></a>`;
       lines.forEach(([t, lv, hint], i) => {
         const id = `${title}#${i}`;
