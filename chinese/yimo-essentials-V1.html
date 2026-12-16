@@ -40,8 +40,12 @@ h1{font-size:26px;margin:10px 0 6px}
 .lv{font-size:11.5px;font-weight:700;border-radius:4px;text-align:center;padding:2px 0;margin-top:3px}
 .lv1{background:#fee2e2;color:#991b1b}
 .lv2{background:#e2e8f0;color:#334155}
-.txt{font-family:"Songti SC",SimSun,serif;font-size:17.5px;line-height:1.8}
+.txt{font-family:"Songti SC",SimSun,serif;font-size:17.5px;line-height:2.15}
 .txt .e{color:var(--red);font-weight:700;border-bottom:2px solid #fca5a5}
+.txt ruby{ruby-position:over}
+.txt rt{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:11.5px;font-weight:600;color:#64748b;letter-spacing:0;user-select:none}
+.txt .e rt{color:#e11d48}
+.hide-py .txt rt{display:none}
 .hint{font-size:12.5px;color:var(--muted);font-family:inherit;display:block;margin-top:1px}
 .line.done .txt{color:#64748b}
 .hide2 .line[data-lv="2"]{display:none}
@@ -137,6 +141,7 @@ th{background:#e7e6e6}
   <div class="toolbar noprint">
     <button id="btnLv1">只看第一档</button>
     <button id="btnQuiz">遮住后半句（自测）</button>
+    <button id="btnPy">隐藏拼音</button>
     <button id="btnPrint">打印</button>
     <button id="btnReset">清空打勾</button>
     <span class="count" id="progress"></span>
@@ -399,7 +404,48 @@ const WRONG = {'竦':'耸','罔':'惘','殆':'怠','凋':'雕','萋':'凄','蓬'
 const KEY = 'yimo-essentials-v1';
 const done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const markup = s => esc(s).replace(/\{(.)\}/g, '<span class="e">$1</span>');
+const PINYIN = {
+  '巍':'wēi','弦':'xián','灿':'càn','烂':'làn','澹':'dàn','竦':'sǒng','峙':'zhì','瑟':'sè',
+  '悬':'xuán','规':'guī','藤':'téng','鸦':'yā','瘦':'shòu','罔':'wǎng','殆':'dài','凋':'diāo',
+  '笃':'dǔ','萋':'qī','鹦':'yīng','鹉':'wǔ','蓬':'péng','没':'mò','莺':'yīng','啄':'zhuó',
+  '篱':'lí','溅':'jiàn','烽':'fēng','抵':'dǐ','搔':'sāo','簪':'zān','携':'xié','摧':'cuī',
+  '鳞':'lín','锁':'suǒ','戟':'jǐ','销':'xiāo','嗟':'jiē','谩':'màn','阙':'què','湍':'tuān',
+  '颓':'tuí','荇':'xìng','畔':'pàn','拂':'bì','雎':'jū','鸠':'jiū','窈':'yǎo','窕':'tiǎo',
+  '逑':'qiú','蒹':'jiān','葭':'jiā','溯':'sù','洄':'huí','庇':'bì','兀':'wù','鬓':'bìn',
+  '绡':'xiāo','绫':'líng','俨':'yǎn','阡':'qiān','陌':'mò','缤':'bīn','髫':'tiáo','篁':'huáng',
+  '珮':'pèi','鲲':'kūn','徙':'xǐ','抟':'tuán','歧':'qí','箸':'zhù','柯':'kē','婵':'chán',
+  '娟':'juān','琼':'qióng','羹':'gēng','贻':'yí','絮':'xù','萍':'píng','峦':'luán','衔':'xián',
+  '皓':'hào','璧':'bì','寓':'yù','鄙':'bǐ','竭':'jié','倾':'qīng','菲':'fěi','塞':'sè',
+  '驽':'nú','攘':'rǎng','凇':'sōng','沆':'hàng','砀':'dàng','芥':'jiè','畏':'wèi'
+};
+const CONTEXT_PY = [
+  ['略无阙处', '阙', 'quē'],
+  ['行拂乱', '拂', 'fú'],
+  ['汤汤', '汤', 'shāng'],
+  ['不亦说乎', '说', 'yuè'],
+  ['曾益其所不能', '曾', 'zēng'],
+  ['不知贻阿谁', '阿', 'ē'],
+  ['不胜寒', '胜', 'shèng']
+];
+function getCharPinyin(ch, fullLine) {
+  for (const [phrase, target, py] of CONTEXT_PY) {
+    if (target === ch && fullLine.includes(phrase)) return py;
+  }
+  return PINYIN[ch] || '';
+}
+function markup(s, fullLine) {
+  let out = esc(s).replace(/\{(.)\}/g, (_, ch) => {
+    const py = getCharPinyin(ch, fullLine);
+    return py ? `<span class="e"><ruby>${ch}<rt>${py}</rt></ruby></span>` : `<span class="e">${ch}</span>`;
+  });
+  out = out
+    .replace(/汤汤/g, '<ruby>汤<rt>shāng</rt></ruby><ruby>汤<rt>shāng</rt></ruby>')
+    .replace(/不亦说乎/g, '不亦<ruby>说<rt>yuè</rt></ruby>乎')
+    .replace(/曾益/g, '<ruby>曾<rt>zēng</rt></ruby>益')
+    .replace(/阿谁/g, '<ruby>阿<rt>ē</rt></ruby>谁')
+    .replace(/不胜寒/g, '不<ruby>胜<rt>shèng</rt></ruby>寒');
+  return out;
+}
 const plain = s => s.replace(/[{}]/g, '');
 
 function splitLine(t) {
@@ -428,8 +474,9 @@ function render() {
       sideHtml += `<a class="side-poem" href="#p-${seq}" data-piece="${esc(title)}"><span class="sn">${num}</span><span class="st">${esc(title)}</span><span class="sp" data-side-prog="${esc(title)}">0/${lines.length}</span></a>`;
       lines.forEach(([t, lv, hint], i) => {
         const id = `${title}#${i}`;
+        const fullClean = plain(t);
         const [a, b] = splitLine(t);
-        html += `<div class="line${done.has(id) ? ' done' : ''}" data-lv="${lv}"><input type="checkbox" data-id="${esc(id)}" ${done.has(id) ? 'checked' : ''} aria-label="已会"><span class="lv lv${lv}">${lv === 1 ? '第一档' : '第二档'}</span><div class="txt">${markup(a)}<span class="ans">${markup(b)}</span><span class="hint">${esc(hint)}</span></div></div>`;
+        html += `<div class="line${done.has(id) ? ' done' : ''}" data-lv="${lv}"><input type="checkbox" data-id="${esc(id)}" ${done.has(id) ? 'checked' : ''} aria-label="已会"><span class="lv lv${lv}">${lv === 1 ? '第一档' : '第二档'}</span><div class="txt">${markup(a, fullClean)}<span class="ans">${markup(b, fullClean)}</span><span class="hint">${esc(hint)}</span></div></div>`;
       });
       html += `</div>`;
     });
@@ -511,6 +558,7 @@ document.getElementById('list').addEventListener('click', e => {
 const tog = (btn, cls, on, off) => { const b = document.getElementById(btn); b.onclick = () => { const v = document.body.classList.toggle(cls); b.classList.toggle('on', v); b.textContent = v ? on : off; document.querySelectorAll('.ans.show').forEach(x => x.classList.remove('show')); }; };
 tog('btnLv1', 'hide2', '显示全部（含第二档）', '只看第一档');
 tog('btnQuiz', 'quiz', '显示全文', '遮住后半句（自测）');
+tog('btnPy', 'hide-py', '显示拼音', '隐藏拼音');
 document.getElementById('btnPrint').onclick = () => window.print();
 document.getElementById('btnReset').onclick = () => { if (!confirm('清空全部打勾记录？')) return; done.clear(); localStorage.removeItem(KEY); render(); stats(); };
 </script>
