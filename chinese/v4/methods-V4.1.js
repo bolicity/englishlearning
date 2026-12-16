@@ -3,24 +3,44 @@
 const SHANGHAI_TYPES = [
   {
     id: 'expository',
-    aliases: ['expository', 'materials'],
-    label: '现代文一 · 说明与非连续文本',
-    tag: '上海中考约 18–20 分 · 靠核查拿稳分',
+    aliases: ['expository'],
+    demoId: 'demo-expository',
+    label: '现代文一 · 说明文',
+    tag: '上海中考约 14–18 分 · 抓机制与限定条件',
     examFocus: [
       '概括说明对象的核心特征与工作机制',
-      '判断选项或表述是否“偷换范围、绝对化、混淆条件”',
-      '结合多则材料/数据提出有针对性的改进建议'
+      '判断选项或表述是否“偷换范围、绝对化、混淆因果与条件”',
+      '分析某段（举例子/作比较/列数字）说明方法的表达作用'
     ],
     methodFocus: [
-      '<strong>总结公式：</strong>对象 + 核心机制 + 生效条件（缺了条件就容易算错或答偏）。',
+      '<strong>总结公式：</strong>对象 + 核心机制 + 生效条件（缺了条件就容易答偏）。',
       '<strong>思辨防坑：</strong>盯紧“部分、目前、主要、在……情况下”等限定词，区分“减缓变化”和“完全消除”。',
-      '<strong>多材料/图表：</strong>先看统计口径和样本是否重叠（交集必须扣除），提建议必须一一回应材料点出的瓶颈。'
+      '<strong>说明方法题：</strong>先点明方法，再写出说明了对象<strong>具体哪一项特征/原理</strong>，不背“生动形象、准确严密”空话。'
     ],
     sample: '<strong>满分示范：</strong>有人说“保温袋能让冷饮更冰”，为什么不准确？——因为保温袋本身<strong>没有制冷功能</strong>（机制），它只能通过隔热层<strong>减缓内外热量交换</strong>（实际作用），从而延缓低温食物升温，且必须封口严密才有效（条件）。'
   },
   {
+    id: 'materials',
+    aliases: ['materials'],
+    demoId: 'demo-materials',
+    label: '非连续性文本 · 多材料/图表',
+    tag: '上海中考高频题 · 查数据交集与硬边界',
+    examFocus: [
+      '从多则材料或表格中提取指定条件（时间/人数/预算/安全红线）',
+      '识破调查数据陷阱（重复勾选交集、分母人数不同、抽样偏差）',
+      '针对材料点出的瓶颈提出可落地的改进建议'
+    ],
+    methodFocus: [
+      '<strong>数据核对：</strong>两项相加先查是否有重叠（总数 = 甲 + 乙 - 交集），对比总量先看人均分母是否一致。',
+      '<strong>反驳题顺序：</strong>先亮明立场（不同意/不合理）→ 再摆出具体算式或材料原话限制 → 最后指出真实结论。',
+      '<strong>提建议：</strong>必须一一回应材料中的真实短板（调时段、分批次、补人力），不说“加强宣传”类空话。'
+    ],
+    sample: '<strong>满分示范：</strong>“36 人选周六、24 人选周二四午休，所以共有 60 人愿意参加”对不对？——不对。因为其中 <strong>18 人两项都勾了</strong>（重叠交集），实际有意愿人数为 36 + 24 - 18 = <strong>42 人</strong>，且未统计其他班级。'
+  },
+  {
     id: 'literary',
     aliases: ['literary'],
+    demoId: 'demo-literary',
     label: '现代文二 · 记叙文与散文',
     tag: '上海中考约 20–22 分 · 靠因果链拉分',
     examFocus: [
@@ -38,6 +58,7 @@ const SHANGHAI_TYPES = [
   {
     id: 'classical',
     aliases: ['classical'],
+    demoId: 'demo-classical',
     label: '文言文 · 课内外对比与思辨',
     tag: '上海中考约 14–16 分 · 同维度比才不丢分',
     examFocus: [
@@ -54,6 +75,7 @@ const SHANGHAI_TYPES = [
   {
     id: 'poetry',
     aliases: ['poetry'],
+    demoId: 'demo-poetry',
     label: '古诗词鉴赏 · 画面与情感推导',
     tag: '上海中考约 4–6 分 · 靠客观画面落点',
     examFocus: [
@@ -71,8 +93,36 @@ const SHANGHAI_TYPES = [
 
 const DEMO_CASES = [
   {
-    id: 'demo1',
-    badge: '示范 01 · 现代文“压缩主干 + 赏析补因果”',
+    id: 'demo-expository',
+    badge: '示范 01 · 说明文“机制 + 限定条件边界”',
+    title: '读下面说明文片段，回答：有人认为“只要铺设海绵透水砖，城市主干道就再也不会积水”，请结合原文说明理由。（3分）',
+    segments: [
+      { text: '①透水铺装改变的不是单一材料名称，而是通过级配碎石层为雨水腾出连续互通的地下渗流通道。', type: 'plain' },
+      { text: '②但实验表明，只要表层微隙被路面尘土、落叶残渣堵塞，透水速率就会大幅下降，', type: 'core' },
+      { text: '并非一劳永逸。', type: 'logic' },
+      { text: '③此外，若是重载货车频繁碾压的主干道，盲目追求高孔隙率会导致路面结构提前碎裂；', type: 'core' },
+      { text: '而', type: 'logic' },
+      { text: '在地下水位极浅或原状土层几乎不透水的重黏土地段，雨水也无法无限向下渗排。', type: 'core' }
+    ],
+    weak: '<strong>0–1 分常见写法（只喊口号、漏掉限定条件）：</strong><br>这种说法不对。因为透水砖也有缺点，如果遇上暴雨或者车太重，路面还是会积水，所以不能完全防积水。',
+    strong: '<strong>3 分满分思辨写法（先定立场 + 逐条扣原文限制条件）：</strong><br>① <strong>明确立场：</strong>该说法过于绝对，不正确（0.5分）；<br>② <strong>维护与荷载边界：</strong>表层孔隙一旦被尘土、落叶堵塞，透水率会大幅下降，且重载主干道盲目提高孔隙率会导致路面碎裂（1.5分）；<br>③ <strong>地质边界：</strong>若当地地下水位极浅或土层为不透水重黏土，下渗同样受阻，仍会积水（1分）。'
+  },
+  {
+    id: 'demo-materials',
+    badge: '示范 02 · 非连续性文本“数据交集 + 刚性红线反驳”',
+    title: '读下面两则材料，回答：筹备组称“36+24 证明全年级 60 人都支持，应选能容 40 人的方案甲”，请用事实反驳。（3分）',
+    segments: [
+      { text: '【材料一 · 摸底调查】组织者在初二（1）（3）班共调查 60 人：36 人勾选“周六上午方便”，24 人勾选“周二、周四午休方便”。', type: 'plain' },
+      { text: '经交叉复核，其中有 18 名同学在两个选项里都打了勾。', type: 'core' },
+      { text: '【材料二 · 场地与安全配比】周六上午场地空闲，但家长志愿者最多只能来 2 位；', type: 'plain' },
+      { text: '按安全上限每位老师至多照看 10 名学生，周六现场安全指导上限为 20 人（方案甲单场 40 人、方案乙单场 20 人）。', type: 'core' }
+    ],
+    weak: '<strong>0–1 分常见写法（只复述结论，没算交集也没抓安全人数红线）：</strong><br>不同意。因为 36 加 24 算得不对，有些人两个都选了，而且周六老师人手不够，方案甲人太多太挤了。',
+    strong: '<strong>3 分满分思辨写法（算式核查 + 刚性红线对照）：</strong><br>① <strong>拆穿数据重叠误区：</strong>36 与 24 存在 18 人重复勾选，实际有意愿人数为 36+24-18=<strong>42 人</strong>（并非 60 人），且仅调研了两个班，不能代表全年级（1.5分）；<br>② <strong>对照安全配比红线：</strong>周六仅有 2 位志愿者，按每人至多照看 10 人的安全上限，现场最多只能接待 <strong>20 人</strong>，方案甲的 40 人容量已严重超出安全红线，应选单场 20 人的方案乙（1.5分）。'
+  },
+  {
+    id: 'demo-literary',
+    badge: '示范 03 · 现代文二（记叙文）“压缩主干 + 赏析补因果”',
     title: '读下面片段，回答：文段结尾“灯光照住路口凹坑”这一细节有什么表达作用？（3分）',
     segments: [
       { text: '①起初我赶时间，嫌门口修车摊陈师傅补胎手续太慢，认为多出的工序全是折腾。', type: 'plain' },
@@ -86,8 +136,8 @@ const DEMO_CASES = [
     strong: '<strong>3 分满分思辨写法（事实 + 心理处境 + 深层作用）：</strong><br>① <strong>紧扣动作细节：</strong>结尾写他临别特地把灯转向路口凹坑，不言自明地替骑车人消除隐患（1分）；<br>② <strong>补出前后心境反差：</strong>与前文“我嫌他慢”形成对照，印证他一向的细致与替他人着想，并非做表面功夫（1分）；<br>③ <strong>点明主旨升华：</strong>使“我”从怨怪转为主动反思，照应标题“最后一盏灯”，凸显朴素善意的温暖力量（1分）。'
   },
   {
-    id: 'demo2',
-    badge: '示范 02 · 文言文“同维度对比思辨”（救回 0 分题）',
+    id: 'demo-classical',
+    badge: '示范 04 · 文言文“同维度对比思辨”（救回 0 分题）',
     title: '《杞人忧天》与《生于忧患，死于安乐》都写到“忧”，两者内涵有什么本质区别？（3分）',
     segments: [
       { text: '【甲】杞国有人忧天地崩坠，身亡所寄，废寝食者。', type: 'core' },
@@ -97,6 +147,19 @@ const DEMO_CASES = [
     ],
     weak: '<strong>0 分常见写法（各说各话，未建同一比较维度）：</strong><br>甲文写了杞国人整天担心天塌下来睡不着觉，别人去劝他；乙文写了人要经历很多苦难才能成才，最后说出“生于忧患而死于安乐”。<br><em>阅卷判定：只各自复述文意，没有回答“两者的本质区别”在哪里。</em>',
     strong: '<strong>3 分满分思辨写法（先立同一把尺子，再分点对比）：</strong><br>① <strong>共同维度点题：</strong>两文虽都涉及“忧”，但所“忧”的对象、真实性与意义截然不同（1分）；<br>② <strong>析甲之“忧”：</strong>杞人之“忧”针对天地崩塌等<strong>没有现实依据的虚幻之患</strong>，是庸人自扰、消耗精力（1分）；<br>③ <strong>析乙之“忧”：</strong>《生于忧患》之“忧”针对<strong>真实的困境、苦难与国家危机</strong>，旨在警醒人们磨炼意志、居安思危，逆境方能成才与保国（1分）。'
+  },
+  {
+    id: 'demo-poetry',
+    badge: '示范 05 · 古诗词鉴赏“意象画面 + 炼字推情感”',
+    title: '读王湾《次北固山下》颔联，赏析“潮平两岸阔，风正一帆悬”的表达效果。（3分）',
+    segments: [
+      { text: '客路青山外，行舟绿水前。', type: 'plain' },
+      { text: '潮平两岸阔，风正一帆悬。', type: 'core' },
+      { text: '海日生残夜，江春入旧年。', type: 'plain' },
+      { text: '乡书何处达？归雁洛阳边。', type: 'plain' }
+    ],
+    weak: '<strong>0–1 分常见写法（只会硬翻译 + 空贴“热爱自然”）：</strong><br>潮水涨平了，两岸显得很宽阔，顺风的时候船帆高高挂起，生动形象地写出了江面的壮丽景色，表达了作者对大自然的热爱之情。',
+    strong: '<strong>3 分满分思辨写法（画面定景 + 炼字反衬心境）：</strong><br>① <strong>落准画面：</strong>春潮上涨几乎与岸齐平，江面视野豁然开朗；和风顺吹，白帆端端正正地高悬江面（1分）；<br>② <strong>抓准诗眼：</strong>“阔”字写出江天辽阔的大境，“悬”字传神写出风平浪静时行船的平稳安详（1分）；<br>③ <strong>景中见情：</strong>以大景配小舟，既展现旅途开阔明朗之境，也流露出诗人羁旅途中的豪迈与乐观胸襟（1分）。'
   }
 ];
 
@@ -128,7 +191,7 @@ function renderTypeTabs() {
           <ul>${current.methodFocus.map(item => `<li>${item}</li>`).join('')}</ul>
         </div>
       </div>
-      <div class="type-example">${current.sample}</div>
+      <div class="type-example">${current.sample} <a href="#${current.demoId}" style="display:inline-block;margin-left:8px;color:#dc2626;font-weight:700;text-decoration:underline">查看下方对应示范题 ↓</a></div>
     `;
   }
 
@@ -175,7 +238,7 @@ function renderDemos() {
     }).join('');
 
     return `
-      <article class="demo-card" data-demo="${item.id}">
+      <article class="demo-card" id="${item.id}" data-demo="${item.id}">
         <div class="demo-top">
           <span class="demo-badge">${item.badge}</span>
         </div>
@@ -212,7 +275,10 @@ function renderDemos() {
     const id = card.dataset.demo;
     const act = btn.dataset.act;
     if (act === 'highlight') state[id].highlight = !state[id].highlight;
-    if (act === 'compare') state[id].compare = !state[id].compare;
+    if (act === 'compare') {
+      state[id].compare = !state[id].compare;
+      if (state[id].compare) state[id].highlight = true;
+    }
     drawAll();
   });
 
