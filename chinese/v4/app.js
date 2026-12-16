@@ -150,11 +150,17 @@ function renderCatalog() {
 }
 async function refreshHistory() { const result = await api('history'); state.history = result.rows; return result; }
 async function initialiseWorkspace() {
- state.catalog = await api('catalog'); await refreshHistory();
- $('#workspace').hidden = false; renderCatalog(); view('catalog');
+  state.catalog = await api('catalog');
+  try {
+    await refreshHistory();
+  } catch (e) {
+    state.history = [];
+    notice('学习记录数据库暂时不可用（不影响阅读与练习，评分记录暂无法保存）。');
+  }
+  $('#workspace').hidden = false; renderCatalog(); view('catalog');
 }
 async function openLesson(day) {
- stopClock(); state.day = day; state.lesson = await api(`lesson&day=${day}`); await refreshHistory();
+ stopClock(); state.day = day; state.lesson = await api(`lesson&day=${day}`); try { await refreshHistory(); } catch { state.history = state.history || []; }
  $('#lesson-meta').textContent = `DAY ${String(day).padStart(2,'0')} · ${state.catalog[day - 1].date}`;
  const methodAnchors={'文学阅读':'literary','说明阅读':'expository','文言阅读':'classical','古诗阅读':'poetry','非连续文本':'materials'}; $('#lesson-method-link').href='reading-methods-V4.1.html#'+(methodAnchors[state.lesson.genre]||'core');
  $('#lesson-title').textContent = state.lesson.title; $('#lesson-type').textContent = state.lesson.genre;
