@@ -9,6 +9,19 @@ function notice(text) { $('#notice').textContent = text; $('#notice').hidden = f
 function storageGet(key, fallback = null) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } }
 function storageSet(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { notice('本机草稿保存失败。请先复制答案，避免刷新后丢失。'); return false; } }
 const key = id => `chinese-v4:${state.profile || 'owen'}:${id}`;
+function loadArchive() { return storageGet(key('ai-archive'), []); }
+function saveArchiveRows(rows) {
+  const map = new Map(loadArchive().map(r => [r.id || `${r.questionId}:${r.attempt}:${r.answer}`, r]));
+  for (const r of (rows || [])) {
+    if (r && r.questionId && r.result) map.set(r.id || `${r.questionId}:${r.attempt}:${r.answer}`, r);
+  }
+  const merged = [...map.values()];
+  storageSet(key('ai-archive'), merged);
+  return merged;
+}
+function mergeHistory(remoteRows) {
+  return saveArchiveRows(remoteRows || []);
+}
 async function api(action, data) {
   const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), action === 'submit-test' ? 180000 : 70000);
   try {
@@ -148,19 +161,28 @@ function renderCatalog() {
    return `<article class="course"><div class="course-top"><span class="day">DAY ${String(d.day).padStart(2,'0')} · ${st.title}</span><time>${d.date}</time></div><div class="course-meta">${esc(d.genre)}${d.weekly ? ' · 周综合测' : ''}</div><h3>${esc(d.title)}</h3><p class="course-meta">精读12′ · 教学30′ · 独测15′ · 复盘3′</p><div class="course-bottom"><span>${scored || tested ? `已练教学 ${scored}/6 · 独测 ${tested}/2` : '6道教学 + 2道独测'}</span><button data-day="${d.day}">${scored ? '继续学习' : '开始学习'} →</button></div></article>`;
  }).join('');
 }
-async function refreshHistory() { const result = await api('history'); state.history = result.rows; return result; }
+async function refreshHistory() {
+  try {
+    const result = await api('history');
+    state.history = mergeHistory(result.rows);
+    return { rows: state.history, skills: result.skills || [] };
+  } catch (e) {
+    state.history = loadArchive();
+    throw e;
+  }
+}
 async function initialiseWorkspace() {
   state.catalog = await api('catalog');
   try {
     await refreshHistory();
   } catch (e) {
-    state.history = [];
-    notice('学习记录数据库暂时不可用（不影响阅读与练习，评分记录暂无法保存）。');
+    state.history = loadArchive();
+    notice('云端记录暂时不可用，已加载本机存档（不影响阅读、练习与本地存档）。');
   }
   $('#workspace').hidden = false; renderCatalog(); view('catalog');
 }
 async function openLesson(day) {
- stopClock(); state.day = day; state.lesson = await api(`lesson&day=${day}`); try { await refreshHistory(); } catch { state.history = state.history || []; }
+ stopClock(); state.day = day; state.lesson = await api(`lesson&day=${day}`); try { await refreshHistory(); } catch { state.history = loadArchive(); }
  $('#lesson-meta').textContent = `DAY ${String(day).padStart(2,'0')} · ${state.catalog[day - 1].date}`;
  const methodAnchors={'文学阅读':'literary','说明阅读':'expository','文言阅读':'classical','古诗阅读':'poetry','非连续文本':'materials'}; $('#lesson-method-link').href='reading-methods-V4.1.html#'+(methodAnchors[state.lesson.genre]||'core');
  $('#lesson-title').textContent = state.lesson.title; $('#lesson-type').textContent = state.lesson.genre;
@@ -183,7 +205,8 @@ function renderTestResult(result) {
  $('#submit-test').hidden = true; $('#test-questions').querySelectorAll('textarea,button').forEach(el => el.disabled = true);
 }
 async function showHistory() {
- const { rows, skills } = await refreshHistory();
+  let rows = loadArchive(); let skills = [];
+  try { const res = await refreshHistory(); rows = res.rows; skills = res.skills; } catch { notice('云端记录暂时不可用，当前显示本机已存档的 AI 评分记录。'); }
  $('#skills').innerHTML = skills.length ? skills.map((x,i) => `<div class="skill"><p>${esc(x.skill)}${i === 0 ? ' · 优先观察' : ''}</p><strong>${x.percent}%</strong><progress max="100" value="${x.percent}" aria-label="${esc(x.skill)}得分率"></progress><p>${x.count}题 · ${esc(x.confidence)}</p><button data-recommend="${state.catalog.find(d=>d.skills?.includes(x.skill))?.day || 1}">练同类题 →</button></div>`).join('') : '<div class="empty">还没有独立作答记录。先做入门诊断，或完成一题教学。</div>';
  $('#history').innerHTML = rows.length ? [...rows].reverse().map(row => `<details class="history-row"><summary><span>DAY ${String(row.day).padStart(2,'0')} · ${esc(row.skill)} · ${row.attempt === 2 ? '二次' : '首次'}${row.assisted ? ' · 辅助' : ''}${row.mode !== 'teach' ? ' · 测试' : ''}</span><span>${row.result.score}/${row.result.max}分 · ${new Date(row.createdAt).toLocaleString('zh-CN')}</span></summary><p class="answer-copy">${esc(row.answer)}</p>${feedback(row)}</details>`).join('') : '<div class="empty">暂无成绩。草稿和失败请求不会被当成成绩。</div>';
  view('history');
@@ -228,16 +251,18 @@ $('#questions').addEventListener('click',async event => {
  if(button.dataset.action==='retry'){stopVoice();card.querySelector('textarea').value='';card.querySelector('textarea').disabled=false;saveDraft(card);card.querySelector('textarea').focus();notice('请重新组织答案或再次口述。首次评分会保留。');return;}
  if(button.dataset.help){const box=card.querySelector('[data-help-content]');if(!box.hidden && box.dataset.kind===button.dataset.help){box.hidden=true;return;}await busy(button,async()=>{const ck=`${card.dataset.id}:${button.dataset.help}`;const result=helpCache.get(ck)||await api('help',{questionId:card.dataset.id,kind:button.dataset.help});helpCache.set(ck,result);box.innerHTML=renderRichHelpBox(button.dataset.help,result);box.className='';box.dataset.kind=button.dataset.help;box.hidden=false;if((button.dataset.help==='answer'||button.dataset.help==='followup')&&result.clues){applyPassageClues(card,result.clues,{autoScroll:true});}});return;}
  if(button.dataset.action==='grade') {
-  if(state.loading)return;stopVoice();const textarea=card.querySelector('textarea');if(!textarea.value.trim()){notice('先说出或写出你的答案。');textarea.focus();return;}
+  if(state.loading)return;stopVoice();const textarea=card.querySelector('textarea');const trimmed=textarea.value.trim();if(!trimmed){notice('先说出或写出你的答案。');textarea.focus();return;}
+  const cached=state.history.find(r=>r.questionId===card.dataset.id&&r.mode==='teach'&&(r.answer||'').trim()===trimmed);
+  if(cached){card.querySelector('[data-feedback]').innerHTML=state.history.filter(r=>r.questionId===card.dataset.id&&r.mode==='teach').sort((a,b)=>a.attempt-b.attempt).map(feedback).join('');notice(`该答案已做过 AI 分析（${cached.result.score}/${cached.result.max} 分），已直接调取存档（0 token）。`);return;}
   const previous=state.history.filter(r=>r.questionId===card.dataset.id&&r.mode==='teach');const attempt=previous.length+1;
   state.loading=true;textarea.disabled=true;
-  await busy(button,async()=>{const draft=storageGet(key(card.dataset.id),{});const row=await api('grade',{questionId:card.dataset.id,answer:textarea.value,attempt,inputMode:draft.inputMode||'typed'});await refreshHistory();card.querySelector('[data-feedback]').innerHTML=state.history.filter(r=>r.questionId===card.dataset.id&&r.mode==='teach').sort((a,b)=>a.attempt-b.attempt).map(feedback).join('');notice(`已评分 ${row.result.score}/${row.result.max}，成绩已保存到数据库。`);if(attempt===1&&!card.querySelector('[data-action="retry"]')){const retry=document.createElement('button');retry.dataset.action='retry';retry.textContent='重新口述 / 重写';card.querySelector('.actions').append(retry);}},'DeepSeek逐项评分中…');
+  await busy(button,async()=>{const draft=storageGet(key(card.dataset.id),{});const row=await api('grade',{questionId:card.dataset.id,answer:trimmed,attempt,inputMode:draft.inputMode||'typed'});saveArchiveRows([row]);try{await refreshHistory();}catch{state.history=loadArchive();}card.querySelector('[data-feedback]').innerHTML=state.history.filter(r=>r.questionId===card.dataset.id&&r.mode==='teach').sort((a,b)=>a.attempt-b.attempt).map(feedback).join('');notice(`已评分 ${row.result.score}/${row.result.max}，分析结果已永久存档。`);if(attempt===1&&!card.querySelector('[data-action="retry"]')){const retry=document.createElement('button');retry.dataset.action='retry';retry.textContent='重新口述 / 重写';card.querySelector('.actions').append(retry);}},'DeepSeek逐项评分中…');
   state.loading=false;const count=state.history.filter(r=>r.questionId===card.dataset.id&&r.mode==='teach').length;textarea.disabled=count>=2;button.disabled=count>=2;button.textContent=count>=2?'已完成两次评分':count?'提交二次评分':'提交AI评分';
  }
 });
 $('#test-questions').addEventListener('click',event=>{const expand=event.target.closest('[data-action="expand"]');if(expand){const box=expand.closest('.passage-box');const open=box.classList.toggle('expanded');expand.textContent=open?'收起高度':'展开全文';return;}const button=event.target.closest('[data-action="voice"]');if(button)voice(button.closest('.question'));});
 document.addEventListener('input',event=>{if(event.target.matches('.question textarea'))saveDraft(event.target.closest('.question'));});
-$('#submit-test').onclick = event => { stopVoice();busy(event.currentTarget,async()=>{const cards=[...$('#test-questions').querySelectorAll('.question')];const answers=cards.map(c=>({id:c.dataset.id,answer:c.querySelector('textarea').value}));const empty=answers.find(a=>!a.answer.trim());if(empty){notice('请完成全部测试题后交卷。');$(`#answer-${empty.id}`).focus();return;}cards.forEach(c=>c.querySelectorAll('button,textarea').forEach(el=>el.disabled=true));try{const result=await api('submit-test',{sessionId:state.test.id,answers});renderTestResult(result);await refreshHistory();}catch(e){notice(e.message+' 已交卷的答案已锁定；再次点击交卷会使用首次提交内容。');} },'正在统一评分，请保持页面打开…'); };
+$('#submit-test').onclick = event => { stopVoice();busy(event.currentTarget,async()=>{const cards=[...$('#test-questions').querySelectorAll('.question')];const answers=cards.map(c=>({id:c.dataset.id,answer:c.querySelector('textarea').value}));const empty=answers.find(a=>!a.answer.trim());if(empty){notice('请完成全部测试题后交卷。');$(`#answer-${empty.id}`).focus();return;}cards.forEach(c=>c.querySelectorAll('button,textarea').forEach(el=>el.disabled=true));try{const result=await api('submit-test',{sessionId:state.test.id,answers});saveArchiveRows(result.rows||[]);renderTestResult(result);try{await refreshHistory();}catch{state.history=loadArchive();}}catch(e){notice(e.message+' 已交卷的答案已锁定；再次点击交卷会使用首次提交内容。');} },'正在统一评分，请保持页面打开…'); };
 $('#export-history').onclick = () => {const blob=new Blob([JSON.stringify({version:'4.0.0',exportedAt:new Date().toISOString(),rows:state.history},null,2)],{type:'application/json'});const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=`语文成绩_V4_${new Date().toISOString().slice(0,10)}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);};
 async function updateStatus() { const s=await api('status');$('#service').classList.toggle('warn',!s.ai||s.database==='unconfigured');$('#service').textContent=`${s.ai?'DeepSeek 评分接口已配置':'DeepSeek 尚未配置，不能评分'} · ${s.database==='supabase'?'Supabase 数据库已配置':s.database==='sqlite-local'?'本地 SQLite 数据库':'数据库尚未配置'} · 原创专项训练，不等同官方阅卷`;return s; }
 (async()=>{try{state.profile=storageGet('chinese-v4-profile','owen')||'owen';await Promise.all([updateStatus(),initialiseWorkspace()]);}catch(e){$('#service').textContent='学习服务暂时不可用。原站其他功能仍可从顶部返回。';notice(e.message);}})();
